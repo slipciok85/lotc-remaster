@@ -22,3 +22,4 @@ saves/
 *.zip
 dist/
 assets/plus.dat
+__pycache__

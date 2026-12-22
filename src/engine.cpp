@@ -61,7 +61,8 @@ void Engine::mouseMove(int x,int y){hoverAt(x,y);}
 void Engine::click(int m){ if(!cursorShown)return; int b=hitButton(mx,my),s=hitSprite(mx,my); send(m,{b,s}); }
 void Engine::setPalette(const u8*rgb,int f,int n,int b){ if(b==-1)b=bright; bright=std::clamp(b,0,100); if(rgb)for(int i=0;i<n&&f+i<256;i++)if(f+i>=0)memcpy(pal[f+i],rgb+i*3,3); memset(pal[0],0,3);memset(pal[255],255,3); for(int i=0;i<256;i++)for(int k=0;k<3;k++)eff[i][k]=(u8)(pal[i][k]*bright/100); palRev++; }
 // ---------------------------------------------------------------- animations
-int Engine::startAnim(int id,int x,int y,int z,u32 o){ if(!id)return 1; u32 k=((id^o)&0xffff)^o; stopAnim(k); std::shared_ptr<Lib> l; Blob b=res(T_ANIM,id,&l); if(!b||b.n<12){if(!unknown[-id]++)L("missing animation %d",id);return 0;}
+// A close-up whose opening animation never made it into the game files would wait for its end for ever: give the pointer back instead.
+int Engine::startAnim(int id,int x,int y,int z,u32 o){ if(!id)return 1; u32 k=((id^o)&0xffff)^o; stopAnim(k); std::shared_ptr<Lib> l; Blob b=res(T_ANIM,id,&l); if(!b||b.n<12){if(!unknown[-id]++)L("missing animation %d",id);if(!cursorShown&&pageLib()>=100)send(35008,{});return 0;}
   Anim a;a.lib=l;a.id=k;a.alias=o;a.x=x;a.y=y;a.z=z; u32 n=rd32(b.p); a.total=a.rem=(int)rd32(b.p+4)+1; if(n>64||12+n*6>b.n)return 0;
   for(u32 i=0;i<n;i++){const u8*q=b.p+12+i*6;a.tr.push_back({rd16(q),rd16(q+2),rd16(q+4),0,0,0,0});} a.p=b.p+12+n*6;a.base=b.p;a.end=b.p+b.n; anims.push_back(std::move(a)); send(1,{(s32)k,o!=0}); return 1; }
 bool Engine::stopAnim(u32 id){ bool r=false; for(auto&a:anims)if(!id||((id>>16)==(a.id>>16)&&(!(id&0xffff)||(id&0xffff)==(a.id&0xffff)||(id&0xffff)==(a.alias&0xffff)))){a.rem=0;r=true;for(auto&t:a.tr)if(t.type==2&&t.cur&&host.stopSound){host.stopSound(t.cur,0);}} return r; }

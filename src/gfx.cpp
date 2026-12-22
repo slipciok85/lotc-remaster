@@ -25,9 +25,8 @@ float shade(vec2 q,float r){float s=body(q,1.)*2.;for(int i=0;i<8;i++){float a=f
 float base(float x){if(nw<2||x<wl[0].x||x>wl[nw-1].x)return -1e4;for(int i=1;i<nw;i++)if(x<=wl[i].x)return mix(wl[i-1].y,wl[i].y,(x-wl[i-1].x)/max(wl[i].x-wl[i-1].x,.01));return -1e4;}
 float flick(int i){float f=K[i].w;return 1.+f*((n(vec2(t*7.,float(i)*9.))-.5)*.45+(n(vec2(t*17.,float(i)*5.))-.5)*.2);}
 void main(){vec2 p=uv*sz,w=p+vec2(left,0);vec2 q=uv; vec4 s0=texture(c,uv);
- if((fl&64)!=0&&s0.a<.2){float g=hot(T(uv+vec2(0,.06),4.).rgb);q+=vec2(sin(p.y*.25+t*5.)*.0016,sin(p.x*.2+t*4.)*.001)*g*1.5;}
  float gnd=0.;vec4 s=texture(c,q);if(s.a>.2&&s0.a<.2)s=s0;
- if(mkOn>0&&s0.a<.2){vec3 m=texture(mk,vec2(w.x/ww,uv.y)).rgb;gnd=m.b;if(m.r+m.g>.01){float g=n(vec2(w.x*.012-t*.55,t*.23)),k=sin(w.x*.045+w.y*.06+t*(1.3+g*.5));vec2 d=par*m.r+m.g*3.*vec2((g-.45)*1.7+k*.45,k*.25);vec4 z=texture(c,(p+d)/sz);if(z.a<.2)s=z;}}vec3 col=s.rgb;float bg=max(1.-smoothstep(.1,.3,s.a),1.-smoothstep(.03,.05,abs(s.a-.5))),ch=smoothstep(.8,.97,s.a);
+ if(mkOn>0&&s0.a<.2){vec3 m=texture(mk,vec2(w.x/ww,uv.y)).rgb;gnd=m.b;}vec3 col=s.rgb;float bg=max(1.-smoothstep(.1,.3,s.a),1.-smoothstep(.03,.05,abs(s.a-.5))),ch=smoothstep(.8,.97,s.a);
  vec2 W=texture(wt,uv).rg;float wet=0.;
  if(wat>0&&W.r>.01&&s.a<.2){wet=W.r;float top=W.g*sz.y,d=p.y-top;
   if(ice>0){vec2 g=vec2(n(w*.035)-.5,n(w*.035+40.)-.5);vec2 r=vec2(p.x+g.x*16.,top-d*.75+g.y*20.);if(hero.w>0.&&abs(p.x-hero.x)<hero.z*1.6&&p.y>hero.y-3.){vec2 m=vec2(p.x+g.x*6.,2.*hero.y-p.y);float a=body(m,1.5);r=mix(r,m,a);}
@@ -155,7 +154,7 @@ void Gfx::present(const Frame&f,const Opts&o){ size(); if(f.w<1)return; pActiveT
 // Soft change between two places: the finished scene is kept every frame and laid over the first frames of the next one.
 static GLuint kt=0;static int kw=0,kh=0;
 void Gfx::keep(){ if(!kt)glGenTextures(1,&kt);pActiveTexture(GL_TEXTURE0);glBindTexture(GL_TEXTURE_2D,kt);if(kw!=W||kh!=H){kw=W;kh=H;glTexImage2D(GL_TEXTURE_2D,0,GL_RGBA8,W,H,0,GL_RGBA,GL_UNSIGNED_BYTE,nullptr);par(GL_LINEAR,GL_LINEAR);}glCopyTexSubImage2D(GL_TEXTURE_2D,0,0,0,ox,0,W,H); }
-void Gfx::held(float a){ if(!kt||kw!=W||kh!=H)return;img[159]=kt;iw[159]=kw;ih[159]=kh;imageUV(159,0,0,uw(),1080,0,1,1,0,0xffffff00|(u32)(std::clamp(a,0.f,1.f)*255));flush(); }
+void Gfx::held(float a,float z,float cx,float cy){ if(!kt||kw!=W||kh!=H)return;img[159]=kt;iw[159]=kw;ih[159]=kh;const float u=cx/uw()*(1-1/z),v=cy/1080*(1-1/z);imageUV(159,0,0,uw(),1080,u,1-v,u+1/z,1-v-1/z,0xffffff00|(u32)(std::clamp(a,0.f,1.f)*255));flush(); }
 void Gfx::flush(){ if(vb.empty())return; glEnable(GL_BLEND);glBlendFunc(GL_SRC_ALPHA,GL_ONE_MINUS_SRC_ALPHA);pUseProgram(P[3]);pUniform2f(U(3,"s"),uw(),1080);pUniform1i(U(3,"c"),0);pUniform1i(U(3,"m"),cm);pUniform1f(U(3,"px"),uiPx);pActiveTexture(GL_TEXTURE0);glBindTexture(GL_TEXTURE_2D,ct);pBindVertexArray(uvao);pBindBuffer(GL_ARRAY_BUFFER,vbo);pBufferData(GL_ARRAY_BUFFER,vb.size()*32,vb.data(),GL_STREAM_DRAW);glDrawArrays(GL_TRIANGLES,0,(int)vb.size());vb.clear(); }
 static void quad(Gfx*g,int m,GLuint t,float x,float y,float w,float h,float u0,float v0,float u1,float v1,u32 c,u32 c2){ if(m!=cm||t!=ct){g->flush();cm=m;ct=t;} auto V=[&](float X,float Y,float a,float b,u32 k){vb.push_back({X,Y,a,b,(k>>24)/255.f,(k>>16&255)/255.f,(k>>8&255)/255.f,(k&255)/255.f});};V(x,y,u0,v0,c);V(x+w,y,u1,v0,c);V(x,y+h,u0,v1,c2);V(x+w,y,u1,v0,c);V(x+w,y+h,u1,v1,c2);V(x,y+h,u0,v1,c2); }
 void Gfx::rect(float x,float y,float w,float h,u32 c,float){float a=.7f/2048;quad(this,0,fnt[1],x,y,w,h,a,a,a,a,c,c);} void Gfx::glow(float x,float y,float r,u32 c){quad(this,2,fnt[1],x-r,y-r,2*r,2*r,-1,-1,1,1,c,c);}
