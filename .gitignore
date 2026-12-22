@@ -1,0 +1,22 @@
+# Oryginalne pliki gry nigdy nie trafiają do repozytorium
+*.rsc
+*.RSC
+*.smk
+*.SMK
+*.dll
+*.DLL
+*.exe
+*.EXE
+*.ini
+*.INI
+W4/
+orig/
+play/
+Warcraftdocs/
+/gamedata/
+# Wyniki budowania i dane lokalne
+build*/
+cache/
+saves/
+*.o
+*.zip
