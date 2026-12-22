@@ -1,5 +1,7 @@
 # Lord of the Clans - Remaster
 
+![Main menu: an orc camp by night](docs/menu.jpg)
+
 An unofficial, from-scratch engine for *Warcraft Adventures: Lord of the Clans* (1998, unreleased), for Windows 10/11 and Linux.
 
 **No game files are included.** The engine reads your own copy of the game: pictures, sounds, voices, videos and scripts stay in your folder and are never changed. This project is not affiliated with or endorsed by Blizzard Entertainment.
@@ -17,8 +19,10 @@ Command line: `lotc-remaster --game <folder>`. Settings and saves live in the us
 ## What is new
 
 - **16:9 on or off**, chosen in the options (off is the original 4:3); wider screens keep a 16:9 picture. In 16:9 the scene's own picture fills the screen and the camera moves up and down with the hero, the pointer and whoever is speaking.
-- **Two art styles**, switchable at any time (F2): *Original*, the painted pictures scaled up cleanly, and *Pixel Art*, where every scene is redrawn live as chunky pixels with its own small palette, flat colour clusters and dithering. Close-ups with writing keep finer pixels so they stay readable.
-- **Light and weather:** shadows, glow, fire flicker, light shafts, snow, embers, fog, fireflies, water reflections.
+- **Three art styles**, switchable at any time (F2). *Original*: the painted pictures scaled up cleanly. *HD*: your own game pictures enlarged three times by a small neural network that runs on your computer; each picture is made once, in the background, and kept (up to about 1 GB once the whole game has been prepared; needs a processor with AVX2; until a scene is ready it is shown in the Original style). *Pixel Art*: every scene redrawn live as chunky pixels with its own small palette.
+- **Light and shadow:** light sources are marked by hand in every location. Characters are shaded by them and cast their own outline on the ground; flames flicker on everything around them.
+- **Water, ice and weather:** rippling reflections on water, still ones on ice, light shafts, snow, embers, fog, dust, fireflies.
+- **Smooth motion:** walking and camera follow the speed of the monitor; camera moves in the 12 fps videos are shown at 30. The drawings themselves are never altered.
 - **Contextual interface:** the pointer shows what a click will do (walk, use, take, talk, open, leave), with the object's name and actions beside it. Hold for an action wheel. The original parchment menus are available as the Classic interface.
 - **Full gamepad support:** direct walking, automatic selection of nearby objects, vibration, Xbox and PlayStation symbols.
 - **Sound:** all spoken scenes, reverb that fits the place, ambience, music that steps back for speech, separate volume controls.
@@ -58,8 +62,10 @@ Packages for both: `tools/package.sh`.
 | `src/gfx.*` `src/audio.*` `src/scenes.*` | Rendering, mixing, per-location effects |
 | `src/widen.*` `tools/panels.cpp` | Side panel experiments (not used by default) |
 | `src/main.cpp` `src/hud.inl` `src/pad.inl` | Program, interface, gamepad |
+| `src/hd.*` `tools/hd-weights.py` `assets/hd.dat` | HD pictures: network, cache, weights |
+| `src/interp.h` | Smooth camera moves in videos |
 | `assets/menu.dat` | Menu animation (original artwork) |
 
 ## Credits
 
-SDL2 (zlib), stb (public domain), pl_mpeg (MIT), fonts Metamorphous and Alegreya (SIL OFL). Menu and interface artwork was generated for this project with ElevenLabs and contains nothing from the game.
+SDL2 (zlib), stb (public domain), pl_mpeg (MIT), Real-ESRGAN compact models by Xintao Wang and contributors (BSD-3-Clause, half-precision copy in `assets/hd.dat`), fonts Metamorphous and Alegreya (SIL OFL). Menu and interface artwork was generated for this project with ElevenLabs and contains nothing from the game.

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lord of the Clans - Remaster</title><meta name="description" content="An unofficial from-scratch engine for the unreleased 1998 adventure Warcraft Adventures: Lord of the Clans, for Windows and Linux.">
+<style>
+:root{--ink:#f0dfbf;--dim:#b9a586;--ember:#ff9a4a;--night:#0d0a14;--hide:#1c1420;--line:#4a3424}
+*{box-sizing:border-box}body{margin:0;background:var(--night);color:var(--ink);font:18px/1.6 Georgia,"Times New Roman",serif}
+header{position:relative;min-height:min(92vh,56vw);background:url(menu.jpg) center/cover}
+header::after{content:"";position:absolute;inset:auto 0 0;height:35%;background:linear-gradient(transparent,var(--night))}
+main{max-width:980px;margin:0 auto;padding:0 22px 80px}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+h2{font-weight:400;font-size:clamp(26px,4vw,38px);margin:64px 0 12px;color:#ffe6bd}
+.lead{font-size:clamp(20px,2.6vw,25px);line-height:1.45;margin:28px 0 24px;max-width:34em}
+.get a{display:inline-block;padding:12px 24px;margin:0 12px 12px 0;border:1px solid var(--ember);border-radius:4px;color:#1a0d05;background:var(--ember);text-decoration:none}
+.get a+a{background:none;color:var(--ember)}a{color:var(--ember)}a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.note{border-left:3px solid var(--ember);padding:4px 18px;color:var(--dim)}
+dl{display:grid;grid-template-columns:minmax(9em,1fr) 3fr;gap:14px 24px;margin:20px 0}dt{color:#ffe6bd}dd{margin:0;color:var(--dim)}
+figure{margin:24px 0}figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}figcaption{color:var(--dim);font-size:16px;padding-top:8px}
+ol{padding-left:1.3em}code{background:var(--hide);padding:2px 6px;border-radius:3px;font-size:.86em}footer{border-top:1px solid var(--line);margin-top:70px;padding-top:20px;color:var(--dim);font-size:16px}
+@media(max-width:640px){dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:14px}}
+</style></head><body>
+<header role="img" aria-label="Main menu: an orc camp by night, with the title Warcraft Adventures, Lord of the Clans, Remaster"></header>
+<main><h1>Warcraft Adventures: Lord of the Clans - Remaster</h1>
+<p class="lead">The adventure game that was cancelled in 1998 shortly before its release, running on a new engine for Windows and Linux.</p>
+<p class="get"><a href="https://github.com/slipciok85/lotc-remaster/releases">Download</a><a href="https://github.com/slipciok85/lotc-remaster">Source code</a></p>
+<p class="note">No game files are included. The program reads your own copy and never changes it.</p>
+<h2>What it does</h2>
+<dl><dt>Three art styles</dt><dd>Original, HD and Pixel Art. HD enlarges your own game pictures on your computer once and keeps them. Switch at any time with F2.</dd>
+<dt>Light and shadow</dt><dd>Light sources are marked by hand in every location: windows, candles, fires, the moon. Characters are shaded by them and cast their own outline on the ground.</dd>
+<dt>Water, ice, weather</dt><dd>Reflections with ripples on water and still ones on ice, fog, snow, embers, dust, light shafts, fireflies.</dd>
+<dt>16:9 or 4:3</dt><dd>One switch. In 16:9 the original picture fills the screen and the camera follows the action.</dd>
+<dt>Smooth motion</dt><dd>Walking and camera at the speed of your monitor. Camera moves in the videos at 30 frames a second.</dd>
+<dt>Modern controls</dt><dd>A pointer that shows what a click will do, full gamepad support, subtitles, ten save slots, autosave, Hard mode.</dd></dl>
+<figure><img src="menu-pixel.jpg" alt="The same main menu drawn in the Pixel Art style" loading="lazy" width="1280" height="720"><figcaption>The main menu in the Pixel Art style.</figcaption></figure>
+<h2>How to start</h2>
+<ol><li>Unpack the package for your system.</li><li>Start <code>lotc-remaster.exe</code> or <code>./lotc-remaster</code>.</li><li>Drag the folder with <code>BOOK.INI</code> and <code>W4</code> onto the window. It is remembered.</li></ol>
+<footer>Unofficial fan project, not affiliated with or endorsed by Blizzard Entertainment. Warcraft is a trademark of Blizzard Entertainment. The menu artwork was made for this project.</footer>
+</main></body></html>

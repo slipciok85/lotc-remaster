@@ -1,0 +1,28 @@
+// HD pictures: the player's own game pictures, enlarged three times on the player's computer by a small neural network and kept in a cache.
+#pragma once
+#include "res.h"
+#include <mutex>
+#include <thread>
+#include <atomic>
+#include <condition_variable>
+#include <deque>
+#include <set>
+#include <array>
+constexpr int HDS=3;
+u64 bmpKey(Bitmap&b);
+struct Hd{
+  bool open(const std::string&weights,const std::string&pack); void close(); bool ok()const{return ready;} static bool cpuOk();
+  void want(const std::vector<std::shared_ptr<Lib>>&now,const u8 pal[256][3]);                        // libraries on stage, first priority
+  void all(const std::string&root,const std::vector<std::string>&files);         // the rest of the game, in the background
+  bool libReady(const Lib*l); float progress(); float sceneProgress();
+  bool get(Bitmap&b,const u8 pal[256][3],std::vector<u8>&rgba,int&w,int&h);      // RGBA at HDS times the size
+  void pause(bool p){paused=p;}
+  ~Hd(){close();}
+ private:
+  struct Net{int n=0,C=0;std::vector<float> w;struct L{int in,out;size_t w,b,a;};std::vector<L> l;}; Net net[2];
+  struct Job{u64 key=0;BitmapP b;int pal=0,x0=0,y0=0,x1=0,y1=0,net=0;std::vector<u8> src,out;std::vector<std::array<int,4>> tiles;std::atomic<int> left{0};}; typedef std::shared_ptr<Job> JobP;
+  struct Ent{u64 off;u32 n;int pal;s16 x0,y0,x1,y1;};
+  void work(); void feed(); void run(Net&n,const float*in,int w,int h,std::vector<float>*buf); void tile(Job&j,int t,std::vector<float>*buf); void done(Job&j); void add(const std::shared_ptr<Lib>&l,bool front); JobP make(const BitmapP&b,int pal);
+  std::unordered_map<u64,Ent> idx; std::vector<std::array<u8,768>> pals; std::string packPath,root; FILE*fw=nullptr,*fr=nullptr; std::mutex m,fm; std::condition_variable cv;
+  std::deque<std::pair<JobP,int>> hi,mid,lo; std::set<u64> queued; std::map<int,std::vector<u64>> libKeys; std::vector<int> nowLibs; std::vector<std::shared_ptr<Lib>> newLibs; std::array<u8,768> nowPal{}; std::map<int,size_t> libFirst; std::vector<std::string> files; std::vector<std::thread> th; std::atomic<bool> quit{false},paused{false}; bool ready=false; size_t fileAt=0,known=0,finished=0; int refPal=-1; int basePal=-1;
+};

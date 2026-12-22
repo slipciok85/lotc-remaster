@@ -5,3 +5,5 @@ struct SceneFx{int lib,flags,room;float wind,drip,fire,water;std::vector<std::ve
 const SceneFx&sceneFx(int lib);
 int panelStyle(int lib); // how strictly each side panel avoids repeating objects (right*10+left)
 int sceneAnchor(int lib);
+struct SceneLight{int lib,x,y;float power;int radius;float rgb[3];int fire;};
+int sceneLights(int lib,const SceneLight**out); // at most 4
