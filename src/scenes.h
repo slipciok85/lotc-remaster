@@ -7,3 +7,4 @@ int panelStyle(int lib); // how strictly each side panel avoids repeating object
 int sceneAnchor(int lib);
 struct SceneLight{int lib,x,y;float power;int radius;float rgb[3];int fire;};
 int sceneLights(int lib,const SceneLight**out); // at most 4
+const std::vector<int>&sceneWall(int lib); bool sceneSteps(int lib,float*six);
