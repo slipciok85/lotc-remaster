@@ -39,7 +39,7 @@ struct Engine{
   std::list<Sprite> sprites; // back to front
   BitmapP bg; int bgId=0; int scrollX=0,scrollY=0; std::map<int,std::vector<u8>> tables; u8 pal[256][3]={},eff[256][3]={}; int bright=100; u32 palRev=0,bgRev=0;
   std::list<Anim> anims; std::vector<Button> buttons; std::map<int,std::vector<EvDef>> events; Timer timers[16];
-  int mx=0,my=0,hover=0,cursor=0,curHX=0,curHY=0; bool cursorShown=false,mouseActive=false,quitting=false;
+  int soundX=-1; int mx=0,my=0,hover=0,cursor=0,curHX=0,curHY=0; bool cursorShown=false,mouseActive=false,quitting=false;
   int textFont=0,textAlign=0; bool textWrap=true; std::map<int,Font> fonts; std::map<int,std::vector<TextLine>> spriteText;
   Walk wk;
   // --- api

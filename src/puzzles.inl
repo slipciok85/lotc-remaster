@@ -16,7 +16,7 @@ void puzWin(){if(!puz.won){puz.won=true;puz.wt=0;au.tone(9,.7f);buzz(.7f,300);}}
 void puzQuit(){puz.on=false;au.ui(2);}
 float beamX(float t){float p=fmodf(t*.19f,1);float u=p<.42f?p/.42f:p<.5f?1:p<.92f?1-(p-.5f)/.42f:0;u=u*u*(3-2*u);return -640+1280*u;} static constexpr float COVER[6]={-600,-360,-120,120,360,600};
 std::vector<std::pair<int,int>> beamPath(int*hit=nullptr){std::vector<std::pair<int,int>> p={{-1,2}};int x=-1,y=2,dx=1,dy=0;if(hit)*hit=0;for(int s=0;s<60;s++){x+=dx;y+=dy;p.push_back({x,y});if(x<0||y<0||x>7||y>4)break;for(int i=0;i<4;i++)if(hit&&DRM[i][0]==x&&DRM[i][1]==y)*hit|=1<<i;for(int i=0;i<8;i++)if(MIR[i][0]==x&&MIR[i][1]==y){int a=dx;if(puz.v[i]){dx=-dy;dy=-a;}else{dx=dy;dy=a;}}}return p;}
-void puzStep(float dt){ auto&p=puz;p.t+=dt;p.mt-=dt;p.fl=std::max(0.f,p.fl-dt);if(p.won){p.wt+=dt;if(p.wt>1.5f){p.on=false;pF.insert("ok");}return;}
+void puzStep(float dt){ auto&p=puz;p.t+=dt;p.mt-=dt;p.fl=std::max(0.f,p.fl-dt);if(p.won){p.wt+=dt;if(p.wt>1.5f){p.on=false;pF.insert("ok");pSolved++;pMissed+=p.miss;}return;}
   if(p.id=="cipher"){if(p.v[0]==1&&p.v[1]==2&&p.v[2]==3){p.a+=dt;if(p.a>.5f)puzWin();}else p.a=0;}
   else if(p.id=="jars"||p.id=="tomes"||p.id=="map"){if(p.drag<0){bool ok=true;for(size_t i=0;i<p.v.size();i++)ok&=p.v[i]==(int)i;if(ok){p.a+=dt;if(p.a>.35f)puzWin();}else p.a=0;}}
   else if(p.id=="mirrors"){int h;beamPath(&h);if(h==15){p.a+=dt;if(p.a>.5f)puzWin();}else p.a=0;}

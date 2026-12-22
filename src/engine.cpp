@@ -75,7 +75,7 @@ void Engine::tick(){
     ++i; }
   for(auto i=anims.begin();i!=anims.end();){ if(i->rem==0){Anim a=std::move(*i);i=anims.erase(i);dropAnim(a,true);continue;} if(i->paused){++i;continue;} Anim&a=*i; a.rem--; std::set<int> old,nw;
     for(auto&t:a.tr){ if(t.delay){t.delay--;continue;} if(a.p+2>a.end)continue; u16 v=rd16(a.p);a.p+=2; if(v==0xffff){ if(a.p+2>a.end)continue; t.delay=(s16)(rd16(a.p)-1);a.p+=2;continue; }
-      if(t.type==2){ if(v&&host.playSound)host.playSound(res(T_WAVE,v),v,t.z); }
+      if(t.type==2){ if(v&&host.playSound){soundX=-1;for(auto&s:sprites)if(s.owner==a.id&&s.w>4&&s.w<400){soundX=s.x+s.w/2-scrollX;break;}host.playSound(res(T_WAVE,v),v,t.z);} }
       else if(t.type==4){ if(!v){if(t.cur)old.insert(t.cur);} else { if(a.p+4>a.end)continue; t.ox=rs16(a.p);t.oy=rs16(a.p+2);a.p+=4; if(t.cur&&t.cur!=v)old.insert(t.cur); nw.insert(v); u32 o=a.id; if((int)t.end==a.rem)o&=0xffff0000u; if(!showSprite(v,o,t.z+a.z,a.cx-t.ox,a.cy-t.oy,t.ox+a.x,t.oy+a.y,a.scale))for(auto&q:a.tr)if(q.type==4&&q.cur==v)q.cur=1; } }
       t.cur=v; }
     for(int v:old)if(!nw.count(v))hideSprite(v,a.id); ++i; }

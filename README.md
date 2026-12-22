@@ -32,10 +32,12 @@ Command line: `lotc-remaster --game <folder>`. Settings and saves live in the us
 - **Light and shadow:** light sources are marked by hand in every location. Characters are shaded by them and cast their own outline on the ground; flames flicker on everything around them.
 - **Water, ice and weather:** rippling reflections on water, still ones on ice, light shafts, snow, embers, fog, dust, fireflies.
 - **Made for modest computers too:** glow and particles are computed sparingly, and HD lowers the cost of its light and shadow by itself when the graphics card cannot keep up.
+- **HD videos while they play:** a very small neural network, trained to imitate the large one, enlarges every video frame three times on the graphics card. Nothing is prepared or stored.
+- **Living pictures:** near parts pass by faster than far ones, leaves and banners move in the wind, smoke rises from fires, rain passes, daylight changes, places melt into each other. Each can be switched off.
 - **Smooth motion:** walking and camera follow the speed of the monitor; camera moves in the 12 fps videos are shown at 30. The drawings themselves are never altered.
 - **Contextual interface:** the pointer shows what a click will do (walk, use, take, talk, open, leave), with the object's name and actions beside it. Hold for an action wheel. The original parchment menus are available as the Classic interface.
 - **Full gamepad support:** direct walking, automatic selection of nearby objects, vibration, Xbox and PlayStation symbols.
-- **Sound:** all spoken scenes, reverb that fits the place, ambience, music that steps back for speech, separate volume controls.
+- **Sound:** every sound comes from where its picture is; steps sound like the ground (snow, stone, grass, gravel, wood, ice, water, coins); old recordings are cleaned and levelled; birds, crickets, rain, lava and distant camps, all computed; music flows from place to place; separate volume controls.
 - **Normal and Hard difficulty.** In Hard things have no name until you have looked at them, and there are no hints, no highlight and no quick saves.
 - **Subtitles** with size control, and a log of everything said so far.
 - Quick save, autosave, ten save slots with pictures, skippable videos, fast-forward, finish-walking, highlight of everything you can interact with.
@@ -79,6 +81,7 @@ Packages for both: `tools/package.sh`.
 | `src/hd.*` `tools/hd-weights.py` `assets/hd.dat` | HD pictures: network, cache, weights |
 | `src/plus.inl` `src/puzzles.inl` `assets/plus/story.txt` `tools/pack-plus.py` | New Game+: engine, puzzles, story, packing |
 | `src/plustest.inl` | Automatic playthrough of New Game+ |
+| `src/vnet.*` `src/vnet_data.cpp` `tools/video-net.py` | HD videos: small network and its weights |
 | `src/interp.h` | Smooth camera moves in videos |
 | `assets/menu.dat` | Menu animation (original artwork) |
 
