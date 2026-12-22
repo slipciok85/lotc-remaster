@@ -26,7 +26,7 @@ struct Lib{
   Blob get(u32 type,int rid)const{auto i=index.find((u64)type<<32|(u16)rid);return i==index.end()?Blob{}:i->second;}
 };
 // A decoded 8-bit bitmap, top-down rows.
-struct Bitmap{int w=0,h=0;int type=0;u64 key=0;int cel=-1;std::vector<u8> px;};
+struct Bitmap{int w=0,h=0;int type=0;u64 key=0;int cel=-1,patch=-1;std::vector<u8> px;};
 typedef std::shared_ptr<Bitmap> BitmapP;
 BitmapP decodeBitmap(Blob b);
 int lzUnpack(const u8*s,u32 n,u8*o,u32 cap);

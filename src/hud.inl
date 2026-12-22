@@ -32,6 +32,8 @@ bool artReady=false; void loadArt(){artReady=true;for(int i=0;i<UI_N;i++){int w,
 void pic(int k,float cx,float cy,float s,float a=1,u32 c=0xffffffff){g.image(52+k,cx-s/2,cy-s/2,s,s,mixc(c,a));}
 // Stretches a wide piece while its ends keep their shape: e = end width as a part of the picture.
 void strip(int k,float x,float y,float w,float h,float aspect,float e,float a){float ew=std::min(h*aspect*e,w/2);u32 c=mixc(0xffffffff,a);g.imageUV(52+k,x,y,ew,h,0,0,e,1,c);g.imageUV(52+k,x+ew-.5f,y,w-2*ew+1,h,e,0,1-e,1,c);g.imageUV(52+k,x+w-ew,y,ew,h,1-e,0,1,1,c);}
+// A square painted frame pulled to any size: its corners keep their shape, the middle stays open.
+void frame9(int k,float x,float y,float w,float h,u32 c){const float e=.2f,b=44;const float X[4]={x,x+b,x+w-b,x+w},Y[4]={y,y+b,y+h-b,y+h},U[4]={0,e,1-e,1};for(int j=0;j<3;j++)for(int i=0;i<3;i++)if(i!=1||j!=1)g.imageUV(52+k,X[i],Y[j],X[i+1]-X[i],Y[j+1]-Y[j],U[i],U[j],U[i+1],U[j+1],c);}
 void paper(float x,float y,float w,float h,float a){g.rect(x+16,y+h*.16f,w-24,h*.86f,mixc(0x00000070,a),14);strip(UI_LABEL,x,y,w,h,560/154.f,.16f,a);}
 // What a tap does with this object, judged by its name in the game: 0 use, 1 take, 2 talk, 3 open
 int verbOf(const S&nm){ S n;for(char c:nm)n+=(char)tolower((u8)c);auto has=[&](std::initializer_list<const char*> l){for(auto q:l)if(n.find(q)!=S::npos)return true;return false;};

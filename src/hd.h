@@ -27,3 +27,4 @@ struct Hd{
   std::unordered_map<u64,Ent> idx; std::vector<std::array<u8,768>> pals; std::string packPath,root; FILE*fw=nullptr,*fr=nullptr; std::mutex m,fm; std::condition_variable cv;
   std::deque<std::pair<JobP,int>> hi,mid,lo; std::set<u64> queued; std::map<int,std::vector<u64>> libKeys; std::vector<int> nowLibs; std::vector<std::shared_ptr<Lib>> newLibs; std::array<u8,768> nowPal{}; std::map<int,size_t> libFirst; std::vector<std::string> files; std::vector<std::thread> th; std::atomic<bool> gpuOnly{false},quit{false},paused{false}; bool ready=false; size_t fileAt=0,known=0,finished=0; int refPal=-1; int basePal=-1;
 };
+int softPatch(Bitmap&b,const u8*pal);

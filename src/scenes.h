@@ -1,10 +1,12 @@
 #pragma once
 #include <vector>
+#include <utility>
 enum{FX_SNOW=1,FX_EMBER=2,FX_FOG=4,FX_RAYS=8,FX_DUST=16,FX_FLIES=32,FX_HEAT=64,FX_LEAVES=128,FX_STARS=256};
 struct SceneFx{int lib,flags,room;float wind,drip,fire,water;std::vector<std::vector<int>> pools;};  // pools: polygons in world pixels
 const SceneFx&sceneFx(int lib);
 int panelStyle(int lib); // how strictly each side panel avoids repeating objects (right*10+left)
-int sceneAnchor(int lib);
+int sceneAnchor(int lib); const char*sceneName(int lib);
+const std::vector<std::pair<int,std::vector<short>>>&sceneWet();
 int sceneGround(int lib); // what the hero walks on: 0 stone, 1 grass, 2 gravel, 3 wood, 4 snow, 5 ice, 6 water, 7 coins
 struct ScenePlace{float birds,crickets,rumble,camp;}; ScenePlace scenePlace(int lib);
 struct SceneLight{int lib,x,y;float power;int radius;float rgb[3];int fire;};
