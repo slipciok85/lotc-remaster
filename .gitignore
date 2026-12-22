@@ -21,3 +21,4 @@ saves/
 *.o
 *.zip
 dist/
+assets/plus.dat

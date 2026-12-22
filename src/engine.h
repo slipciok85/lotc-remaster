@@ -49,7 +49,7 @@ struct Engine{
   s32 send(int id,std::initializer_list<s32> a){std::vector<s32> v(a);return send(id,v.data(),(int)v.size());}
   s32 send(int id,s32*a,int n);
   void mouseMove(int x,int y); void click(int msg); int hitButton(int x,int y); int hitSprite(int x,int y);
-  bool loadLib(int id,bool quiet=false); int interpScale(int y){return wkS(y);} void wkTest(int x0,int y0,int x1,int y1,int end){wkSeg(x0,y0,x1,y1,0,0);if(end)wkTurn(x1,y1,wk.dir>8?wk.dir*wk.code:wk.dir,end);} void loadQuiet(int id){loadLib(id,true);} void unloadLib(int id); bool hasLib(int id)const; int pageLib()const;
+  bool loadLib(int id,bool quiet=false); int wkZ(int y); int wkS(int y); int wkZone(int x,int y); int interpScale(int y){return wkS(y);} void wkTest(int x0,int y0,int x1,int y1,int end){wkSeg(x0,y0,x1,y1,0,0);if(end)wkTurn(x1,y1,wk.dir>8?wk.dir*wk.code:wk.dir,end);} void loadQuiet(int id){loadLib(id,true);} void unloadLib(int id); bool hasLib(int id)const; int pageLib()const;
   Blob res(u32 type,int id,std::shared_ptr<Lib>*owner=nullptr); BitmapP bitmap(int id);
   bool save(std::vector<u8>&out); bool restore(const std::vector<u8>&in);
   std::string text(int sid)const; void L(const char*fmt,...); s32*ptr(s32 v,int bytes=4); void setPalette(const u8*rgb,int first,int n,int b);
@@ -60,6 +60,6 @@ struct Engine{
   bool showSprite(int id,u32 owner,int z,int cx,int cy,int px,int py,float scale); void hideSprite(int id,u32 owner); void moveSprite(int id,u32 owner,int dx,int dy,int dz,float sc,bool matchLo);
   int startAnim(int id,int x,int y,int z,u32 owner); bool stopAnim(u32 id); void dropAnim(Anim&a,bool hide); void hoverAt(int x,int y);
   int drawText(int sprite,int sid,int l,int t,int r,int b); Font*font(int id);
-  void walkMap(int id); int wkZ(int y); int wkS(int y); int wkZone(int x,int y); int wkCell(int cx,int cy); int wkOpen(int cx,int cy); void wkSeg(int ax,int ay,int bx,int by,int d0,int d1); void wkAdd(int x,int y,int code,int frame); void wkTurn1(int x,int y,int from,int to); bool wkTurn(int x,int y,int from,int to); int wkGo(int x0,int y0,int x1,int y1,int d0,int d1); void wkTick(); void wkEnd(); void wkSkip(); void wkDone(); std::vector<std::pair<int,int>> wkLinks(int za,int zb,int x,int y);
+  void walkMap(int id); int wkCell(int cx,int cy); int wkOpen(int cx,int cy); void wkSeg(int ax,int ay,int bx,int by,int d0,int d1); void wkAdd(int x,int y,int code,int frame); void wkTurn1(int x,int y,int from,int to); bool wkTurn(int x,int y,int from,int to); int wkGo(int x0,int y0,int x1,int y1,int d0,int d1); void wkTick(); void wkEnd(); void wkSkip(); void wkDone(); std::vector<std::pair<int,int>> wkLinks(int za,int zb,int x,int y);
   void walkMsg(int id,s32*a);
 };

@@ -1,0 +1,1108 @@
+# The Drum of Names - the side story of New Game+. Original places, people and text, written for this project.
+# Coordinates are pixels of an 854 x 480 picture. See tools/plus.md for the commands.
+item branch "Stout branch" 0 "Thick as my arm. It would carry a wagon."
+item reeds "Bundle of reeds" 1 "Long, green and tough. Twisted, they make rope."
+item lever "Lever and rope" 0 "A branch with a reed rope tied to it. Not pretty. Strong."
+item hoop "Drum hoop" 2 "A ring of old ash wood. Hundreds of small cuts run along its edge. Each one is a name."
+item ledger "Camp ledger" 8 "Page after page of numbers. Nobody wrote down that the numbers are people."
+item ring "Clay belly" 3 "A ring of fired red clay. It hums when I breathe near it."
+item cord "Winter cord" 6 "A cord that never freezes. It smells of snow and pine."
+item hide "Honest hide" 4 "Pale, thin and perfect. It was paid for, not taken."
+item beater "Bone beater" 5 "Smooth from many hands. Heavier than it looks."
+item chart "Sea chart" 10 "The known coast on the right. On the left, water, and then a shore with no name on it."
+item drum "The Drum of Names" 11 "It is whole. I can feel it waiting."
+
+chapter ford 7 "The Reedhand"
+chapter kiln 19 "The Man Who Listens to Clay"
+chapter hollow 24 "Four Frozen Voices"
+chapter toll 33 "What the Dwarves Wrote Down"
+chapter marsh 42 "The Slow Light"
+chapter shore 47 "Past the Edge of the Map"
+chapter yard 54 "Greywater"
+
+scene ford "Reedwater Ford"
+ bg ford
+ walk 20,470 60,345 330,318 700,330 840,360 840,470
+ scale 470:100 320:62
+ start 640,430
+ light -500,-300,.9,2600,ffe2a0
+ fx rays,leaves
+ amb .35 0 0 .5
+ npc orsha 330,372 172 "Orsha" 420,390
+ hot cart 40,150,290,330 330,400 "Broken cart" use
+ hot wheel 60,300,200,380 250,410 "Sunken wheel" use
+ hot reeds 690,220,840,340 690,380 "Tall reeds" take
+ hot branch 470,300,600,345 540,380 "Fallen branch" take
+ exit hut 0,340,40,470 60,430 "Smoke among the trees" hut if ford_done
+ bead 1 632,300
+ on enter
+  ifnot met_orsha
+   card "The Reedhand"
+   nar "There were clans whose names every child could shout. And there were clans like the Reedhand: a few potters, a few drummers, and one drum. Nobody sang about them. That is why they kept the drum."
+   quest "Talk to the woman at the broken cart."
+  endif
+ end
+ on talk orsha
+  ifnot met_orsha
+   say orsha "Stop there. If you came for the hides, take them. If you came for the hoop, I bite."
+   me "I came because your cart is sinking."
+   say orsha "Hm. An orc who asks nothing and offers something. You did not grow up among us, did you?"
+   me "I grew up in a cage. Among men."
+   say orsha "Then you will understand me better than most. I am Orsha, of the Reedhand. I mend drums. I used to mend one drum."
+   set met_orsha
+   quest "Free Orsha's cart from the mud."
+  endif
+  menu
+   opt "What drum?" once
+    say orsha "The Drum of Names. When one of us was lost, we cut the name into the hoop and beat it once into the skin. As long as the drum was whole, nobody was forgotten."
+    say orsha "The camp soldiers thought it was a war drum. They broke it and carried the pieces off for luck. I kept the hoop."
+   endopt
+   opt "What happens in the camps?" once
+    say orsha "Nothing. That is the horror of it. They sit. They look at the mud. Ask one his name and he has to think. Ask him in the spring and he does not know."
+    me "I have seen that. I thought they had given up."
+    say orsha "They have been put down, like a tool. A tool can be picked up again. I need something loud enough to remind them."
+   endopt
+   opt "Who are the Reedhand?" once
+    say orsha "Nobody you were taught to fear. Eleven families by a river. We were too small to be asked about the war, so we were only told."
+   endopt
+   opt "How do I move the cart?" ifnot ford_done
+    say orsha "With something long and something that ties. I have neither, or I would be gone."
+   endopt
+   opt "Where do we find the other pieces?" if ford_done
+    say orsha "Wherever a soldier can sell a trinket. The clay belly, the hide, the cord, the beater. I will ask. You will walk. You look like you are good at walking."
+   endopt
+   opt "I should go."
+    bye
+   endopt
+  endmenu
+ end
+ on look cart
+  me "One wheel is under the mud up to the axle. Pushing will not help."
+ end
+ on use cart
+  me "Too heavy. The wheel has to come up first."
+ end
+ on look wheel
+  me "If I could get something under it, and pull at the same time."
+ end
+ on use wheel
+  me "My hands only make the hole deeper."
+ end
+ on use branch
+  ifnot got_branch
+   give branch
+   set got_branch
+   me "This will do."
+  endif
+ end
+ on look branch
+  me "It came down in a storm. Still sound."
+ end
+ on use reeds
+  ifnot got_reeds
+   give reeds
+   set got_reeds
+   me "Three handfuls. Twisted together they will hold."
+  endif
+ end
+ on look reeds
+  me "Reedhand. Now I see where the name comes from."
+ end
+ on use branch with reeds
+  call lash
+ end
+ on use reeds with branch
+  call lash
+ end
+ on call lash
+  drop branch
+  drop reeds
+  give lever
+  me "A lever, and a rope to pull it with."
+ end
+ on use wheel with branch
+  me "It slips. I need to pull it from the side while I lift. Something to tie to it."
+ end
+ on use wheel with reeds
+  me "Rope alone only drags the cart sideways."
+ end
+ on use cart with lever
+  call lift
+ end
+ on use wheel with lever
+  call lift
+ end
+ on call lift
+  drop lever
+  sfx wood
+  shake
+  me "Hold on to something!"
+  sfx splash
+  set ford_done
+  say orsha "Ha! Eleven families, and not one of us could lift like that."
+  say orsha "Here. The hoop. I have carried it long enough to know when somebody else should."
+  give hoop
+  say orsha "There is a boy in the charcoal hut behind those trees. A human. He counted us for the camp, and then he ran from it. I have not decided whether to thank him or to eat him. You go first."
+  quest "Find the scribe in the charcoal hut."
+ end
+end
+
+scene hut "Charcoal Burner's Hut"
+ bg hut
+ walk 90,470 150,365 720,365 800,470
+ scale 470:112 360:84
+ start 200,440
+ light 640,250,1,260,ffb050,1
+ light 110,300,.7,200,ff5020,1
+ room 1
+ amb .1 0 .6 0
+ npc tobin 610,392 205 "Tobin" 500,410
+ hot stove 20,150,190,370 210,400 "Iron stove" use
+ hot wheelc 700,235,800,320 660,420 "Brass cipher wheel" use
+ hot rug 330,385,520,440 420,430 "Rug" use
+ hot shutter 380,90,500,230 430,390 "Shuttered window" use
+ exit ford 0,120,60,470 110,440 "Back to the ford" ford
+ bead 2 505,275
+ on enter
+  ifnot met_tobin
+   say tobin "Please! I am unarmed! I have ink. That is all I have. Ink and a very bad cough."
+   me "I am not here to hurt you."
+   say tobin "That is exactly what I would say too, in your place."
+   set met_tobin
+   quest "Win Tobin's trust and learn what the ledger says."
+  endif
+ end
+ on talk tobin
+  menu
+   opt "Orsha says you counted the prisoners." once
+    say tobin "I wrote numbers in a book. Forty blankets, forty bowls, forty orcs. It took me a year to notice that the blankets had better columns."
+    menu
+     opt "You noticed. Many never do."
+      set kind_tobin
+      say tobin "Do not be kind to me. I have not earned it. But thank you."
+      bye
+     endopt
+     opt "A year is a long time to be blind."
+      say tobin "Yes. It is. I think about that every night, if that helps. It does not help me."
+      bye
+     endopt
+    endmenu
+   endopt
+   opt "What is in the ledger?"
+    ifnot hut_done
+     say tobin "Everybody who went into Greywater, and where every stolen thing was sold. It is in the warden's cipher. I had the key by heart, and then I ran for three days without sleep."
+     say tobin "He made us learn it as a rhyme. The moon looks down. It sees the river. The river hides the blade. Three rings, three pictures. I cannot make them turn in my head any more."
+     set rhyme
+    else
+     say tobin "The belly went to a potter in the red canyon. The hide to the dwarves. The beater went to the marsh with a dead man. The cord is only marked with a snowflake."
+    endif
+   endopt
+   opt "Will you help us?" if hut_done
+    say tobin "I can still walk into Greywater by the front gate. They think I am on leave. It is the most useful cowardly thing I have ever done."
+    set tobin_ally
+   endopt
+   opt "Rest. I will come back."
+    bye
+   endopt
+  endmenu
+ end
+ on look wheelc
+  me "Three rings of little pictures around a pointer. It opens the lock on the book."
+ end
+ on use wheelc
+  if hut_done
+   me "The book is open. The wheel has done its work."
+  else
+   puzzle cipher
+   if ok
+    set hut_done
+    sfx lock
+    say tobin "That is it! Moon, river, blade. You read human rhymes better than humans do."
+    me "I was taught to read by people who wanted me to understand orders."
+    say tobin "Then take the book. It should be read by somebody who gets angry."
+    give ledger
+    quest "Follow the pieces: a potter near the orc village knows clay."
+   endif
+  endif
+ end
+ on look stove
+  me "It keeps him warm, and it shows his smoke to the whole forest. He is not good at hiding."
+ end
+ on use stove
+  me "I close the damper a little. Less smoke."
+  set damper
+ end
+ on look rug
+  me "There is a hollow sound under it. A trapdoor. He does have a plan after all."
+ end
+ on use rug
+  me "His way out. I will leave it where it is."
+ end
+ on look shutter
+  me "Moonlight on the river. Nobody is coming."
+ end
+ on use shutter
+  me "Better closed."
+ end
+end
+
+scene kiln "Grask's Kiln Yard"
+ bg kiln
+ walk 30,470 90,350 760,345 830,470
+ scale 470:104 345:74
+ start 720,430
+ light -400,-150,.9,2200,ffb070
+ light 120,270,.7,190,ff7020,1
+ fx dust,ember
+ amb .5 0 .3 0
+ npc grask 610,372 180 "Old Grask" 520,400
+ hot kilndoor 40,150,230,345 250,395 "Kiln" use
+ hot jars 300,240,540,330 420,390 "Five clay jars" use
+ hot chimes 690,90,800,260 700,400 "Bone chimes" use
+ exit fence 800,300,854,470 800,430 "Tracks to the camp" fence if kiln_done
+ bead 3 262,206
+ on enter
+  ifnot met_grask
+   card "The Man Who Listens to Clay"
+   nar "He had been a drummer once, before the light left his eyes. After that he found out that clay also speaks, if one knocks politely."
+   set met_grask
+   quest "Ask the old potter about the clay belly."
+  endif
+ end
+ on talk grask
+  menu
+   opt "You are not afraid of strangers." once
+    say grask "I am blind, boy, not deaf. You walk like a man who was taught to stand in a line. And then you walk like one who hated it."
+   endopt
+   opt "The Drum of Names had a clay belly." ifnot kiln_done
+    say grask "It did. I made it. Then a soldier sold it back to me for two copper coins, cracked right through."
+    say grask "I baked it again. But the kiln will not open for my hands. I locked it with a song, so that I could not break the thing in my anger. Five jars. From the deepest to the highest, like a breath going in."
+    say grask "Do not trust your eyes. A big jar can have a small voice. I had an uncle like that."
+    set jars_told
+    quest "Put the five jars in order, from the deepest voice to the highest."
+   endopt
+   opt "Did you lose somebody?" once
+    say grask "Two sons. One in the war, and I was proud. One after it, sitting on a bench in Greywater, and I was not told for a year."
+    me "What was his name?"
+    say grask "Morrok. There. You see how easy that is? One breath. They could not even spend one breath on it."
+    set morrok
+   endopt
+   opt "Will they listen to a drum?" if kiln_done
+    say grask "There is one way to know. Go to the fence, where nobody looks. Knock. If something in there still knocks back, your drum will have ears to talk to."
+    quest "Go to the fence of the camp and knock."
+   endopt
+   opt "I will leave you to your work."
+    bye
+   endopt
+  endmenu
+ end
+ on look jars
+  me "Five jars. All shapes. He says each one has a voice."
+ end
+ on use jars
+  if kiln_done
+   me "They are in order. The bench hums by itself now."
+  else
+   puzzle jars
+   if ok
+    set kiln_done
+    sfx lock
+    shake
+    say grask "Ahh. There it is. Like a breath going in."
+    say grask "Take it out with both hands. Clay is like people. Strong once it has been through the fire, and still easy to drop."
+    give ring
+    quest "Ask Grask whether anyone in the camp can still hear."
+   endif
+  endif
+ end
+ on look kilndoor
+  me "The door has no handle. Something inside it is waiting for the right sound."
+ end
+ on use kilndoor
+  if kiln_done
+   me "Empty now, and still warm."
+  else
+   me "It will not move. This is not about strength."
+  endif
+ end
+ on look chimes
+  me "Bones and string. The wind plays them. It is not very good."
+ end
+ on use chimes
+  sfx bones
+  say grask "Those are chickens, before you ask."
+ end
+end
+
+scene fence "The Fence of Greywater"
+ bg fence
+ walk 20,470 40,372 820,372 840,470
+ scale 470:100 370:76
+ start 80,430
+ light 660,150,1,330,ffc060
+ light -300,-300,.5,1800,90b0e0
+ fx fog
+ amb .5 .5 0 .1
+ hot tower 560,20,780,300 600,400 "Watchtower" use
+ hot gap 392,150,470,345 430,390 "Gap in the fence" use
+ hot hay 150,250,300,370 260,400 "Hay cart" use
+ exit kiln 0,330,30,470 40,430 "Back to the kiln" kiln
+ bead 4 806,348
+ on enter
+  ifnot fence_seen
+   nar "Greywater. The rain had no reason to stop there, so it did not."
+   set fence_seen
+   quest "Reach the gap in the fence without being seen."
+  endif
+ end
+ on look tower
+  me "One guard, one lantern, one bored hand turning it. It has a rhythm. Everything has."
+ end
+ on use tower
+  me "I am not here for him. Not tonight."
+ end
+ on look gap
+  me "Two logs have shrunk apart. There is somebody sitting behind them."
+ end
+ on look hay
+  me "Good cover. Bad smell."
+ end
+ on use hay
+  me "I wait for the light to pass."
+ end
+ on use gap
+  if fence_done
+   me "Somebody knocks twice, very softly. I knock back."
+  else
+   puzzle stealth
+   if ok
+    me "I knock on the log. Three times. Like a heart."
+    puzzle echo 1
+    if ok
+     set fence_done
+     nar "The hand behind the fence had not moved for a season. Now it knocked, and did not want to stop."
+     me "What is your name?"
+     nar "It took a long time. The rain had gone round the yard twice before the answer came. But it came."
+     quest "They can still hear. Look for the cord in the snow, near the frozen waterfall."
+    endif
+   endif
+  endif
+ end
+end
+
+scene hollow "Drummers' Hollow"
+ bg hollow
+ walk 30,470 90,365 770,365 830,470
+ scale 470:100 362:74
+ start 740,430
+ light 130,300,.9,240,ff9a40,1
+ light 900,-300,.7,2400,c8d0ff
+ fx snow
+ amb .8 0 .1 0
+ hot brazier 70,240,190,360 210,400 "Brazier" use
+ hot mirrors 300,200,560,340 420,390 "Bronze mirrors" use
+ hot drums 200,80,700,200 430,390 "Frozen drums" use
+ exit shrine 800,250,854,470 800,430 "Crack in the ice" shrine if hollow_done
+ bead 5 690,330
+ on enter
+  ifnot hollow_seen
+   card "Four Frozen Voices"
+   nar "Every clan of the mountain once sent one drum here, so that nobody could start a song alone. When the clans marched away, the drums stayed. They are still waiting for the second half of a beat."
+   set hollow_seen
+   quest "Wake the four drums in the ice."
+  endif
+ end
+ on look brazier
+  me "One ember. Somebody came here not long ago, or it never went out."
+ end
+ on use brazier
+  me "I blow on it. The light runs along the bronze and gets lost."
+ end
+ on look mirrors
+  me "Bronze discs on poles. They can be turned. They carried the firelight from drum to drum."
+ end
+ on look drums
+  me "Hide, wood, bone. Different clans, the same height. Nobody stood above the others here."
+ end
+ on use drums
+  if hollow_done
+   sfx drum
+   me "Four voices. Still a little hoarse."
+  else
+   me "Frozen solid. They need warmth, not force."
+  endif
+ end
+ on use mirrors
+  if hollow_done
+   me "The light goes where it should."
+  else
+   puzzle mirrors
+   if ok
+    set hollow_done
+    sfx drum
+    shake
+    nar "One. Two. Three. Four. The hollow took a breath that it had been holding for years, and somewhere behind the ice, something with hooves answered."
+    quest "Follow the sound through the crack in the ice."
+   endif
+  endif
+ end
+end
+
+scene shrine "The Winter Shrine"
+ bg shrine
+ walk 30,470 90,385 560,385 800,440 820,470
+ scale 470:100 385:80
+ start 90,440
+ light 420,-200,.8,900,a0d8ff
+ light 690,250,.8,260,80d0ff
+ fx dust
+ room 4
+ amb .2 .8 0 0
+ ice 60,250,560,250,560,380,60,380
+ hot altar 610,190,800,370 590,420 "Altar" use
+ hot lake 100,250,560,375 330,410 "Frozen lake" use
+ hot blocks 240,200,480,250 340,400 "Blocks of ice" use
+ exit hollow 0,200,40,470 70,440 "Back to the hollow" hollow
+ bead 6 118,352
+ on enter
+  ifnot shrine_seen
+   nar "It was not a god. It was only very old, and very cold, and it liked company."
+   set shrine_seen
+   quest "Cross the ice to the altar."
+  endif
+ end
+ on look altar
+  me "Antlers made of ice. A cord is wound around them. It is the only thing here without frost on it."
+ end
+ on look lake
+  me "Smooth as a blade. Once I slide, I will not stop until something stops me."
+ end
+ on look blocks
+  me "They are standing in the way. Or they are the way."
+ end
+ on use blocks
+  call cross
+ end
+ on use lake
+  call cross
+ end
+ on use altar
+  call cross
+ end
+ on call cross
+  if shrine_done
+   me "The antlers are bare now. The cold feels friendlier."
+  else
+   puzzle slide
+   if ok
+    set shrine_done
+    nar "The ice lowered its head. It did not give the cord away. It asked for something in return, as winter does: a promise to come back in the spring."
+    menu
+     opt "I promise."
+      set promise
+      nar "The cave warmed by the width of one breath."
+      bye
+     endopt
+     opt "I do not make promises that I may not live to keep."
+      nar "The ice considered this. It had heard many promises. It had heard very few honest answers."
+      bye
+     endopt
+    endmenu
+    give cord
+    quest "The hide was sold to the dwarves. Look near their gryphon road."
+   endif
+  endif
+ end
+end
+
+scene toll "The Abandoned Toll"
+ bg toll
+ walk 30,470 80,365 780,365 830,470
+ scale 470:98 362:72
+ start 90,430
+ light 430,80,.9,420,ffb060
+ room 3
+ amb .2 .4 .2 0
+ hot scale 270,60,600,340 430,390 "Toll scale" use
+ hot weights 60,190,230,340 200,400 "Stone weights" use
+ hot bell 640,120,720,220 650,390 "Brass bell" use
+ hot gate 720,110,840,350 720,400 "Portcullis" use
+ exit archive 760,350,854,470 800,430 "Through the gate" archive if toll_done
+ bead 7 246,336
+ on enter
+  ifnot toll_seen
+   card "What the Dwarves Wrote Down"
+   nar "Dwarves do not trust gates that can be opened by strength. Strength is common. They built one that opens for the honest."
+   set toll_seen
+   quest "Pay the toll and open the gate."
+  endif
+ end
+ on look scale
+  me "A stone the size of an ox sits on one side. The other side wants the same weight. Not more. Not less."
+ end
+ on look weights
+  me "Seven square stones. A number is cut into each of them. There is a line below: three stones pay for one traveller."
+ end
+ on use weights
+  call pay
+ end
+ on use scale
+  call pay
+ end
+ on call pay
+  if toll_done
+   me "The scale is level. I paid the full price."
+  else
+   puzzle scales
+   if ok
+    set toll_done
+    sfx chain
+    shake
+    me "Even. The gate goes up by itself."
+    quest "Go through the gate."
+   endif
+  endif
+ end
+ on look bell
+  me "For complaints, it says. The rope has never been used."
+ end
+ on use bell
+  sfx bell
+  me "I had no complaint. I only wanted to hear it."
+  set bell
+ end
+ on look gate
+  me "Iron as thick as my leg."
+ end
+ on use gate
+  if toll_done
+   me "It is open."
+  else
+   me "It does not even notice me."
+  endif
+ end
+end
+
+scene archive "Flintquill's Archive"
+ bg archive
+ walk 60,470 120,372 760,372 820,470
+ scale 470:104 370:78
+ start 120,430
+ light 120,270,.9,280,ffa040,1
+ light 690,230,.7,200,a0ffb0
+ room 1
+ amb 0 0 .5 0
+ npc brunna 600,392 150 "Brunna" 500,410
+ hot stand 340,180,500,340 420,400 "Book stand" use
+ hot ladder 230,40,320,340 290,400 "Rolling ladder" use
+ hot fire 40,170,190,360 200,410 "Fireplace" use
+ exit toll 0,150,50,470 80,440 "Back to the toll" toll
+ bead 8 548,150
+ on enter
+  ifnot met_brunna
+   say brunna "Shut the door, you are letting the weather read my books. Oh. You are green. Well, shut it anyway."
+   me "I paid the toll."
+   say brunna "Aye, I heard the scale. First honest weight in eleven years. Brunna Flintquill, keeper of things that people would like to forget."
+   set met_brunna
+   quest "Ask Brunna about the hide."
+  endif
+ end
+ on talk brunna
+  menu
+   opt "I am looking for a hide. It belonged to a drum." ifnot archive_done
+    say brunna "It belongs to the drum. We bought it from a soldier, and I wrote down that he was lying. It is locked in the wall, and the lock is the stand over there."
+    say brunna "Five books, in the order in which things happened. My apprentice took them all out to dust them. He is now an apprentice baker."
+    set books_told
+    quest "Put Brunna's five books in the right order."
+   endopt
+   opt "Why would a dwarf keep orc things?" once
+    say brunna "Because one day somebody will ask who was here, and somebody else will say: nobody. I cannot stand a wrong answer, lad."
+    say brunna "I do not have to like you to write down that you were here."
+   endopt
+   opt "Do you have the names from Greywater?" if archive_done
+    ifnot names_done
+     say brunna "Your scribe wrote numbers. But the warden bought his iron from us, and we do not sell to numbers. We made him sign for every chain. Name by name."
+     say brunna "Three hundred and twelve. I will copy them for you. No charge. Do not tell anyone about the no charge."
+     set names_done
+    else
+     say brunna "Three hundred and twelve names. I checked them twice, and then I had to sit down."
+    endif
+   endopt
+   opt "Good night, keeper."
+    bye
+   endopt
+  endmenu
+ end
+ on look stand
+  me "Five empty places, and five heavy books on the floor."
+ end
+ on use stand
+  if archive_done
+   me "In order. She will know if I touch them."
+  else
+   puzzle tomes
+   if ok
+    set archive_done
+    sfx lock
+    say brunna "Ha! Right to the page. You were wasted on fighting."
+    say brunna "There. The hide. The hunter who first sold it to us wrote on the inside: paid in full, no blood owed. I always liked that."
+    give hide
+    quest "Ask Brunna whether anyone wrote down the names of the prisoners."
+   endif
+  endif
+ end
+ on look ladder
+  me "It is made for shorter legs."
+ end
+ on use ladder
+  sfx wood
+  say brunna "If you break it, I write it down!"
+ end
+ on look fire
+  me "Books and a fire in the same room. Dwarves are braver than people say."
+ end
+ on use fire
+  me "Warm."
+ end
+end
+
+scene marsh "Lantern Marsh"
+ bg marsh
+ walk 20,470 60,372 640,372 760,420 780,470
+ scale 470:98 370:74
+ start 80,430
+ light 300,220,.6,320,70ffc0
+ light 620,190,.5,260,70b0ff
+ fx fog,flies
+ amb .4 .4 0 .5
+ water 560,330,850,330,850,372,700,372
+ npc keeper 700,400 178 "The Ferrywoman" 610,420
+ hot boat 760,330,854,430 690,430 "Flat boat" use
+ hot lanterns 150,110,420,330 300,400 "Lantern posts" use
+ hot chapel 430,60,560,240 470,390 "Sunken chapel" use
+ bead 9 128,350
+ on enter
+  ifnot met_keeper
+   card "The Slow Light"
+   nar "The dead of that country were not evil. They had simply been told to wait, and nobody had come back to tell them that they could stop."
+   set met_keeper
+   quest "Speak to the ferrywoman."
+  endif
+ end
+ on talk keeper
+  menu
+   opt "Are you dead?" once
+    say keeper "I have not asked. It seemed rude. The boat still floats, and somebody has to sit in it."
+   endopt
+   opt "A man was buried here with a bone beater." ifnot marsh_done
+    say keeper "He is on the far bank, with his boots on. He holds on to it. He is afraid that he will be asked for it, and more afraid that he will not."
+    say keeper "The lanterns know the way. Remember this. Never trust the green. Never follow the light that dances. And when two are left, take the lower one."
+    set marsh_told
+    quest "Cross the marsh by the right lanterns."
+   endopt
+   opt "Why do you stay?" once
+    say keeper "Because the last thing I said to my daughter was: wait here. She did. I would like to be where she can find me."
+    menu
+     opt "What is her name?"
+      say keeper "Linnet. Oh. I have not said that aloud since the water came."
+      set linnet
+      bye
+     endopt
+     opt "I am sorry."
+      say keeper "So am I, dear. It passes the time."
+      bye
+     endopt
+    endmenu
+   endopt
+   opt "Can the boat take you away from here?" if marsh_done
+    say keeper "It always could. I think I was waiting for a passenger who wanted nothing. You are close. Off you go."
+   endopt
+   opt "Farewell."
+    bye
+   endopt
+  endmenu
+ end
+ on look boat
+  me "No oars. It does not seem to miss them."
+ end
+ on use boat
+  me "She did not invite me."
+ end
+ on look chapel
+  me "It leans like somebody trying to hear something under the water."
+ end
+ on use chapel
+  me "I leave the drowned their roof."
+ end
+ on look lanterns
+  me "Three paths of lights. Some burn steadily. Some do not want me to arrive."
+ end
+ on use lanterns
+  if marsh_done
+   me "The way is dark again. It is resting."
+  else
+   puzzle marsh
+   if ok
+    set marsh_done
+    nar "He lay on the far bank with his boots on. When the orc asked, politely, the hand opened. It had been closed for such a long time that it creaked."
+    give beater
+    if linnet
+     nar "And on the way back, one small light walked beside him for a while, and then ran ahead, to the boat."
+    endif
+    quest "Every piece has been found but one: a way out. Look on the black shore."
+   endif
+  endif
+ end
+end
+
+scene shore "The Black Shore"
+ bg shore
+ walk 40,470 110,368 700,368 800,470
+ scale 470:100 366:74
+ start 690,430
+ light 460,300,.7,230,ff9040,1
+ light -300,-100,.7,1800,ff6040
+ fx ember
+ amb .8 0 .4 .8
+ water 700,300,854,300,854,366,720,366
+ npc nizzle 330,384 128 "Nizzle" 440,410
+ hot wreck 20,60,290,350 260,400 "Broken ship" use
+ hot table 390,250,560,350 480,400 "Crate with a torn map" use
+ hot sea 660,180,854,330 680,400 "Open sea" use
+ bead 10 612,352
+ on enter
+  ifnot met_nizzle
+   card "Past the Edge of the Map"
+   say nizzle "Customer! Do not step on the gears. Do not step on the glue. In fact, float, if you can."
+   set met_nizzle
+   quest "See what the goblin is building."
+  endif
+ end
+ on talk nizzle
+  menu
+   opt "What are you building?" once
+    say nizzle "A ship out of a ship. Cheaper than wood. Nizzle Threebolt, shipbreaker. I used to only break them. This is me growing as a person."
+   endopt
+   opt "Where will it go?"
+    ifnot shore_done
+     say nizzle "West! There is a chart. There was a chart. There was a disagreement between me, the chart, and a seagull."
+     say nizzle "Put it back together, and I will tell you what my old captain saw out there. Free of charge. I feel ill just saying that."
+     quest "Put the torn sea chart back together."
+    else
+     say nizzle "Red hills, he said. Big sky, nobody's fence on it. Hot as a boiler and twice as empty. Goblins cannot sell empty. But you, you look like people who could use some."
+    endif
+   endopt
+   opt "How many could a ship like that carry?" if shore_done
+    say nizzle "This one? Thirty, if nobody breathes in at the same time. But somebody with a bigger army could borrow bigger ships. I say borrow. You know what I mean."
+    me "I am not a thief."
+    say nizzle "No, no. You are a customer with a delayed payment."
+    set ships
+   endopt
+   opt "What do you want for the chart?" if shore_done
+    say nizzle "Name something after me. Anything. A hill. A well. A very ugly rock."
+    menu
+     opt "A well. People will be glad to see it."
+      set nizzle_well
+      say nizzle "A well! They will be thirsty, and they will think of me. That is marketing."
+      bye
+     endopt
+     opt "The ugliest rock I can find."
+      set nizzle_rock
+      say nizzle "You remembered the details. I am touched."
+      bye
+     endopt
+    endmenu
+   endopt
+   opt "Good luck with the seagull."
+    bye
+   endopt
+  endmenu
+ end
+ on look wreck
+  me "Half ship, half workshop. The half that floats is not finished."
+ end
+ on use wreck
+  say nizzle "Hands off the bow! It is only holding on out of politeness."
+ end
+ on look table
+  me "A sea chart, in nine pieces. Some of them have been chewed."
+ end
+ on use table
+  if shore_done
+   me "The coast on the right I know. The one on the left has no name yet."
+  else
+   puzzle map
+   if ok
+    set shore_done
+    say nizzle "Look at that! Not even a gap where the seagull was."
+    give chart
+    me "There is a shore here. Nobody has written anything on it."
+    say nizzle "Best kind. Nobody to argue with about the spelling."
+    quest "All pieces are together. Orsha is waiting outside the castle, near Greywater."
+   endif
+  endif
+ end
+ on look sea
+  me "I have never seen so much of anything that nobody owned."
+ end
+ on use sea
+  me "Not yet."
+ end
+end
+
+scene yard "Greywater, Before Dawn"
+ bg yard
+ walk 40,470 110,368 750,368 820,470
+ scale 470:100 366:74
+ start 110,430
+ light 430,-150,.7,900,ffb0c0
+ light 200,150,.6,220,ffb050
+ light 660,150,.6,220,ffb050
+ fx fog
+ amb .4 .2 .1 0
+ npc orsha 260,392 172 "Orsha" 350,410
+ npc tobin 160,384 168 "Tobin" 240,420 if tobin_ally
+ npc holt 640,380 186 "Warden Holt" 540,410 if holt_here
+ hot platform 350,220,520,350 430,390 "Wooden platform" use
+ hot barracks 560,110,840,340 620,400 "Barracks" use
+ hot gate 370,70,500,215 430,380 "Camp gate" use
+ bead 11 790,360
+ on enter
+  ifnot yard_seen
+   card "Greywater"
+   nar "Three hundred and twelve people slept in Greywater that night. The guards had been called away to the castle, where, they were told, something was going badly wrong."
+   set yard_seen
+   quest "Bring the pieces of the drum to Orsha."
+  endif
+ end
+ on talk orsha
+  if yard_done
+   say orsha "Go. You have a castle to finish. We will be on the road west before the sun is up, and we will not be quiet."
+  else
+   if drum_done
+    say orsha "It is whole. Climb up there and hit it like you mean it. I would, but it asked for you."
+   else
+    call build
+   endif
+  endif
+ end
+ on call build
+  ifitems hoop,ring,cord,hide,beater
+   say orsha "Hoop. Belly. Cord. Hide. Beater. Move your elbow. Move your other elbow. There."
+   sfx drum
+   say orsha "Do you hear that? It is not even being played. It is only happy."
+   drop hoop
+   drop ring
+   drop cord
+   drop hide
+   drop beater
+   give drum
+   set drum_done
+   quest "Play the Drum of Names on the platform."
+  else
+   say orsha "Not yet. A drum with a piece missing is a bucket."
+   missing
+   quest "Find the missing pieces. The cairns show the way back to every place."
+  endif
+ end
+ on talk tobin
+  say tobin "The gate is unlocked. I told them it was for the laundry cart. There is no laundry cart. There has never been any laundry."
+ end
+ on look platform
+  me "They stood here every morning to be counted."
+ end
+ on use platform
+  ifnot drum_done
+   me "Orsha should put the drum together first."
+  else
+   if yard_done
+    me "Nobody will be counted here again."
+   else
+    set holt_here
+    say holt "You there! Off the platform! Who gave you that thing?"
+    me "The people you wrote down as numbers."
+    say holt "They will not get up for you. I have watched them for two years. There is nothing left in there."
+    puzzle rhythm
+    if ok
+     call wake
+    endif
+   endif
+  endif
+ end
+ on call wake
+  set yard_done
+  shake
+  nar "At the first beat, one of them lifted his head. At the second, he was not the only one. By the tenth, the doors were open, and nobody could say afterwards who had opened them."
+  if names_done
+   me "I have your names. All of them. I will read them once, and you will answer."
+   nar "It took until sunrise. Three hundred and twelve times somebody said: here."
+  else
+   me "Say your names. Loudly. I want him to hear them."
+   nar "They began slowly. Then they began to help one another."
+  endif
+  if morrok
+   me "And one for Morrok, who sat on that bench. Grask sends him his breath."
+  endif
+  say holt "What. What are you going to do with me?"
+  menu
+   opt "You will read the names aloud. Every one."
+    set holt_read
+    say holt "I... Arrak. Benna. Dorgul..."
+    nar "Somewhere around the hundredth name his voice broke. He went on without it."
+    bye
+   endopt
+   opt "Nothing. You will walk home, and you will remember."
+    set holt_free
+    say holt "That is all?"
+    me "It is not a small thing. You will see."
+    bye
+   endopt
+   opt "You will sit on the bench until your own people find you."
+    set holt_bench
+    nar "He sat. Nobody guarded him. That was the worst part of it."
+    bye
+   endopt
+  endmenu
+  if tobin_ally
+   say tobin "The gate is open. All of it. I even took it off the hinges. I was nervous, and I had a crowbar."
+  endif
+  say orsha "West, then. The goblin's shore. Finish what you came for, son of nobody's cage, and come after us."
+  quest "Finish your own story. The freed prisoners are on their way to the sea."
+ end
+ on look barracks
+  me "No sound. Not even snoring. People who dream snore."
+ end
+ on use barracks
+  if yard_done
+   me "Empty. The doors are still swinging."
+  else
+   me "I could break the door. They would only look at me. They have to stand up by themselves."
+  endif
+ end
+ on look gate
+  me "It was built to keep them in. It opens inwards. Nobody ever tried it."
+ end
+ on use gate
+  me "Not without them."
+ end
+end
+
+scene cliff "The Western Cliff"
+ bg cliff
+ walk 40,470 110,360 770,360 820,470
+ scale 470:100 358:72
+ start 120,430
+ light 900,120,.9,1500,ffdca0
+ fx leaves
+ amb .5 0 .2 .5
+ npc orsha 470,382 172 "Orsha" 380,400
+ npc tobin 620,372 160 "Tobin" 540,400 if tobin_ally
+ hot fire 300,330,420,400 300,420 "Small fire" use
+ hot sea 520,120,854,300 640,390 "The sea" use
+ bead 12 214,338
+ on enter
+  ifnot cliff_seen
+   card "After"
+   nar "The castle had fallen, and the songs about that were already being written. This is about the morning after, for which nobody writes songs."
+   set cliff_seen
+  endif
+ end
+ on talk orsha
+  menu
+   opt "How are they?" once
+    say orsha "Loud. They argue about soup. A woman hit a man with a ladle yesterday. I cried, I was so happy."
+   endopt
+   opt "Will you keep the drum?" once
+    say orsha "For now. Somebody young should learn it. I have my eye on a girl who cannot sit still."
+    if promise
+     say orsha "And in the spring we take the cord back to its mountain. You promised. I heard that you promised. Winter talks."
+    endif
+   endopt
+   opt "There is a land in the west. Red hills, a big sky." once
+    say orsha "What is it called?"
+    me "Nothing, yet."
+    say orsha "Then somebody will have to name it. Name it after someone who should have seen it."
+    nar "He thought of a father whom he had never met. He did not say it aloud. Not yet."
+    if nizzle_well
+     me "I owe a goblin a well."
+    endif
+    if nizzle_rock
+     me "I owe a goblin an ugly rock."
+    endif
+   endopt
+   opt "It is time."
+    say orsha "Then one more beat. Not for the dead. For whoever comes next."
+    sfx drum
+    if holt_read
+     nar "It is said that a man in a small village far away reads a list of names aloud, once a year, although nobody there understands why."
+    endif
+    if holt_free
+     nar "It is said that a man far away took down the fence around his own garden that spring, and could not explain it."
+    endif
+    if holt_bench
+     nar "It is said that a man far away cannot sit on a bench. He stands in church, in the rain, everywhere."
+    endif
+    if allbeads
+     nar "Twenty-four beads were tied to the drum before the ships left. The names on them had been lost. They are not lost any more."
+    endif
+    nar "The Drum of Names went west. If you ever walk through a dusty red land, and hear a beat in the evening, and nobody can tell you who started it: that is all right. It is meant to be answered."
+    set epilogue
+    finish
+   endopt
+  endmenu
+ end
+ on talk tobin
+  say tobin "I am learning the language. So far I can say good morning, thank you, and please put me down."
+ end
+ on look fire
+  me "They kept it small. Old habits."
+ end
+ on use fire
+  me "I add a branch. We do not have to hide any more."
+ end
+ on look sea
+  me "Somewhere behind that light."
+ end
+ on use sea
+  me "Soon."
+ end
+end
+
+hint met_orsha - "Somebody is standing next to a broken cart."
+hint ford_done met_orsha "The cart needs something long and something that ties." "Look for a fallen branch and for the reeds on the bank." "Take both, use one with the other in your inventory, then use the lever with the wheel."
+hint hut_done ford_done "The scribe's hut lies behind the trees, to the left of the ford." "Tobin remembers a rhyme. Ask him about the ledger." "Turn the three rings to moon, river, blade."
+hint kiln_done - "The orc village has a potter. Look for a cairn near the camp fire." "Knock on each jar and listen. Size means nothing." "Swap two jars at a time until each one sounds higher than the one before it."
+hint fence_done kiln_done "The gap in the fence is worth a visit." "Watch the lantern. It always takes the same way." "Rest behind cover, move when the light has just passed, then repeat the knocks."
+hint hollow_done - "A cairn stands near the frozen waterfall." "The ember's light has to touch every drum." "Turn one mirror at a time, starting at the brazier."
+hint shrine_done hollow_done "Behind the crack in the ice lies a lake." "You slide until something stops you. Look for the last stop before the altar and work backwards." "Try right and down first."
+hint toll_done - "There is a cairn on the way to the dwarves." "Three stones, no more and no fewer." "Two heavy stones and a light one."
+hint archive_done toll_done "Brunna's books belong in the order of the events." "Something has to be built before it can fall." "Read the backs of the books again: each one mentions the one before it."
+hint marsh_done - "The marsh of the dead has its own cairn." "Not the green one. Not the dancing one." "Of the two that remain, take the lower one."
+hint shore_done - "A goblin is at work on the black shore." "The corners of the chart have a frame." "Start with the compass, then follow the coast line."
+hint drum_done - "Orsha waits outside the castle, near Greywater." "She needs the hoop, the clay belly, the cord, the hide and the beater." "Use a cairn to go back to any place where something is missing."
+hint yard_done drum_done "The platform in the yard is waiting for a drummer." "Hit the drum when the ring closes." "If you miss, Orsha helps you find the beat."
+
+name 1 "Vorka" "Built boats that never sank, and was seasick in all of them."
+name 2 "Tahl" "Could whistle two notes at once. Nobody else has managed it since."
+name 3 "Morga" "Planted an apple tree in a war camp. It bore fruit."
+name 4 "Hesh" "Shared his blanket with the guard's dog."
+name 5 "Little Druun" "Was nine, and very brave, and wanted that written down."
+name 6 "Skarra" "Climbed the ice alone to bring down a stranger."
+name 7 "Obbak" "Lost every arm-wrestling match of his life and never missed one."
+name 8 "Zenna" "Taught herself to read from a wanted poster. It was hers."
+name 9 "Rukh" "Went back for the old ones. Twice."
+name 10 "Ishka" "Mended nets, quarrels and one broken heart."
+name 11 "Dorn" "Sang under his breath on every march. The sergeant pretended not to hear."
+name 12 "Asha" "Saw the sea once and talked about it for forty years."
+name 13 "Korgul Halfstep" "Limped into every battle and walked straight out of them."
+name 14 "Belka" "Kept bees. In a siege."
+name 15 "Trogg" "Said sorry first."
+name 16 "Yarna" "Knew the way home from anywhere."
+name 17 "Kolm" "Carried water. Nobody remembers a battle that he was in. Everybody drank."
+name 18 "Two-Knives Marn" "Only ever used them for cooking."
+name 19 "Sill" "Told the children that thunder is the sky moving its furniture."
+name 20 "Old Hargha" "Outlived three chieftains and gave all of them advice."
+name 21 "Pell" "Drew horses on every wall she was locked behind."
+name 22 "Urzoth" "Forgave his brother on the last day that it was possible."
+name 23 "Nim" "Laughed at the wrong moment, always, and was always missed."
+name 24 "The one from the river" "Nobody knew the name. So the bead says: we knew you were here."

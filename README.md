@@ -6,6 +6,15 @@ An unofficial, from-scratch engine for *Warcraft Adventures: Lord of the Clans* 
 
 **No game files are included.** The engine reads your own copy of the game: pictures, sounds, voices, videos and scripts stay in your folder and are never changed. This project is not affiliated with or endorsed by Blizzard Entertainment.
 
+## Download
+
+| System | Package |
+|---|---|
+| Windows 10 / 11 | [LotC-Remaster-Windows.zip](https://github.com/slipciok85/lotc-remaster/raw/downloads/LotC-Remaster-Windows.zip) |
+| Linux (64-bit) | [LotC-Remaster-Linux.tar.gz](https://github.com/slipciok85/lotc-remaster/raw/downloads/LotC-Remaster-Linux.tar.gz) |
+
+While this repository is private, the links work only for people who have access to it and are signed in to GitHub.
+
 ## Install
 
 1. Unpack the program anywhere.
@@ -29,6 +38,10 @@ Command line: `lotc-remaster --game <folder>`. Settings and saves live in the us
 - **Normal and Hard difficulty.** In Hard things have no name until you have looked at them, and there are no hints, no highlight and no quick saves.
 - **Subtitles** with size control, and a log of everything said so far.
 - Quick save, autosave, ten save slots with pictures, skippable videos, fast-forward, finish-walking, highlight of everything you can interact with.
+
+## New Game+ (in development)
+
+*New Game* stays the original campaign. *New Game+* is the same campaign with a second story beside it: twelve new places, eleven puzzles, new characters, choices that are remembered, twenty-four names to find, a journal and hints. The story, puzzles and controls are finished; the painted scenes, voices and music are not. The menu shows New Game+ once its pictures are in `assets/plus`.
 
 ## Controls
 
@@ -63,9 +76,11 @@ Packages for both: `tools/package.sh`.
 | `src/widen.*` `tools/panels.cpp` | Side panel experiments (not used by default) |
 | `src/main.cpp` `src/hud.inl` `src/pad.inl` | Program, interface, gamepad |
 | `src/hd.*` `tools/hd-weights.py` `assets/hd.dat` | HD pictures: network, cache, weights |
+| `src/plus.inl` `src/puzzles.inl` `assets/plus/story.txt` `tools/pack-plus.py` | New Game+: engine, puzzles, story, packing |
+| `src/plustest.inl` | Automatic playthrough of New Game+ |
 | `src/interp.h` | Smooth camera moves in videos |
 | `assets/menu.dat` | Menu animation (original artwork) |
 
 ## Credits
 
-SDL2 (zlib), stb (public domain), pl_mpeg (MIT), Real-ESRGAN compact models by Xintao Wang and contributors (BSD-3-Clause, half-precision copy in `assets/hd.dat`), fonts Metamorphous and Alegreya (SIL OFL). Menu and interface artwork was generated for this project with ElevenLabs and contains nothing from the game.
+SDL2 (zlib), stb (public domain), pl_mpeg (MIT), minimp3 (CC0), Real-ESRGAN compact models by Xintao Wang and contributors (BSD-3-Clause, half-precision copy in `assets/hd.dat`), fonts Metamorphous and Alegreya (SIL OFL). Menu and interface artwork was generated for this project with ElevenLabs and contains nothing from the game.
