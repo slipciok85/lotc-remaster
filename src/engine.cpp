@@ -94,7 +94,7 @@ int Engine::drawText(int spr,int sid,int l,int t,int r,int b){ Font*f=font(textF
   return ty-t; }
 // ---------------------------------------------------------------- native messages
 s32 Engine::native(int id,s32*a,int n,bool&h){
-  s32 z[24]={}; if(n<20){memcpy(z,a,n*4);a=z;} h=true; auto put=[&](s32 p,s32 v){if(s32*q=ptr(p))memcpy(q,&v,4);};
+  s32 z[24]={}; if(n<20){if(n>0)memcpy(z,a,n*4);a=z;} h=true; auto put=[&](s32 p,s32 v){if(mem32*q=ptr(p))memcpy(q,&v,4);};
   auto fname=[&](int s){std::string t=text(s);size_t k=t.find_last_of("\\/:");if(k!=std::string::npos)t=t.substr(k+1);for(auto&c:t)if(!isalnum((u8)c)&&c!='.'&&c!='_'&&c!='-')c='_';return saveDir+"/script_"+low(t);};
   if(id>=36001&&id<=36018){ switch(id){ case 36003:walkMap(a[0]);return 0; case 36004:walkMsg(id,a);return 0; case 36005:wk.stepA=a[0];wk.stepB=a[1];wk.stepC=a[2];return 0; case 36007:wkDone();return 0; case 36008:return wkS(a[0]); case 36009:return wkZ(a[0]);
       case 36010:wk.x=a[0];wk.y=a[1];wk.zone=wkZone(a[0],a[1]);return 0; case 36011:wk.dir=a[0];return 0; case 36012:return wkGo(wk.x,wk.y,a[0],a[1],a[2],a[3]); case 36001:return wkGo(a[0],a[1],a[2],a[3],a[4],a[5]); case 36014:put(a[0],wk.x);put(a[1],wk.y);put(a[2],wk.dir);return wk.moving; case 36015:return wkZone(a[0],a[1]); case 36016:wk.paused=a[0]!=0;return 0; case 36017:wkSkip();return 0; } return 0; }
@@ -111,11 +111,11 @@ s32 Engine::native(int id,s32*a,int n,bool&h){
    case 35021:{auto b=bitmap(a[0]);bgId=a[0];scrollX=scrollY=0;bg=b?std::make_shared<Bitmap>(*b):nullptr;bgRev++;return 1;} case 35022:return 0;
    case 35023:sprites.clear();spriteText.clear();return 0; case 35024:showSprite(a[0],a[1],a[4],0,0,a[2],a[3],100);return 0; case 35025:hideSprite(a[0],a[1]);return 0;
    case 35026:quitting=true;if(host.quit)host.quit();return 0;
-   case 35027:case 35028:{ s32*p=ptr(a[1],std::max(a[3],0)); if(!p||a[3]<=0)return 0; std::string f=fname(a[0]); if(id==35028){FILE*q=fopen(f.c_str(),"rb");if(!q)return 0;fseek(q,a[2],SEEK_SET);bool ok=fread(p,1,a[3],q)==(size_t)a[3];fclose(q);return ok;} FILE*q=fopen(f.c_str(),"r+b");if(!q)q=fopen(f.c_str(),"w+b");if(!q)return 0;fseek(q,a[2],SEEK_SET);bool ok=fwrite(p,1,a[3],q)==(size_t)a[3];fclose(q);return ok; }
+   case 35027:case 35028:{ mem32*p=ptr(a[1],std::max(a[3],0)); if(!p||a[3]<=0)return 0; std::string f=fname(a[0]); if(id==35028){FILE*q=fopen(f.c_str(),"rb");if(!q)return 0;fseek(q,a[2],SEEK_SET);bool ok=fread(p,1,a[3],q)==(size_t)a[3];fclose(q);return ok;} FILE*q=fopen(f.c_str(),"r+b");if(!q)q=fopen(f.c_str(),"w+b");if(!q)return 0;fseek(q,a[2],SEEK_SET);bool ok=fwrite(p,1,a[3],q)==(size_t)a[3];fclose(q);return ok; }
    case 35029:{BitmapP b;for(auto&s:sprites)if(s.id==a[0]&&!(s.owner>>16)){b=s.bmp;break;} if(!b)b=bitmap(a[0]);put(a[1],b?b->w:0);put(a[2],b?b->h:0);return b!=nullptr;}
    case 35031:return showSprite(a[0],a[1],a[2],a[3],a[4],a[5],a[6],*(float*)&a[7]);
    case 35032:return startAnim(a[0]&0xffff,a[1],a[2],a[3],a[0]&0xffff0000);
-   case 35033:{s32*p=ptr(a[0]);Blob b;int s=a[1]; b=res(T_STR,s);if(!b||!p)return 0;int k=std::min<int>(rd16(b.p),b.n-2);if(!strCow(p))return 0;auto&q=str[*p]->s;q.assign(k,0);for(int i=0;i<k;i++)q[i]=b.p[2+i];return k;}
+   case 35033:{mem32*p=ptr(a[0]);Blob b;int s=a[1]; b=res(T_STR,s);if(!b||!p)return 0;int k=std::min<int>(rd16(b.p),b.n-2);if(!strCow(p))return 0;auto&q=str[*p]->s;q.assign(k,0);for(int i=0;i<k;i++)q[i]=b.p[2+i];return k;}
    case 35035:return 0;
    case 35036:return 0;
    case 35037:textAlign=a[0];textWrap=a[1]==0;return 1; case 37501:textFont=a[0];return font(a[0])!=nullptr; case 37500:return drawText(a[0],a[1],a[2],a[3],a[4],a[5]);
@@ -128,7 +128,7 @@ s32 Engine::native(int id,s32*a,int n,bool&h){
    case 35050:moveSprite(a[0],0,a[1],a[2],a[3],(float)a[4],false);return 1; case 35055:moveSprite(a[0],a[1],a[2],a[3],a[4],(float)a[5],true);return 1;
    case 35051:return 0; case 35052:{Timer&t=timers[a[0]&15];if(a[1]==0){if(!t.count){t.count=t.paused;t.start+=now;t.paused=0;}}else if(t.count){t.paused=t.count;t.start-=now;t.count=0;}return 0;} case 35053:return 1;
    case 35054:if(host.soundVolume)host.soundVolume(a[0],a[1]);return 1;
-   case 35056:{if(!a[0]){setPalette(nullptr,0,0,a[3]);return 1;}s32*p=ptr(a[0],std::max(a[2],1)*3);if(p)setPalette((u8*)p,a[1],a[2],a[3]);return 1;}
+   case 35056:{if(!a[0]){setPalette(nullptr,0,0,a[3]);return 1;}mem32*p=ptr(a[0],std::max(a[2],1)*3);if(p)setPalette((u8*)p,a[1],a[2],a[3]);return 1;}
    case 35057:{int k=std::clamp(a[2],0,256-std::clamp(a[1],0,256));if(u8*p=(u8*)ptr(a[0],k*3+1))for(int i=0;i<k;i++)memcpy(p+i*3,pal[a[1]+i],3);return 1;}
    case 35058:{Blob b=res(T_CTBL,a[0]);if(!b)return 0;int c=rd16(b.p),f=std::clamp(a[2],0,std::max(0,c-1)),k=std::min(a[3],c-f);if(u8*p=(u8*)ptr(a[1],std::max(1,k*3)))if(k>0&&2u+(f+k)*3<=b.n)memcpy(p,b.p+2+f*3,k*3);return 1;}
    case 35060:{auto&m=ini["smacks"];auto i=m.find(std::to_string(a[0]));std::string f=i==m.end()?"":findNoCase(root,i->second);if(f.empty())L("missing video %d",a[0]);bool ok=!f.empty()&&host.videoStart&&host.videoStart(a[0],f,a[2],a[3],a[4]);return ok;}

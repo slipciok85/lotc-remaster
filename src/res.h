@@ -9,6 +9,7 @@
 #include <map>
 #include <list>
 typedef uint8_t u8; typedef uint16_t u16; typedef uint32_t u32; typedef uint64_t u64; typedef int16_t s16; typedef int32_t s32;
+typedef s32 __attribute__((aligned(1),may_alias)) mem32; typedef s16 __attribute__((aligned(1),may_alias)) mem16;  // a value anywhere in script memory
 constexpr u32 fourcc(char a,char b,char c,char d){return (u32)(u8)a|(u32)(u8)b<<8|(u32)(u8)c<<16|(u32)(u8)d<<24;}
 constexpr u32 T_BMAP=fourcc('B','M','A','P'),T_ANIM=fourcc('A','N','I','M'),T_EVNT=fourcc('E','V','N','T'),T_SCRP=fourcc('S','C','R','P'),
  T_CTBL=fourcc('C','T','B','L'),T_STBL=fourcc('S','T','B','L'),T_WAVE=fourcc('W','A','V','E'),T_BUTN=fourcc('B','U','T','N'),T_STR=fourcc('S','T','R',' '),
