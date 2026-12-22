@@ -15,7 +15,7 @@ struct EvDef{int lib;std::vector<int> flags;std::vector<std::pair<int,int>> map;
 struct Timer{u32 start=0;int interval=0,count=0,script=0;int paused=0;};
 struct TextLine{std::string text;int font=0,x=0,y=0,w=0,h=0,align=0;};
 struct FontGlyph{int w=0,h=0,a=0,b=0,c=0;std::vector<u8> px;};
-struct Font{int height=0;std::map<int,FontGlyph> g;u8 color=0;};
+struct Font{int height=0;std::map<int,FontGlyph> g;u8 color=0;int hist[256]={};};
 struct WalkStep{int ax,ay,x,y,code,anim,frame,scale,z;};
 struct WalkLink{int v[14];int za=0,zb=0;bool rev=false,vis=false;};
 struct Walk{
@@ -53,7 +53,7 @@ struct Engine{
   Blob res(u32 type,int id,std::shared_ptr<Lib>*owner=nullptr); BitmapP bitmap(int id);
   bool save(std::vector<u8>&out); bool restore(const std::vector<u8>&in);
   std::string text(int sid)const; void L(const char*fmt,...); s32*ptr(s32 v,int bytes=4); void setPalette(const u8*rgb,int first,int n,int b);
-  std::map<int,int> unknown;
+  std::map<int,int> unknown; bool trace=false;
  private:
   s32 run(int script,int nargs); s32 callScript(int script,const s32*a,int n); s32 native(int id,s32*a,int n,bool&handled); s32 dispatchEvent(int id,s32*a,int n,bool&handled);
   void pumpQueue(); int newStr(); int strCow(s32*h); void strRel(s32*h); void insertSprite(Sprite s);

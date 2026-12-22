@@ -39,7 +39,7 @@ void Engine::pumpQueue(){ int guard=0; while(!libQueue.empty()&&guard++<500){u32
 s32 Engine::dispatchEvent(int id,s32*a,int n,bool&h){ auto i=events.find(id); if(i==events.end()||i->second.empty())return 0; EvDef e=i->second.back(); int s=0; if(e.map.empty())return 0;
   if(e.flags.empty())s=e.map[0].first; else { int def=0;bool f=false; for(auto&m:e.map){ if(n>0&&m.second==a[0]){s=m.first;f=true;break;} if(m.second==0)def=m.first; } if(!f)s=def; }
   if(!s)return 0; std::vector<s32> v(a,a+n); v.resize(std::max<size_t>(n,e.flags.size())); for(size_t k=0;k<e.flags.size();k++)if((e.flags[k]&0x40)&&(u32)v[k]>=ABSP)v[k]-=ABSP; h=true; return callScript(s,v.data(),(int)v.size()); }
-s32 Engine::send(int id,s32*a,int n){ bool h=false,h2=false; s32 r=native(id,a,n,h); s32 q=dispatchEvent(id,a,n,h2); if(h2)return q; if(!h&&id>1000&&!unknown[id]++)L("unhandled message %d (%d args) from script %d",id,n,curScript); return r; }
+s32 Engine::send(int id,s32*a,int n){ if(trace&&id!=9&&id!=36014&&id!=37002&&id!=37001&&id!=35025&&!(id>=35050&&id<=35055)){std::string t;for(int k=0;k<n&&k<6;k++)t+=" "+std::to_string(a[k]);L("  %*ssend %d(%s ) in %d",depth*2,"",id,t.c_str(),curScript);} bool h=false,h2=false; s32 r=native(id,a,n,h); s32 q=dispatchEvent(id,a,n,h2); if(h2)return q; if(!h&&id>1000&&!unknown[id]++)L("unhandled message %d (%d args) from script %d",id,n,curScript); return r; }
 // ---------------------------------------------------------------- sprites
 void Engine::insertSprite(Sprite s){ auto i=sprites.begin(); while(i!=sprites.end()&&s.z<=i->z)++i; sprites.insert(i,std::move(s)); }
 static bool same(const Sprite&s,int id,u32 o){return s.id==id&&(s.owner>>16)==(o>>16)&&((s.owner&0xffff)==0||o==0||s.owner==o);}
@@ -63,7 +63,7 @@ void Engine::setPalette(const u8*rgb,int f,int n,int b){ if(b==-1)b=bright; brig
 // ---------------------------------------------------------------- animations
 int Engine::startAnim(int id,int x,int y,int z,u32 o){ if(!id)return 1; u32 k=((id^o)&0xffff)^o; stopAnim(k); std::shared_ptr<Lib> l; Blob b=res(T_ANIM,id,&l); if(!b||b.n<12){if(!unknown[-id]++)L("missing animation %d",id);return 0;}
   Anim a;a.lib=l;a.id=k;a.alias=o;a.x=x;a.y=y;a.z=z; u32 n=rd32(b.p); a.total=a.rem=(int)rd32(b.p+4)+1; if(n>64||12+n*6>b.n)return 0;
-  for(u32 i=0;i<n;i++){const u8*q=b.p+12+i*6;a.tr.push_back({rd16(q),rd16(q+4),rd16(q+2),0,0,0,0});} a.p=b.p+12+n*6;a.base=b.p;a.end=b.p+b.n; anims.push_back(std::move(a)); send(1,{(s32)k,o!=0}); return 1; }
+  for(u32 i=0;i<n;i++){const u8*q=b.p+12+i*6;a.tr.push_back({rd16(q),rd16(q+2),rd16(q+4),0,0,0,0});} a.p=b.p+12+n*6;a.base=b.p;a.end=b.p+b.n; anims.push_back(std::move(a)); send(1,{(s32)k,o!=0}); return 1; }
 bool Engine::stopAnim(u32 id){ bool r=false; for(auto&a:anims)if(!id||((id>>16)==(a.id>>16)&&(!(id&0xffff)||(id&0xffff)==(a.id&0xffff)||(id&0xffff)==(a.alias&0xffff)))){a.rem=0;r=true;for(auto&t:a.tr)if(t.type==2&&t.cur&&host.stopSound){host.stopSound(t.cur,0);}} return r; }
 void Engine::dropAnim(Anim&a,bool hide){ for(auto&t:a.tr)if(t.type==2&&t.cur){if(host.stopSound)host.stopSound(t.cur,0);}else if(t.type==4&&hide&&t.cur)hideSprite(t.cur,a.id); }
 void Engine::tick(){
@@ -83,12 +83,12 @@ void Engine::tick(){
 void Engine::frame(u32 ms){ now=ms; for(int i=0;i<16;i++){Timer&t=timers[i]; if(!t.count||now<t.start+t.interval)continue; if(t.count!=-1)t.count--; t.start=now; if(t.script){s32 v=i;callScript(t.script,&v,1);} else send(17,{i});} }
 // ---------------------------------------------------------------- text
 Font*Engine::font(int id){ auto i=fonts.find(id); if(i!=fonts.end())return &i->second; Blob b=res(T_UFI1,id); if(!b||b.n<14||memcmp(b.p,"AMIF1.0",7))return nullptr; Font f; int n=rd16(b.p+8); f.height=b.p[10]; const u8*p=b.p+13,*e=b.p+b.n;
-  for(int k=0;k<n&&p+12<=e;k++){ FontGlyph g;int c=rd16(p);g.w=p[2];g.h=p[3];g.a=(int8_t)p[4];g.b=(int8_t)p[5];g.c=(int8_t)p[6];u32 z=rd32(p+8);p+=12; if(p+z>e)break; g.px.assign((size_t)g.w*g.h,0); if(z>3&&g.w&&g.h)rleDecode(p,z,g.px.data(),g.w,g.h); p+=z; if(c>='A'&&c<='z'&&!f.color)for(u8 v:g.px)if(v)f.color=v; f.g[c]=std::move(g);} return &(fonts[id]=std::move(f)); }
+  for(int k=0;k<n&&p+12<=e;k++){ FontGlyph g;int c=rd16(p);g.w=p[2];g.h=p[3];g.a=(int8_t)p[4];g.b=(int8_t)p[5];g.c=(int8_t)p[6];u32 z=rd32(p+8);p+=12; if(p+z>e)break; g.px.assign((size_t)g.w*g.h,0); if(z>3&&g.w&&g.h)rleDecode(p,z,g.px.data(),g.w,g.h); p+=z; for(int y=0;y<g.h/2;y++)std::swap_ranges(g.px.begin()+y*g.w,g.px.begin()+(y+1)*g.w,g.px.begin()+(g.h-1-y)*g.w); if(c>='A'&&c<='z')for(u8 v:g.px)f.hist[v]++; if(c>='A'&&c<='z'&&!f.color)for(u8 v:g.px)if(v)f.color=v; f.g[c]=std::move(g);} return &(fonts[id]=std::move(f)); }
 int Engine::drawText(int spr,int sid,int l,int t,int r,int b){ Font*f=font(textFont); std::string s=text(sid); if(!f)return 0; bool full=!l&&!r&&!t&&!b; Sprite*S=nullptr; for(auto&q:sprites)if(q.id==spr&&spr&&(q.owner>>16)==0)S=&q;
   if(S&&full){r=S->w;b=S->h;} if(b==0)b=0x8000; int W=r-l,y=0; struct Ln{std::string s;int w;}; std::vector<Ln> v; auto adv=[&](u8 c){auto i=f->g.find(c);return i==f->g.end()?0:i->second.w+i->second.a+i->second.b;}; std::string cur; int cw=0; size_t sp=std::string::npos;int spw=0;
   for(size_t i=0;i<=s.size();i++){ if(i==s.size()||s[i]=='\r'){ if(!cur.empty()||i<s.size())v.push_back({cur,cw});cur.clear();cw=0;sp=std::string::npos;continue; } u8 c=s[i]; if(c=='\n')continue; if(c=='\\'){size_t e=s.find('\\',i+1); if(e!=std::string::npos){i=e-1;if(s[e]=='\\'&&e+1<s.size()&&!strchr("fFdDhH",s[e+1]))i=e;continue;}} if(c==' '){sp=cur.size();spw=cw;} cur+=(char)c;cw+=adv(c);
     if(cw>W&&c!=' '&&textWrap&&sp!=std::string::npos){v.push_back({cur.substr(0,sp),spw});cur=cur.substr(sp+1);cw=0;for(u8 q:cur)cw+=adv(q);sp=std::string::npos;} }
-  y=(int)v.size()*f->height+8; if(!spr)return std::min(y,b-t); if(!S){ Sprite q;q.id=spr;q.z=0;q.x=l;q.y=t;q.w=W;q.h=y;q.bmp=std::make_shared<Bitmap>();q.bmp->w=W;q.bmp->h=y;q.bmp->px.assign((size_t)W*y,0);q.textOnly=true;insertSprite(q); for(auto&k:sprites)if(k.id==spr)S=&k; r-=l;l=0;b-=t;t=0;y=S->h; }
+  y=(int)v.size()*f->height+8; if(!spr)return y-8; if(!S){ Sprite q;q.id=spr;q.z=0;q.x=l;q.y=t;q.w=W;q.h=y;q.bmp=std::make_shared<Bitmap>();q.bmp->w=W;q.bmp->h=y;q.bmp->px.assign((size_t)W*y,0);q.textOnly=true;insertSprite(q); for(auto&k:sprites)if(k.id==spr)S=&k; r-=l;l=0;b-=t;t=0;y=S->h; }
   auto bm=std::make_shared<Bitmap>(*S->bmp);S->bmp=bm;S->textFont=textFont; int ty=t; auto&tl=spriteText[spr];
   for(auto&q:v){ if(ty+f->height>b)break; int x=l+(textAlign==0?0:textAlign==2?W-q.w:(W-q.w)/2); tl.push_back({q.s,textFont,x,ty,q.w,f->height,textAlign}); for(u8 c:q.s){auto i=f->g.find(c); if(i==f->g.end())continue; auto&g=i->second; int gx=x+g.a,gy=ty+f->height-g.h+g.c; for(int yy=0;yy<g.h;yy++)for(int xx=0;xx<g.w;xx++){u8 p=g.px[yy*g.w+xx];int X=gx+xx,Y=gy+yy;if(p&&X>=0&&Y>=0&&X<bm->w&&Y<bm->h)bm->px[(size_t)Y*bm->w+X]=p;} x+=g.w+g.a+g.b;} ty+=f->height; }
   return ty-t; }
@@ -115,7 +115,7 @@ s32 Engine::native(int id,s32*a,int n,bool&h){
    case 35029:{BitmapP b;for(auto&s:sprites)if(s.id==a[0]&&!(s.owner>>16)){b=s.bmp;break;} if(!b)b=bitmap(a[0]);put(a[1],b?b->w:0);put(a[2],b?b->h:0);return b!=nullptr;}
    case 35031:return showSprite(a[0],a[1],a[2],a[3],a[4],a[5],a[6],*(float*)&a[7]);
    case 35032:return startAnim(a[0]&0xffff,a[1],a[2],a[3],a[0]&0xffff0000);
-   case 35033:{s32*p=ptr(a[1]);Blob b;int s=a[0]; b=res(T_STR,s);if(!b||!p)return 0;int k=std::min<int>(rd16(b.p),b.n-2);if(!strCow(p))return 0;auto&q=str[*p]->s;q.assign(k,0);for(int i=0;i<k;i++)q[i]=b.p[2+i];return k;}
+   case 35033:{s32*p=ptr(a[0]);Blob b;int s=a[1]; b=res(T_STR,s);if(!b||!p)return 0;int k=std::min<int>(rd16(b.p),b.n-2);if(!strCow(p))return 0;auto&q=str[*p]->s;q.assign(k,0);for(int i=0;i<k;i++)q[i]=b.p[2+i];return k;}
    case 35035:return 0;
    case 35036:return 0;
    case 35037:textAlign=a[0];textWrap=a[1]==0;return 1; case 37501:textFont=a[0];return font(a[0])!=nullptr; case 37500:return drawText(a[0],a[1],a[2],a[3],a[4],a[5]);

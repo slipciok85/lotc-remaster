@@ -7,6 +7,7 @@
 #include <unordered_map>
 #include <memory>
 #include <map>
+#include <list>
 typedef uint8_t u8; typedef uint16_t u16; typedef uint32_t u32; typedef uint64_t u64; typedef int16_t s16; typedef int32_t s32;
 constexpr u32 fourcc(char a,char b,char c,char d){return (u32)(u8)a|(u32)(u8)b<<8|(u32)(u8)c<<16|(u32)(u8)d<<24;}
 constexpr u32 T_BMAP=fourcc('B','M','A','P'),T_ANIM=fourcc('A','N','I','M'),T_EVNT=fourcc('E','V','N','T'),T_SCRP=fourcc('S','C','R','P'),
@@ -19,8 +20,8 @@ struct Blob{const u8*p=nullptr;u32 n=0;explicit operator bool()const{return p!=n
 struct Lib{
   int id=0; std::string path; std::vector<u8> data;
   std::map<u32,std::vector<std::pair<u16,Blob>>> types;
-  std::unordered_map<u64,Blob> index;
-  bool load(const std::string&path,int id);
+  std::unordered_map<u64,Blob> index; std::list<std::vector<u8>> joined; // audio stored in pieces inside animation bundles
+  bool load(const std::string&path,int id); Blob unbundle(Blob b);
   Blob get(u32 type,int rid)const{auto i=index.find((u64)type<<32|(u16)rid);return i==index.end()?Blob{}:i->second;}
 };
 // A decoded 8-bit bitmap, top-down rows.

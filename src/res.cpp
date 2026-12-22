@@ -15,6 +15,12 @@ std::string findNoCase(const std::string&base,const std::string&rel){
     for(fs::directory_iterator i(cur,ec),e;!ec&&i!=e;i.increment(ec)) if(lower(i->path().filename().string())==l){cur=i->path();ok=true;break;}
     if(!ok) return ""; }
   return cur.string(); }
+// Spoken animations are small libraries of their own: animation, frames, and a recording cut into pieces.
+// Everything inside is added to the library's index; the animation itself is returned.
+Blob Lib::unbundle(Blob b){ Blob an; u32 first=b.n; for(u32 o=0;o+8<=first&&o+8<=b.n;o+=8){ u32 t=rd32(b.p+o),q=rd32(b.p+o+4); first=std::min(first,q); std::vector<std::pair<u16,std::vector<Blob>>> g;
+    for(;q<=b.n&&b.n-q>=20;q+=20){ u32 off=rd32(b.p+q),sz=rd32(b.p+q+4),id=rd32(b.p+q+12)&0xffff; if(!off&&!sz)break; if(off<16||(off-=16)>b.n||sz>b.n-off)continue; auto i=std::find_if(g.begin(),g.end(),[&](auto&x){return x.first==id;}); if(i==g.end()){g.push_back({(u16)id,{}});i=g.end()-1;} i->second.push_back({b.p+off,sz}); }
+    for(size_t k=0;k<g.size();k++){ auto&v=g[k].second; Blob r=v[0]; if(t==T_ANIM&&!k){an=r;continue;} if(v.size()>1&&t==T_WAVE){ joined.emplace_back(); auto&j=joined.back(); for(auto&c:v)j.insert(j.end(),c.p,c.p+c.n); r={j.data(),(u32)j.size()}; } index.emplace((u64)t<<32|g[k].first,r); } }
+  return an; }
 bool Lib::load(const std::string&pa,int i){
   if(!readFile(pa,data)||data.size()<32||memcmp(data.data(),"LBRC",4)) return false; id=i; path=pa;
   const u8*d=data.data(); u32 N=(u32)data.size(),hs=rd32(d+4),n=rd32(d+16); if(n>64||hs>N) return false;
@@ -22,7 +28,7 @@ bool Lib::load(const std::string&pa,int i){
   for(u32 k=0;k<n;k++){ u32 o=t[k].second,e=k+1<n?t[k+1].second:hs+16; auto&L=types[t[k].first];
     for(;o+20<=e&&o+20<=N;o+=20){ u32 off=rd32(d+o),sz=rd32(d+o+4),id=rd32(d+o+12)&0xffff; if(!off&&!sz) continue; off+=16;
       if(rd32(d+o+16)||off<hs||off>N||sz>N-off) continue;
-      Blob b{d+off,sz}; L.push_back({(u16)id,b}); index.emplace((u64)t[k].first<<32|id,b);} }
+      Blob b{d+off,sz}; if(t[k].first==T_ANIM&&sz>24&&rd32(b.p)==T_ANIM){b=unbundle(b);if(!b)continue;} L.push_back({(u16)id,b}); index.emplace((u64)t[k].first<<32|id,b);} }
   return true;}
 int lzUnpack(const u8*s,u32 n,u8*o,u32 cap){
   if(n<3) return 0; const u8*p=s+2,*e=s+n; u32 t=rd16(s); int c=16; u8*d=o,*de=o+cap; bool eof=false;
