@@ -49,7 +49,7 @@ struct Engine{
   s32 send(int id,std::initializer_list<s32> a){std::vector<s32> v(a);return send(id,v.data(),(int)v.size());}
   s32 send(int id,s32*a,int n);
   void mouseMove(int x,int y); void click(int msg); int hitButton(int x,int y); int hitSprite(int x,int y);
-  bool loadLib(int id,bool quiet=false); int interpScale(int y){return wkS(y);} void loadQuiet(int id){loadLib(id,true);} void unloadLib(int id); bool hasLib(int id)const; int pageLib()const;
+  bool loadLib(int id,bool quiet=false); int interpScale(int y){return wkS(y);} void wkTest(int x0,int y0,int x1,int y1,int end){wkSeg(x0,y0,x1,y1,0,0);if(end)wkTurn(x1,y1,wk.dir>8?wk.dir*wk.code:wk.dir,end);} void loadQuiet(int id){loadLib(id,true);} void unloadLib(int id); bool hasLib(int id)const; int pageLib()const;
   Blob res(u32 type,int id,std::shared_ptr<Lib>*owner=nullptr); BitmapP bitmap(int id);
   bool save(std::vector<u8>&out); bool restore(const std::vector<u8>&in);
   std::string text(int sid)const; void L(const char*fmt,...); s32*ptr(s32 v,int bytes=4); void setPalette(const u8*rgb,int first,int n,int b);

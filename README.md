@@ -10,12 +10,14 @@ An unofficial, from-scratch engine for *Warcraft Adventures: Lord of the Clans* 
 2. Start `lotc-remaster.exe` (Windows) or `./lotc-remaster` (Linux).
 3. If it does not find the game, drag the folder that contains `BOOK.INI` and `W4` onto the window. It is remembered.
 
+Needs OpenGL 3.3. The Linux package needs a 64-bit system with glibc 2.38 or newer, for example Ubuntu 24.04, Debian 13 or Fedora 39.
+
 Command line: `lotc-remaster --game <folder>`. Settings and saves live in the user's own data folder (`%APPDATA%\LotCRemaster` or `~/.local/share/LotCRemaster`).
 
 ## What is new
 
-- **16:9 or 4:3**, chosen in the options; wider screens keep a 16:9 picture. Side panels are laid out from pieces of the scene's own picture; the layout for every location and every close-up was checked by eye.
-- **Three looks:** HD, Pixel Art and Original 4:3, switchable at any time (F2).
+- **16:9 or 4:3**, chosen in the options; wider screens keep a 16:9 picture. In 16:9 the scene's own picture fills the screen and the camera moves up and down with the hero, the pointer and whoever is speaking. "Widescreen view: Painted sides" shows the full height instead, with sides laid out from pieces of the same picture; joins can be visible there in some places.
+- **Three looks:** HD, Pixel Art and Original, switchable at any time (F2).
 - **Light and weather:** shadows, glow, fire flicker, light shafts, snow, embers, fog, fireflies, water reflections.
 - **Contextual interface:** the pointer shows what a click will do (walk, use, take, talk, open, leave), with the object's name and actions beside it. Hold for an action wheel. The original parchment menus are available as the Classic interface.
 - **Full gamepad support:** direct walking, automatic selection of nearby objects, vibration, Xbox and PlayStation symbols.

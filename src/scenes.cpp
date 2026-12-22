@@ -12,3 +12,5 @@ static const SceneFx T[]={
 const SceneFx&sceneFx(int l){static const SceneFx z{};for(auto&s:T)if(s.lib==l)return s;return z;}
 // Chosen by eye for each edge: 0-2 how strictly objects are left out, +4 no mirroring of distinct shapes, 9 leave dark.
 int panelStyle(int l){ static const unsigned char S[58]={44,44,45,55,44,44,44,55,54,44,44,64,55,44,44,66,55,55,46,55,55,45,44,56,55,55,55,54,55,54,45,45,45,45,56,15,54,66,65,55,55,0,55,55,55,55,64,44,45,44,44,55,65,44,51,51,44,45};return l>0&&l<58?S[l]:44; }
+// 0 both sides grow, -1 the left picture edge stays on the screen edge, 1 the right one does.
+int sceneAnchor(int l){ switch(l){case 2:case 20:case 21:case 26:case 34:case 37:case 40:case 44:case 45:case 55:return -1;case 36:case 46:case 48:case 54:case 57:return 1;} return 0; }

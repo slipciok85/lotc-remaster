@@ -33,7 +33,7 @@ bool Engine::wkTurn(int x,int y,int from,int to){ if(!to||from==to)return false;
 // A straight leg from a to b; dir/phase state is kept in wk.dir / wk.code.
 void Engine::wkSeg(int ax,int ay,int bx,int by,int,int){ float dx=(float)(bx-ax),dy=(float)(by-ay); if(!dx&&!dy)return; int d; if(fabsf(dx)<.01f)d=dy>0?13:9; else {float r=fabsf(dy/dx); if(r>=2.4142f)d=dy>0?13:9; else if(r>=.4142f)d=dx>0?(dy>0?12:10):(dy>0?14:16); else d=dx>0?11:15;}
   int&sg=wk.code; int c=wk.dir; if(d!=c&&!(c>=9&&(d==hi8(c+1)||d==hi8(c-1)))){ if(c>=9){ if(!(c&1)){wkTurn1(ax,ay,c*sg,lo8(c));c=lo8(c);} else {int m=d==hi8(c+2)?lo8(c+1):lo8(c-1);wkTurn1(ax,ay,c*sg,m);c=m;} }
-      if(!(c&1)&&d!=hi8(c+1)&&d!=hi8(c-1)){ int m=0; if(d==hi8(c+2)||d==hi8(c+3))m=c+2;else if(d==hi8(c-2)||d==hi8(c-3))m=c-2;else if(d==hi8(c+4))m=c+4; if(m){wkTurn1(ax,ay,c,lo8(m));c=lo8(m);} } if(!(c&1))wkTurn1(ax,ay,c,d); sg=-1; }
+      if(!(c&1)&&d!=hi8(c+1)&&d!=hi8(c-1)){ int m=-99; if(d==hi8(c+2)||d==hi8(c+3))m=c+2;else if(d==hi8(c-2)||d==hi8(c-3))m=c-2;else if(d==hi8(c+4))m=c+4; if(m!=-99){wkTurn1(ax,ay,c,lo8(m));c=lo8(m);} } if(!(c&1))wkTurn1(ax,ay,c,d); sg=-1; }
   wk.dir=d; int i=slot(d),nf=i<0?1:std::max(1,wk.nf[i]); float dist=sqrtf(dx*dx+dy*dy),sc=(wkS(ay)+wkS(by))*.005f,st=((d==9||d==13)?wk.stepB:(d==11||d==15)?wk.stepA:wk.stepC)*sc; if(st<1)st=1; if(dist<st)st=dist; int n=std::max(1,(int)floorf(dist/st+.5f))*nf;
   for(int k=1;k<=n;k++){int fr=(k-1)%nf+1;wkAdd(ax+(int)(dx*k/n),ay+(int)(dy*k/n),d*sg,fr);if(fr==nf)sg=-sg;} }
 std::vector<std::pair<int,int>> Engine::wkLinks(int za,int zb,int x,int y){ // cheapest chain of links from zone za to zb: (index,reversed)
