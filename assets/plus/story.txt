@@ -31,7 +31,8 @@ scene ford "Reedwater Ford"
  fx rays,leaves
  amb .35 0 0 .5
  npc orsha 330,372 172 "Orsha" 420,390
- npc tobin 560,384 168 "Tobin" 500,410 if camp_tobin
+ npc tobin 560,384 168 "Tobin" 500,410 if camp_tobin&!tobin_along
+ npc tobin 560,384 168 "Tobin" 500,410 if tobin_along
  npc grask 700,392 158 "Old Grask" 640,420 if grask_told
  light 455,410,.9,240,ff9a40,1 if camp_fire
  hot cart 40,150,290,330 330,400 "Broken cart" use
@@ -94,16 +95,60 @@ scene ford "Reedwater Ford"
      say orsha "He carries water badly. But he carries it."
     endif
    endopt
+   opt "A soldier may come. He is not dangerous." if soldier_camp once
+    say orsha "He is here. He asked where he should stand. I told him that he could sit. He has been sitting for two days and he looks as if it hurts."
+    say orsha "Tonight he peeled the onions. Everybody pretended that it was the onions."
+   endopt
+   opt "Did a girl with a goat come by?" if goat_met&camp_fire once
+    say orsha "The goat came by. The girl was attached. It has inspected the soup, the wheel and the children, and it found us wanting."
+   endopt
    opt "I should go."
     bye
    endopt
   endmenu
  end
  on talk tobin
+  if tobin_along
+   call tobin_menu
+  else
+   call tobin_camp
+  endif
+ end
+ on call tobin_menu
+  menu
+   opt "What do you think of this place?" once
+    say tobin "It is the first camp that I have ever seen without a fence. I keep looking for it. I walked into a tent."
+   endopt
+   opt "Go back to the others for now."
+    say tobin "Gladly. I mean, sadly. I mean that I will be here."
+    clear tobin_along
+    set camp_tobin
+    set camp_fire
+    bye
+   endopt
+   opt "Come. We have a long way to go."
+    bye
+   endopt
+  endmenu
+ end
+ on call tobin_camp
   if yard_done
    say tobin "I am writing a new book. It has no numbers in it at all. Orsha says that it is very hard to find anything in it."
   else
    say tobin "I came to give back what I counted. She handed me a bucket. I think that means yes."
+   ifnot tobin_along
+    menu
+     opt "Put down the bucket. Walk with me for a while."
+      say tobin "Oh, thank goodness. Do not tell her that I said that."
+      set tobin_along
+      set tobin_walked
+      bye
+     endopt
+     opt "Then carry it well."
+      bye
+     endopt
+    endmenu
+   endif
   endif
  end
  on talk grask
@@ -245,6 +290,13 @@ scene hut "Charcoal Burner's Hut"
    opt "Will you help us?" if hut_done
     say tobin "I can still walk into Greywater by the front gate. They think I am on leave. It is the most useful cowardly thing I have ever done."
     set tobin_ally
+   endopt
+   opt "Walk with me for a while." if tobin_ally&!tobin_along
+    say tobin "Me? Out there? On purpose?"
+    me "You know how they think. I know how to lift things."
+    say tobin "I will bring the ink. If I scream, it is only to let you know where I am."
+    set tobin_along
+    set tobin_walked
    endopt
    opt "That cough is getting worse." ifnot tea_done
     say tobin "It is the smoke, or the damp, or my conscience. My grandmother boiled river reeds for it. It tasted like a wet fence. It worked."
@@ -424,11 +476,18 @@ scene fence "The Fence of Greywater"
  hot hay 150,250,300,370 260,400 "Hay cart" use
  exit kiln 0,330,30,470 40,430 "Back to the kiln" kiln
  bead 4 806,348
+ npc tobin 150,440 176 "Tobin" 230,440 if tobin_along
  on enter
   ifnot fence_seen
    nar "Greywater. The rain had no reason to stop there, so it did not."
    set fence_seen
    quest "Reach the gap in the fence without being seen."
+  endif
+  if tobin_along
+   ifnot tw_fence
+    set tw_fence
+    say tobin "I drew this fence. I mean on paper. I was proud of how straight it was."
+   endif
   endif
  end
  on look tower
@@ -480,6 +539,27 @@ scene fence "The Fence of Greywater"
    endif
   endif
  end
+ on talk tobin
+  menu
+   opt "How many of them do you remember?" once
+    say tobin "All of them, by number. That is the trouble. Two hundred and six used to hum. I never found out what."
+    me "Then ask her."
+    say tobin "How do you know that it is a her?"
+    me "I do not. That is why one asks."
+   endopt
+   opt "Are you afraid?" once
+    say tobin "I am always afraid. I have decided to be afraid over here, instead of over there."
+   endopt
+   opt "Go home, Tobin. You have done enough."
+    say tobin "I will be at the hut. Or on the way to it, shouting."
+    clear tobin_along
+    bye
+   endopt
+   opt "Stay close."
+    bye
+   endopt
+  endmenu
+ end
 end
 
 scene hollow "Drummers' Hollow"
@@ -496,12 +576,19 @@ scene hollow "Drummers' Hollow"
  hot drums 200,80,700,200 430,390 "Frozen drums" use
  exit shrine 800,250,854,470 800,430 "Crack in the ice" shrine if hollow_done
  bead 5 690,330
+ npc tobin 600,440 172 "Tobin" 520,440 if tobin_along
  on enter
   ifnot hollow_seen
    card "Four Frozen Voices"
    nar "Every clan of the mountain once sent one drum here, so that nobody could start a song alone. When the clans marched away, the drums stayed. They are still waiting for the second half of a beat."
    set hollow_seen
    quest "Wake the four drums in the ice."
+  endif
+  if tobin_along
+   ifnot tw_hollow
+    set tw_hollow
+    say tobin "There is no form for this. I have looked. There is simply no form for a room full of drums."
+   endif
   endif
  end
  on use brazier
@@ -544,6 +631,25 @@ scene hollow "Drummers' Hollow"
     quest "Follow the sound through the crack in the ice."
    endif
   endif
+ end
+ on talk tobin
+  menu
+   opt "You are shivering." once
+    say tobin "It is not the cold. Well. It is mostly the cold."
+    nar "He held his hands over the brazier, and then moved to one side, so that he would not stand in the light."
+   endopt
+   opt "Have you ever played one?" once
+    say tobin "A drum? I once dropped a crate of helmets down the stairs. It was the best day of the whole posting."
+   endopt
+   opt "Go home, Tobin. You have done enough."
+    say tobin "I will be at the hut. Or on the way to it, shouting."
+    clear tobin_along
+    bye
+   endopt
+   opt "Stay close."
+    bye
+   endopt
+  endmenu
  end
 end
 
@@ -628,12 +734,19 @@ scene toll "The Abandoned Toll"
  hot gate 720,110,840,350 720,400 "Portcullis" use
  exit archive 760,350,854,470 800,430 "Through the gate" archive if toll_done
  bead 7 246,336
+ npc tobin 640,440 172 "Tobin" 560,440 if tobin_along
  on enter
   ifnot toll_seen
    card "What the Dwarves Wrote Down"
    nar "Dwarves do not trust gates that can be opened by strength. Strength is common. They built one that opens for the honest."
    set toll_seen
    quest "Pay the toll and open the gate."
+  endif
+  if tobin_along
+   ifnot tw_toll
+    set tw_toll
+    say tobin "An honest scale. I have read about those."
+   endif
   endif
  end
  on look scale
@@ -680,6 +793,25 @@ scene toll "The Abandoned Toll"
    me "It does not even notice me."
   endif
  end
+ on talk tobin
+  menu
+   opt "Did the camp have a scale?" once
+    say tobin "Two. One for buying and one for selling. I oiled both of them."
+    say tobin "I would like to weigh that against something. I do not think that there are enough stones."
+   endopt
+   opt "What would you pay with?" once
+    say tobin "Ink. It is all that I have ever had. It turned out to be heavier than I thought."
+   endopt
+   opt "Go home, Tobin. You have done enough."
+    say tobin "I will be at the hut. Or on the way to it, shouting."
+    clear tobin_along
+    bye
+   endopt
+   opt "Stay close."
+    bye
+   endopt
+  endmenu
+ end
 end
 
 scene archive "Flintquill's Archive"
@@ -697,6 +829,7 @@ scene archive "Flintquill's Archive"
  hot fire 40,170,190,360 200,410 "Fireplace" use
  exit toll 0,150,50,470 80,440 "Back to the toll" toll
  bead 8 548,150
+ npc tobin 400,450 182 "Tobin" 320,450 if tobin_along
  on enter
   ifnot met_brunna
    say brunna "Shut the door, you are letting the weather read my books. Oh. You are green. Well, shut it anyway."
@@ -704,6 +837,12 @@ scene archive "Flintquill's Archive"
    say brunna "Aye, I heard the scale. First honest weight in eleven years. Brunna Flintquill, keeper of things that people would like to forget."
    set met_brunna
    quest "Ask Brunna about the hide."
+  endif
+  if tobin_along
+   ifnot tw_archive
+    set tw_archive
+    say tobin "Books. Hundreds of them. Would you mind very much if I cried a little?"
+   endif
   endif
  end
  on talk brunna
@@ -783,6 +922,25 @@ scene archive "Flintquill's Archive"
  on use fire
   me "Warm."
  end
+ on talk tobin
+  menu
+   opt "Talk to her. You two have the same illness." once
+    say tobin "She asked me what I had written. I told her. She did not say anything. She gave me a chair."
+    say brunna "He uses too many commas. We will mend that."
+   endopt
+   opt "What would you write, if you could start again?" once
+    say tobin "I would begin every page with: excuse me, what is your name?"
+   endopt
+   opt "Go home, Tobin. You have done enough."
+    say tobin "I will be at the hut. Or on the way to it, shouting."
+    clear tobin_along
+    bye
+   endopt
+   opt "Stay close."
+    bye
+   endopt
+  endmenu
+ end
 end
 
 scene marsh "Lantern Marsh"
@@ -800,12 +958,19 @@ scene marsh "Lantern Marsh"
  hot lanterns 150,110,420,330 300,400 "Lantern posts" use
  hot chapel 430,60,560,240 470,390 "Sunken chapel" use
  bead 9 128,350
+ npc tobin 180,440 172 "Tobin" 260,440 if tobin_along
  on enter
   ifnot met_keeper
    card "The Slow Light"
    nar "The dead of that country were not evil. They had simply been told to wait, and nobody had come back to tell them that they could stop."
    set met_keeper
    quest "Speak to the ferrywoman."
+  endif
+  if tobin_along
+   ifnot tw_marsh
+    set tw_marsh
+    say tobin "I would like it to be recorded that I came this far. I would also like to go no further."
+   endif
   endif
  end
  on talk keeper
@@ -888,6 +1053,22 @@ scene marsh "Lantern Marsh"
    endif
   endif
  end
+ on talk tobin
+  menu
+   opt "Do they frighten you?" once
+    say tobin "The dead? No. They stand in line so well. That is what frightens me."
+    say keeper "He may sit in the boat, dear. He looks as if he needs to sit in something."
+   endopt
+   opt "Go home, Tobin. You have done enough."
+    say tobin "I will be at the hut. Or on the way to it, shouting."
+    clear tobin_along
+    bye
+   endopt
+   opt "Stay close."
+    bye
+   endopt
+  endmenu
+ end
 end
 
 scene shore "The Black Shore"
@@ -905,12 +1086,19 @@ scene shore "The Black Shore"
  hot table 390,250,560,350 480,400 "Crate with a torn map" use
  hot sea 660,180,854,330 680,400 "Open sea" use
  bead 10 612,352
+ npc tobin 560,440 172 "Tobin" 480,440 if tobin_along
  on enter
   ifnot met_nizzle
    card "Past the Edge of the Map"
    say nizzle "Customer! Do not step on the gears. Do not step on the glue. In fact, float, if you can."
    set met_nizzle
    quest "See what the goblin is building."
+  endif
+  if tobin_along
+   ifnot tw_shore
+    set tw_shore
+    say tobin "I have never seen the sea. Nobody told me that it was loud."
+   endif
   endif
  end
  on talk nizzle
@@ -991,6 +1179,25 @@ scene shore "The Black Shore"
  end
  on use sea
   me "Not yet."
+ end
+ on talk tobin
+  menu
+   opt "Would you go west?" once
+    say tobin "Me? I get lost in a hut with one room. ... Yes. I think so. If somebody had to write down what everything is called."
+   endopt
+   opt "The goblin wants to hire you." once
+    say nizzle "I offered him one third of a seagull!"
+    say tobin "I do not know what I would do with the other two thirds. That is how they get you."
+   endopt
+   opt "Go home, Tobin. You have done enough."
+    say tobin "I will be at the hut. Or on the way to it, shouting."
+    clear tobin_along
+    bye
+   endopt
+   opt "Stay close."
+    bye
+   endopt
+  endmenu
  end
 end
 
@@ -1198,6 +1405,24 @@ scene cliff "The Western Cliff"
     if by_words
      nar "It is said that the guards of that country argued for years about how he had got past them. None of them ever guessed that he had simply asked."
     endif
+    if soldier_camp
+     nar "It is said that a man who had stood on a wall for two years never stood guard again, and that children used to fall asleep against his back."
+    endif
+    if priest_goes
+     nar "It is said that there is a chapel without a roof in the hills, and that somebody has begun to rebuild it, and that not all of the hands are human."
+    endif
+    if ansel
+     nar "It is said that a man with a cooking pot came up the road to a mill one evening, very late, and that the pot had a dent in it, and that he did not."
+    endif
+    if song_new
+     nar "It is said that there is a ballad with a very bad rhyme on the word green, and that nobody can remember the old one."
+    endif
+    if ogre_tucked
+     nar "It is said that in the spring something large got up out of the snow, stretched, and looked for a long time for somebody to thank."
+    endif
+    if tobin_walked
+     nar "It is said that the scribe kept one page of the old ledger. It has a drawing of two pairs of feet on it, one of them very large, and no numbers."
+    endif
     if allbeads
      nar "Twenty-four beads were tied to the drum before the ships left. The names on them had been lost. They are not lost any more."
     endif
@@ -1298,3 +1523,290 @@ film 4 marsh "A dwarf had kept a hide in a wall for eleven years, because it was
 film 5 shore "He carried the beater under his coat. Sometimes it felt warm. He told himself that it was only his own heart." "Then he smelled salt, and tar, and somebody else's cooking."
 film 6 yard "Now there was a shore on the map with no name on it. He folded it carefully, and put it where he kept the few things that were his." "Behind him lay every place that he had walked through. In front of him lay the one that he had been walking around."
 film 7 cliff "The castle had fallen by then. People who were there will tell you about the fire." "The people of the Reedhand will tell you about the quiet that came after it, and about who broke it."
+
+# The Book of Names: what is remembered about each of the twenty-four.
+tale 1 "Vorka measured every plank twice and trusted neither result. Her boats were ugly and dry. When the clan crossed the great river she stood at the back of the last one, green as the reeds, and counted heads until the number was right." "She never went aboard again. She said that a boat is a promise to somebody else."
+tale 2 "Tahl used the two notes to call his goats, and later to call his sons, and later, when there was nobody left to call, he whistled them anyway, at the hour when he used to." "In Greywater a guard learned the lower note. He never managed the other one. He stood under the window for a whole winter and tried."
+tale 3 "Everybody told Morga that there was no time for an apple tree. She agreed, and dug the hole. The army marched away three years later and cut down the whole wood for the ovens, and left one tree standing, because it had been polite enough to have fruit on it that morning."
+tale 4 "The dog was supposed to bite him. That was its work. Hesh told it that he understood, and lifted the edge of the blanket." "When the dog grew old, the guards let it sleep in the barracks. They said that it was for the warmth. They did not say whose."
+tale 5 "Little Druun had a wooden sword and a list of enemies. The first was darkness, the second was soup. On the night of the fire he led six smaller children out through the smoke, holding on to one another's shirts, and he sang so that they could follow." "He was nine. It is written down now."
+tale 6 "The stranger was human. Skarra had seen that from the bottom of the ice wall, and she said so later, when they asked her, a little surprised that it was a question." "He lived. She lost two fingers. She used to say that she had never been able to count to ten properly anyway."
+tale 7 "Obbak had arms like bread dough and no shame at all. He challenged smiths. He challenged an ogre. When people were sad they went to him and won." "At his fire there was always a queue. Years later it was found out that he had been holding back since he was fourteen."
+tale 8 "The poster had eleven words. Zenna learned them in one evening, on her stomach in the rain, across the road from it. Then she went through the towns at night and learned the rest of the language from the other posters." "She corrected the spelling on hers. That is how they caught her."
+tale 9 "The first time he brought back four old ones on a cart. The second time there was no cart, so he brought back one, on his shoulders, and she complained all the way about his posture." "He was going back again. They did not let him finish the sentence."
+tale 10 "People brought Ishka whatever had a hole in it. She did not ask how it had happened. She held it up to the light, sighed, and began at the edge." "The broken heart took four years. She said that nets are easier, because a net wants to be a net again."
+tale 11 "It was always the same song and always the wrong tune. The sergeant shouted at everybody for everything, but when the third row began to hum he looked at the clouds and marched a little slower." "After Dorn fell, the sergeant hummed it himself. He had the tune right. Nobody liked it as much."
+tale 12 "She was a girl, on her father's shoulders, and it was only one afternoon. She told it to her children and to theirs: that it breathed, that it was the colour of nothing else, that it came towards you and changed its mind." "When they asked her what she wanted, at the end, she said: is it still there?"
+tale 13 "One leg was shorter from birth. The healers offered to pray for the other one. Korgul said that he liked to arrive at a different height from what they expected." "It saved him eleven times. He kept the arrows and used them as tent pegs."
+tale 14 "The siege lasted for two summers. In the second one there was nothing left to eat but what the bees brought over the wall, from the gardens of the people who were besieging them." "Belka sent a jar of it back, with a thank you. The siege ended nine days later. Historians have never agreed on why."
+tale 15 "It had been a quarrel about a goat, and it had been going on since before Trogg was born. He walked across the valley on his own, in the open, and said it. Then he stood there." "It was quiet for so long that a bird landed on him. Then somebody laughed. The goat had been dead for thirty years."
+tale 16 "You could spin Yarna round in a cave with a sack on her head and she would point. She did not know how. She said that home pulls a little, like a loose thread." "In the camp she turned her bed every spring. The others thought that it was an illness. She was only keeping it straight."
+tale 17 "Two buckets, one yoke, from the river to the line and back again. He was at eleven battles and did not see one of them, because one has to look at the water or it spills." "Forty men came to speak about him. Each of them began with: I do not know if you remember him."
+tale 18 "The knives were called Salt and Not Enough Salt. Recruits were told terrible stories about them. Marn let them talk." "On the last night he fed three hundred out of a pot that was made for fifty. When they asked how, he showed them the knives and said: thin."
+tale 19 "The thunder was the sky moving its furniture. The rain was because it had dropped a bowl. The wind was looking for a door." "The children of Sill's row grew up without being afraid of the weather. Nobody noticed that she held on to the bedpost with her other hand."
+tale 20 "The first chieftain had her thrown out of the tent. The second listened and did the opposite. The third was fourteen years old, and cried, and asked her to stay." "Her advice was always the same. Eat first. Then ask who is not here."
+tale 21 "Fat ones, thin ones, one with a hat. When the charcoal ran out she used mud, and when there was no mud she used her finger, on the frost, and it was gone by noon." "They painted over the walls when they closed the prison. In wet weather the horses come back."
+tale 22 "It was not a small thing, what his brother had done. Urzoth never said that it was. He sat down on the edge of the bed and talked about a river where they had caught a fish, long ago, that was bigger than either of them." "They argued about how big. It took all night. That was the forgiving."
+tale 23 "At weddings. At oaths. At the burial of a chieftain, when the priest sneezed. Nim would press both hands over his mouth, and then it came out through his ears." "At his own burial it was very quiet, and everybody waited. In the end somebody laughed for him."
+tale 24 "The river brought him in spring. He had good boots and a flute, and there was nothing written on him anywhere. The clan sat up with him as one does." "They made a bead, because everybody gets one. There was a long talk about what to put on it. Then an old woman said: put down that we would have liked to know."
+
+# Tobin walks along for part of the way, if he is asked. What he says when a puzzle is open.
+assist cipher "Moon, river, blade. I can hear my old sergeant saying it. He always spat on the word blade."
+assist jars "Write it down as you knock. Lowest here, highest there. I never trusted my ears. I trust a list."
+assist stealth "I timed that guard for a year. He slows down at each end, to scratch. Go the moment he has turned his back on you."
+assist echo "Say it under your breath while they knock. Low, high, low. It is only a very short word."
+assist mirrors "Follow the light with your finger from the brazier, and stop at the first drum that is dark. The mistake is always just before it."
+assist slide "I would start at the altar and walk backwards. In my head! Not on the ice. I have fallen on ice."
+assist scales "Take the heaviest and see how much is missing. That is how the quartermaster did it when he was stealing."
+assist tomes "Every book ends where the next one begins. The door is opened before it is broken. After that it is only grief, in order."
+assist marsh "I do not like any of them. But the honest one hangs low and does not try to be pretty."
+assist map "Corners first. Then the coast. The sea can wait. There is always too much of it."
+assist rhythm "Do not look at the ring. Breathe with them. Look, they are all breathing."
+
+# Small things on the main road that were not there before.
+trace 9 205,400 1 ford_done "Knotted reeds" "A reed, tied in a knot that I have seen on a cart. Somebody has been marking the way. Not for soldiers. For people who look down when they walk."
+trace 15 338,348 1 ford_done "Reed rope" "The rope of the well was rotten. This one is new, and woven out of river reeds. She did buy rope, then. And she left some."
+trace 18 205,408 8 tobin_ally "Folded page" "Tobin's hand. It says: forty orcs, forty names, see other side. On the other side there are eleven names, and then: I am asking. It takes time."
+trace 18 205,408 8 hut_done "Folded page" "A page out of the ledger. Somebody has crossed out the numbers and has not known what to write instead."
+trace 21 400,452 3 kiln_done "Small clay bowl" "It is still warm. There is a thumbprint under the rim, where a blind man would hold it to find out whether it is round."
+trace 24 330,440 11 hollow_done "Drum beat in the ice" "When I put my hand on the ice I can feel it. One, two, three, four. It has been going on since I left."
+trace 29 470,398 6 promise "A strand of cord" "The same cord. It lies on the snow, and the snow does not cover it. I think that I am being reminded."
+trace 29 470,398 6 shrine_done "A strand of cord" "It lies on the snow, and the snow does not cover it. No footprints, except mine."
+trace 33 330,452 15 toll_done "Square stone" "One of the weights from the toll. There is a new number cut into it, very small: a one. And below that: honest."
+trace 34 560,452 8 archive_done "A receipt" "Received from an orc: one correct answer. Paid: one hide. Balance: we are not finished talking. B. Flintquill."
+trace 42 330,432 18 linnet "A small lamp" "It hangs too low for a grown woman to have put it there. It is lit. I will leave it lit."
+trace 42 330,432 18 marsh_done "An old lamp" "It is not green, it does not dance, and it hangs low. I have learned to read lamps. My teachers would be surprised."
+trace 47 560,352 22 rock_given "The ugliest rock" "He has made a copy of it, out of tar. It is worse. I did not think that this was possible."
+trace 47 560,352 10 nizzle_well "Painted board" "It says: NIZZLE'S WELL. Below that, smaller: water not included, position not final."
+trace 49 330,430 10 shore_done "A piece of a chart" "It has been chewed on one side. On the other somebody has written: if found, please throw it at the seagull."
+trace 54 250,446 8 yard_done "The last list" "Three hundred and twelve, every number crossed out. At the bottom, in a child's letters: and one goat."
+trace 55 250,436 1 yard_done "A ring of reeds" "It is as big as a drum hoop, and it hangs on the chain of the gate. They came past here in the night. The guards must have heard them. The guards must have decided not to."
+
+# More people on the main road.
+visit 21 grask 355,448 180 kiln_done "Old Grask" "Do not mind me. I am here to complain about a jug. Three axes on the wall and nobody in this place owns a jug that stands up straight." "You breathe differently in here. As if the walls had ears. They do. I made them. Ha! No. But you looked."
+visit 34 brunna 505,458 150 archive_done "Brunna" "I am not here. I am at home with a cold. If my brother asks, you have seen a very short bookshelf." "I came to see whether you would keep your word about the door. You closed it. I have written it down."
+visit 42 keeper 300,430 178 marsh_done "The Ferrywoman" "I tried the road today. It does not float, but one gets used to it." "Somebody small has been telling me stories about you, dear. She says that you ask people for their names. Go on doing that."
+visit 54 tobin 235,440 172 tobin_ally "Tobin" "I counted the windows. Force of habit. Sixty-two. In one of them somebody is awake, and is walking up and down." "I used to be afraid of this place. I still am. But now I am afraid of it from the outside."
+
+# Meetings on the road between two cairns.
+scene road "The Road"
+ bg ford
+ npc pedlar 0,0 0 "The Pedlar" 0,0 if never
+ npc soldier 0,0 0 "A Deserter" 0,0 if never
+ npc child 0,0 0 "A Girl With a Goat" 0,0 if never
+ npc priest 0,0 0 "A Tired Priest" 0,0 if never
+ npc widow 0,0 0 "The Woman at the Mill" 0,0 if never
+ npc ogre 0,0 0 "Half an Ogre" 0,0 if never
+ npc hunter 0,0 0 "The Hunter" 0,0 if never
+ npc singer 0,0 0 "The Ballad Singer" 0,0 if never
+ npc digger 0,0 0 "The Grave Digger" 0,0 if never
+ npc twin 0,0 0 "Two Brothers" 0,0 if never
+ npc tobin 0,0 0 "Tobin" 0,0 if never
+ on meet pedlar met_orsha
+  nar "There was a pedlar at the crossroads, asleep on his feet, with his whole shop on his back."
+  say pedlar "Pots! Pins! Lucky pieces of a real orc drum! Oh. Oh no. You are... I mean. Pots."
+  menu
+   opt "Show me the pieces of the drum."
+    say pedlar "They are chair legs. I am so sorry. They were always chair legs. The real ones were bought up years ago."
+    me "By whom?"
+    say pedlar "Soldiers bought them, and then sold them when they could not sleep. Funny, that. Nobody ever slept well near them."
+    set pedlar_chair
+    bye
+   endopt
+   opt "You carry too much. Sit down for a while."
+    nar "He sat. It took him a moment to remember how. He talked about his feet, and then about his daughter, and then he gave the orc a needle, because it was the only thing in the shop that he was not ashamed of."
+    set pedlar_kind
+    bye
+   endopt
+   opt "Walk on."
+    bye
+   endopt
+  endmenu
+  if tobin_along
+   say tobin "I once entered chair legs as weapons. Eleven of them. There was an inquiry."
+  endif
+ end
+ on meet soldier hut_done
+  nar "Somebody was trying to hide behind a tree that was thinner than he was."
+  say soldier "Please do not. I have already run away from everybody else. I do not have anywhere left to run."
+  menu
+   opt "What did you run away from?"
+    say soldier "From standing. Two years on a wall, looking down at them. One day one of them looked back up at me. That was all. That was the whole battle."
+    me "What did he look like?"
+    say soldier "Like somebody who wanted to know what time it was."
+    set soldier_heard
+    bye
+   endopt
+   opt "There is a camp by a river. They have soup."
+    say soldier "For me?"
+    me "The woman there will shout at you. Then she will give you a bowl. In that order."
+    set soldier_camp
+    bye
+   endopt
+   opt "I have not seen you."
+    say soldier "Thank you. That is the kindest thing that anybody has said to me this year. I know how that sounds."
+    bye
+   endopt
+  endmenu
+ end
+ on meet child kiln_done
+  nar "A goat came round the bend, and then a rope, and then a girl who was being taken for a walk."
+  say child "He is not lost. He is choosing."
+  menu
+   opt "Where is he going?"
+    say child "To the drum. He heard it before I did. He has been very difficult about it."
+    me "There is no drum yet. It is in pieces."
+    say child "I know. He says that it is all right. He says that you walk like somebody who is carrying it."
+    set goat_met
+    bye
+   endopt
+   opt "You should not be here alone."
+    say child "I am not alone. I am with him. Are you alone?"
+    nar "He thought about it for a good part of the next hill."
+    set goat_met
+    bye
+   endopt
+  endmenu
+  if tobin_along
+   say tobin "The goat has eaten page nine. I am not going to write it again. I think it was mostly my excuses."
+  endif
+ end
+ on meet priest fence_done
+  nar "The chapel had lost its roof, and the priest was sweeping the inside of it anyway."
+  say priest "I used to bless the soldiers on their way to Greywater. I thought that somebody ought to. It did not occur to me to ask who was at the other end of the road."
+  menu
+   opt "You could walk to the other end of it."
+    say priest "Yes. I have been sweeping very thoroughly, so as not to think of that."
+    set priest_goes
+    nar "When the orc looked back from the ridge, the broom was leaning against the wall, and nobody was holding it."
+    bye
+   endopt
+   opt "Would your blessing work on an orc?"
+    say priest "I have never tried. Hold still. ... There. Do you feel anything?"
+    me "Dust."
+    say priest "That is mostly what it is."
+    bye
+   endopt
+   opt "Leave him to his floor."
+    bye
+   endopt
+  endmenu
+ end
+ on meet widow hollow_done
+  nar "The mill was not turning. A woman stood at the window with a lamp, and held it up when she heard his steps, and then let it sink."
+  say widow "You are the wrong height. Never mind. Everybody is."
+  menu
+   opt "Who are you waiting for?"
+    say widow "He went to the war with a cooking pot on his head. He thought that it was funny. It was funny. I told him to be careful with the pot."
+    me "What is his name?"
+    say widow "Ansel. You are the first one who has asked for that and not for his regiment."
+    set ansel
+    nar "He said the name once more at the next cairn, aloud, so that the road would have it too."
+    bye
+   endopt
+   opt "The wheel is only stuck. I can free it."
+    sfx wood
+    nar "It was a branch, and an old nest. When the stones began to turn, she put down the lamp to listen, and it was some time before she picked it up again."
+    set mill_turns
+    bye
+   endopt
+   opt "Walk on quietly."
+    bye
+   endopt
+  endmenu
+ end
+ on meet ogre shrine_done
+  nar "Half of an ogre was sticking out of the snow. The half was in good spirits."
+  say ogre "Is it spring?"
+  menu
+   opt "No."
+    say ogre "Then I am early. Put the snow back, please. There was a warm bit behind my knees."
+    nar "He put the snow back. It was thanked for, from underneath, in a very deep voice."
+    set ogre_tucked
+    bye
+   endopt
+   opt "Let me help you out."
+    say ogre "Out? I have only just got in. Do you know how long it takes to find a hole that fits?"
+    me "No. I have never been asked to stay in one that I liked."
+    say ogre "Then you should look for a better hole, friend."
+    set ogre_talk
+    bye
+   endopt
+  endmenu
+ end
+ on meet hunter toll_done
+  nar "The hunter had seen him long before, and had put down the bow, and was making tea."
+  say hunter "You stepped around the nest. Back there, by the ditch. In the dark, with those feet. So I thought: tea."
+  menu
+   opt "Did you sell a hide to the dwarves, once?"
+    say hunter "Paid in full, no blood owed. You have seen it? Good. The beast was old, and I sat with it. I told it what it would become. I had no idea, of course. I said: something that people will stand still for."
+    set hunter_hide
+    bye
+   endopt
+   opt "It is good tea."
+    say hunter "It is terrible tea. But you are polite. The army never was. They used to say: it is wet."
+    bye
+   endopt
+  endmenu
+  if tobin_along
+   say tobin "It is reeds, is it not? Everybody in this country is boiling reeds. We are a nation of wet fences."
+  endif
+ end
+ on meet singer archive_done
+  nar "One could hear the ballad singer from a great distance, and wished that it were greater."
+  say singer "The fearsome beast with eyes of flame! Hm. Flame. Shame. Name. You, sir. What rhymes with green?"
+  menu
+   opt "Seen."
+    say singer "Seen! The beast that nobody had ever... seen. Oh. That makes it a different song."
+    me "Yes."
+    say singer "It is a better one. Blast. I will have to start again from the beginning."
+    set song_new
+    bye
+   endopt
+   opt "Who is the beast?"
+    say singer "Well. It is generally... that is, in the tradition... I have never met one. Are they nice?"
+    me "Some of them step around nests."
+    set song_new
+    bye
+   endopt
+   opt "Nothing rhymes with green."
+    say singer "You are no help at all. Good evening!"
+    bye
+   endopt
+  endmenu
+ end
+ on meet digger marsh_done
+  nar "He was filling in a grave, which was unusual only because there was nobody in it."
+  say digger "Dug it for a fellow in the marsh. Boots on, bone in his hand. Went to fetch him yesterday, and he says: no need, thank you, somebody has asked me nicely."
+  menu
+   opt "It was me."
+    say digger "Ah. Then you owe me for the digging."
+    me "How much?"
+    say digger "Hold the lamp. ... That will do. Most people never hold the lamp."
+    set lamp_held
+    bye
+   endopt
+   opt "Will you miss the work?"
+    say digger "I hope so. I hope that I get to be bored to tears."
+    bye
+   endopt
+  endmenu
+ end
+ on meet twin shore_done
+  nar "Two brothers were standing on the road with one boat, pulling it in opposite directions."
+  say twin "He says east! There are taxes in the east! Tell him! No, tell HIM! There is nothing in the west at all!"
+  menu
+   opt "Nothing is a good beginning."
+    say twin "Ha! You see? ... Wait. Which one of us was he agreeing with?"
+    set twins_west
+    nar "They were still arguing when they passed out of hearing. But the boat was moving, and it was moving west."
+    bye
+   endopt
+   opt "You are both right. Cut the boat in half."
+    say twin "... He is worse than you are. Pick up your end."
+    set twins_agree
+    bye
+   endopt
+  endmenu
+ end
+end
