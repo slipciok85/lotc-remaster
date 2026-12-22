@@ -86,8 +86,8 @@ void hud(){ if(!modern||!playing()||!vids.empty()||!stack.empty())return;if(!ico
 // The pointer shows what a tap will do here: walk, use, take, talk, open, leave, or the item in hand.
 // Moving pointers: eight pictures each, made from our own icons. Most play once, rest a moment and play again. The finger bends on a click.
 float curClick=-9; int curLast=-1; double curFrom=0; bool curArt=false,curOk=false;
-void curPic(int k,float x,float y,float s,bool flip=false){ static const int ROW[UI_N]={0,1,2,3,4,5,6,7,8,9,10,-1,-1,-1,-1,-1,-1};static const float FPS[11]={12,9,14,10,9,10,9,8,10,8,9},REST[11]={3.2f,.9f,2.1f,.25f,0,0,1.f,.6f,.5f,1.f,.7f};
-  if(!curArt){if(!pLoaded)curArt=true;else{curArt=true;if(pFile.count("cursors.png")){auto&P=art("cursors.png");curOk=P.ok&&P.w==1024&&P.h==1408;if(curOk)g.setImage(154,P.px.data(),P.w,P.h);}}}
+void curPic(int k,float x,float y,float s,bool flip=false){ static const int ROW[UI_N]={0,1,2,3,4,5,6,7,8,9,10,-1,-1,-1,-1,-1,-1};static const float FPS[11]={12,9,14,10,9,10,9,8,10,8,9},REST[11]={.9f,.25f,1.2f,.1f,0,0,.4f,.2f,.1f,.4f,.4f};
+  if(!curArt){if(pLoaded){curArt=true;if(pFile.count("cursors.png")){auto&P=art("cursors");curOk=P.ok&&P.w==1024&&P.h==1408;if(curOk)g.setImage(154,P.px.data(),P.w,P.h);}}}
   int r=k>=0&&k<UI_N?ROW[k]:-1;bool tip=k==UI_POINT;if(!curOk||r<0){if(tip)pic(k,x+s*.42f,y+s*.42f,s);else if(flip)g.imageUV(52+k,x-s/2,y-s/2,s,s,1,0,0,1,0xffffffff);else pic(k,x,y,s);return;}
   if(k!=curLast){curLast=k;curFrom=T;}float t=(float)(T-curFrom),len=8/FPS[r]+REST[r];int f=(int)(fmodf(t,len)*FPS[r]);if(f>7)f=r==10?7:0;float since=(float)T-curClick;if(since<.22f&&(tip||k==UI_GRAB))f=(int)(since/.22f*8)%8;
   float z=s/.84f*(since<.16f?1-.1f*sinf(since/.16f*3.1416f):1);if(tip)x+=0;else{x-=z/2;y-=z/2;}float u0=f/8.f+.5f/1024,u1=(f+1)/8.f-.5f/1024,v0=r/11.f+.5f/1408,v1=(r+1)/11.f-.5f/1408;if(flip)std::swap(u0,u1);g.imageUV(154,x,y,z,z,u0,v0,u1,v1,0xffffffff);}
