@@ -1,0 +1,13 @@
+// Headless test player: headless <game> <out> "<cmds>"  cmds: tN run N ticks, sNAME shot, cX,Y click, kV key, pN go to lib page, i print state
+#include "../src/engine.h"
+#include <cstdio>
+#include <sstream>
+static void shot(Engine&e,const std::string&f){ std::vector<u8> fb(GW*GH); if(e.bg)for(int y=0;y<GH;y++)for(int x=0;x<GW;x++){int X=x+e.scrollX,Y=y+e.scrollY;if(X>=0&&Y>=0&&X<e.bg->w&&Y<e.bg->h)fb[y*GW+x]=e.bg->px[Y*e.bg->w+X];}
+  std::vector<u8> bk=fb; for(auto&s:e.sprites){ if(!s.bmp||s.w<1||s.h<1)continue; const std::vector<u8>*t=nullptr; if((s.bmp->type&0x7000)==0x2000){auto i=e.tables.find(s.bmp->type>>8&15);if(i!=e.tables.end())t=&i->second;}
+    for(int y=0;y<s.h;y++)for(int x=0;x<s.w;x++){int X=s.x+x-e.scrollX,Y=s.y+y-e.scrollY;if(X<0||Y<0||X>=GW||Y>=GH)continue;u8 v=s.bmp->px[(y*s.bmp->h/s.h)*s.bmp->w+x*s.bmp->w/s.w];if(!v)continue;u8&d=fb[Y*GW+X]; if(t){int sh=(*t)[8];size_t o=12+((v<<sh)&~255)+d;if(o<t->size())d=(*t)[o];}else d=v==255?bk[Y*GW+X]:v;} }
+  FILE*q=fopen(f.c_str(),"wb");fprintf(q,"P6\n%d %d\n255\n",GW,GH);for(u8 v:fb)fwrite(e.eff[v],1,3,q);fclose(q); }
+int main(int c,char**v){ Engine e; std::string err; std::vector<int> vids; u32 ms=1000; e.host.log=[&](const std::string&s){printf("%s\n",s.c_str());}; e.host.videoStart=[&](int h,const std::string&f,int,int,int){printf("video %d %s\n",h,f.c_str());vids.push_back(h);return true;}; e.now=ms; if(!e.init(v[1],v[2],err)){printf("ERR %s\n",err.c_str());return 1;} e.rng=1;
+  std::istringstream is(v[3]);std::string w; auto run=[&](int n){for(int i=0;i<n;i++)for(int k=0;k<125;k+=25){ms+=25;e.frame(ms);if(k==100){e.tick(); if(i%8==7&&!vids.empty()){int h=vids[0];vids.erase(vids.begin());e.send(31,{h});}}}};
+  while(is>>w){ int a=0,b=0; switch(w[0]){case 't':run(atoi(w.c_str()+1));break;case 's':shot(e,std::string(v[2])+"/"+w.substr(1)+".ppm");break;case 'c':case 'r':sscanf(w.c_str()+1,"%d,%d",&a,&b);e.mouseMove(a+e.scrollX,b+e.scrollY);printf("hover %d sprite %d\n",e.hover,e.hitSprite(e.mx,e.my));e.click(w[0]=='c'?10:11);run(1);e.click(w[0]=='c'?12:13);break;case 'm':sscanf(w.c_str()+1,"%d,%d",&a,&b);e.mouseMove(a+e.scrollX,b+e.scrollY);break;case 'k':e.send(5,{atoi(w.c_str()+1),1});break;
+    case 'p':e.send(35013,{e.pageLib(),atoi(w.c_str()+1)});break;
+    case 'i':printf("page %d bg %d scroll %d,%d sprites %zu anims %zu walk %d,%d dir %d path %zu moving %d cursor %d shown %d zone %d\n",e.pageLib(),e.bgId,e.scrollX,e.scrollY,e.sprites.size(),e.anims.size(),e.wk.x,e.wk.y,e.wk.dir,e.wk.path.size(),e.wk.moving,e.cursor,e.cursorShown,e.wk.zone);for(auto&t:e.spriteText)for(auto&l:t.second)printf("  text %d: %s\n",t.first,l.text.c_str());break;} } }

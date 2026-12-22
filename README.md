@@ -1,22 +1,29 @@
 # LotC Remaster
 
-Nieoficjalny, pisany od zera silnik (C++17, SDL2, OpenGL) dla niewydanej przygodówki
-point-and-click z 1998 roku. Cel: natywne działanie na Windows 11 i Linuksie, widescreen,
-tryb HD i tryb pixelart, oświetlenie i cienie, poprawiony dźwięk i filmy, nowe menu.
+An unofficial engine, written from scratch in C++17, that plays an unreleased 1998
+point-and-click adventure from the player's own copy of its data files.
+Targets: Windows 11 and Linux.
 
-**Repozytorium nie zawiera grafik, dźwięków, skryptów ani plików wykonywalnych gry.**
-Do uruchomienia potrzebny jest własny folder z oryginalnymi plikami. Prawa do gry
-i jej postaci należą do ich właścicieli; projekt nie jest z nimi związany.
+**This repository contains no game art, audio, scripts or executables.** You need your
+own game folder. All rights to the game and its characters belong to their owners;
+this project is not affiliated with them.
 
-## Stan
+## Status
 
-Prace w toku, jeszcze nic grywalnego.
+Not playable yet: there is no window, sound or video playback.
 
-| Element | Stan |
+| Part | State |
 |---|---|
-| Czytnik bibliotek `.rsc`, bitmap i dźwięku ADPCM | napisany, nieprzetestowany |
-| Maszyna skryptowa, animacje, przyciski, zapis | formaty rozpoznane, kod w planie |
-| Chodzenie i wyszukiwanie ścieżek | algorytm rozpoznany, kod w planie |
-| Dekoder filmów Smacker | w planie |
-| Renderer: widescreen, HD, pixelart, światła | w planie |
-| Nowe menu i ułatwienia | w planie |
+| Resource libraries, bitmaps, fonts | working |
+| Script VM, message bus, animations, buttons, timers | working; all 57 locations load in a headless smoke test |
+| Walking, path finding, perspective scale | working in one location; links between zones untested |
+| ADPCM audio decoder | written, untested |
+| Save / restore | not started |
+| Video decoder, window, renderer, audio mixer | not started |
+| Widescreen, HD and pixel-art modes, lighting, reflections | not started |
+| New menu, quality-of-life features, New Game+ | not started |
+
+## Headless test
+
+    g++ -std=c++17 -O2 src/*.cpp tools/headless.cpp -o headless
+    ./headless <game folder> <output folder> "t120 c300,400 t40 sshot i"
