@@ -7,10 +7,12 @@ typedef std::shared_ptr<std::vector<s16>> Pcm;
 struct Audio{
   float vMaster=.9f,vMusic=.75f,vVoice=1,vSfx=.9f,vAmb=.5f; bool enhance=true; int room=0; float wind=0,drip=0,fire=0,water=0; float birds=0,crickets=0,rumble=0,camp=0,rain=0;  // the sound of a place
   float voicePan=0,firePan=0,waterPan=0; bool spatial=true;  // -1 left .. 1 right
-  bool start(); void stop(); void play(Blob b,int id,int ch,float pan=0); void stopId(int id); void chanVol(int ch,int v); void stopAll(); void ui(int kind);
+  bool start(); void stop(); void sample(const std::string&name,const std::vector<u8>&mp3);  // recordings that take the place of the computed sounds
+  void play(Blob b,int id,int ch,float pan=0); void stopId(int id); void chanVol(int ch,int v); void stopAll(); void ui(int kind);
   void tone(int kind,float vol,float freq=0,float pan=0); void step(int ground,float pan,float vol); void thunder(float pan,float vol); float mp3(int id,int ch,const std::vector<u8>&data,int kind,bool loop);  // built-in sounds; recordings (returns seconds)
   void videoPush(const std::vector<s16>&s,int rate); void videoClear(); void videoVol(float v){vidVol=v;} bool musicPlaying(); void render(float*o,int n);
  private:
   struct Voice{int id=0,ch=0,kind=0;Pcm p;int chn=1;double pos=0,step=1;float g=0,tgt=1,rate=.002f,vol=1;float trim=1;bool dying=false,loop=false;float pan=0,pg=0;long hold=0;}; std::vector<Voice> v; std::map<const u8*,std::pair<Pcm,int>> cache; struct Rec{Pcm p;int chn=1,rate=44100;}; std::map<const u8*,Rec> recs; std::map<int,Pcm> tones; std::mutex m; float cv[8]={1,1,1,1,1,1,1,1}; std::deque<float> vid; float vidVol=1,duck=1,lim=1; double vfrac=0; float bt=0,bp=0,bf=0,bd=0,bx=0,bn=0,ck=0,cr[2]={},ab=0,ac=0,arb=0,aca=0,arn=0,rf[2][2]={},mb[3]={},ms=0,mt=0; void place(float*am); void addTone(Pcm p,int id,float vol,float pan,float rate);
+  std::map<std::string,Pcm> bank; std::vector<float> loops[9]; size_t lp0[9]={}; int lastStep=-1; Pcm smp(const std::string&n){auto i=bank.find(n);return i==bank.end()?nullptr:i->second;} bool loop(int k,float g,float pan,float*am);
   std::vector<float> rb[2][6]; int ri[2][6]={}; float lp[2][6]={}; u32 rn=1; float wf[2]={},wl=0,dp=0,de=0,dt=0,fc=0,wa=0,wb=0,aw=0,ad=0,af=0,ar=0,sh[2][2]={}; int uiK=0; double uiT=9; long t=0; void*dev=nullptr;
 };
