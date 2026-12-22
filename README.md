@@ -42,9 +42,20 @@ Command line: `lotc-remaster --game <folder>`. Settings and saves live in the us
 - **Subtitles** with size control, and a log of everything said so far.
 - Quick save, autosave, ten save slots with pictures, skippable videos, fast-forward, finish-walking, highlight of everything you can interact with.
 
-## New Game+ (in development)
+## New Game+
 
-*New Game* stays the original campaign. *New Game+* is the same campaign with a second story beside it: twelve new places, eleven puzzles, new characters, choices that are remembered, twenty-four names to find, a journal and hints. The story, puzzles and controls are finished; the painted scenes, voices and music are not. The menu shows New Game+ once its pictures are in `assets/plus`.
+*New Game* stays the original campaign. *New Game+* is the same campaign with a second story beside it, *The Drum of Names*: the search for the broken drum of a small, forgotten clan. All its places, characters, puzzles, texts, voices and music are new and made for this project.
+
+* twelve painted places and seven new characters with voices, a narrator, seven painted story scenes between the chapters, two pieces of music
+* eleven puzzles, each with a harder variant in *Hard*
+* choices that are remembered: helpers, second solutions, a camp that grows, different endings
+* changes in known places of the campaign: visitors, traces and thoughts
+* ten meetings on the road between places
+* twenty-four names to find and a *Book of Names* that tells who they were
+* Tobin, who can be asked along and helps with puzzles
+* a journal, hints, travel by cairn and twenty-one achievements
+
+The hero speaks in subtitles only in the new story. Open it from the glowing cairns in the campaign. After the last video of the campaign the story comes to its own end.
 
 ## Controls
 
@@ -87,4 +98,4 @@ Packages for both: `tools/package.sh`.
 
 ## Credits
 
-SDL2 (zlib), stb (public domain), pl_mpeg (MIT), minimp3 (CC0), Real-ESRGAN compact models by Xintao Wang and contributors (BSD-3-Clause, half-precision copy in `assets/hd.dat`), fonts Metamorphous and Alegreya (SIL OFL). Menu and interface artwork was generated for this project with ElevenLabs and contains nothing from the game.
+SDL2 (zlib), stb (public domain), pl_mpeg (MIT), minimp3 (CC0), Real-ESRGAN compact models by Xintao Wang and contributors (BSD-3-Clause, half-precision copy in `assets/hd.dat`), fonts Metamorphous and Alegreya (SIL OFL). Menu and interface artwork and all pictures, voices and music of New Game+ were generated for this project with ElevenLabs and contain nothing from the game.
