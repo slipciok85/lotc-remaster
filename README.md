@@ -55,7 +55,7 @@ Command line: `lotc-remaster --game <folder>`. Settings and saves live in the us
 * Tobin, who can be asked along and helps with puzzles
 * a journal, hints, travel by cairn and twenty-one achievements
 
-The hero speaks in subtitles only in the new story. Open it from the glowing cairns in the campaign. After the last video of the campaign the story comes to its own end.
+In the new story the hero has an orc voice of his own, made for this project; it is not the voice of the original game and can be switched off (Options, Gameplay). His lines are listed in `assets/plus/me.txt`: line *n* is the recording `me<n>.mp3`, so your own recordings can take their place before `tools/pack-plus.py` is run. Open it from the glowing cairns in the campaign. After the last video of the campaign the story comes to its own end.
 
 ## Controls
 
