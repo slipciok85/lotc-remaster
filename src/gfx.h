@@ -1,0 +1,9 @@
+// OpenGL presentation: native-resolution effects, upscaling, particles and the vector UI layer.
+#pragma once
+#include "res.h"
+#include <SDL.h>
+struct Frame{int w=0,h=480;std::vector<u8> rgba;std::vector<u8> water;bool waterOn=false;float left=0;int flags=0;float hero[4]={-999,0,0,0};bool video=false;float vx=0;float time=0,fade=1;}; // rgba alpha: 0 scenery, 64 interface, 128 blended, 255 character
+struct Opts{int mode=0;bool wide=true,fx=true,shadows=true,reflect=true,parts=true,bloom=true,crt=false,smooth=true;float bright=1;};  // mode 0 HD, 1 pixel art, 2 original
+struct Gfx{ SDL_Window*win=nullptr;void*ctx=nullptr;int W=0,H=0;float vx=0,vy=0,vw=0,vh=0,scale=1; bool init(std::string&err,bool hidden,int w,int h); void size(); void present(const Frame&f,const Opts&o); void swap(); void quit();
+  // UI in virtual 1080-line units
+  float uw()const{return W*1080.f/H;} void rect(float x,float y,float w,float h,u32 rgba,float r=0); float text(int font,float size,float x,float y,const std::string&s,u32 rgba,int align=0); float textW(int font,float size,const std::string&s); void image(int slot,float x,float y,float w,float h,u32 rgba=0xffffffff,bool smooth=true); void setImage(int slot,const u8*rgba,int w,int h); void glow(float x,float y,float r,u32 rgba); void flush(); bool grab(std::vector<u8>&rgb); };

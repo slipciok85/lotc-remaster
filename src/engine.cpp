@@ -17,7 +17,7 @@ BitmapP Engine::bitmap(int id){ static std::map<const u8*,std::weak_ptr<Bitmap>>
   auto i=wc.find(b.p); if(i!=wc.end())if(auto s=i->second.lock())return s; auto r=decodeBitmap(b); if(r){wc[b.p]=r;lru.push_front({b.p,r}); if(lru.size()>400)lru.pop_back(); if(wc.size()>20000)wc.clear();} return r; }
 bool Engine::hasLib(int id)const{for(auto&l:libs)if(l->id==id)return true;return false;}
 int Engine::pageLib()const{ for(auto&l:libs) if(l->id!=99&&(l->id<200||l->id>=300)&&l->id!=92) return l->id; return 0; }
-bool Engine::loadLib(int id){
+bool Engine::loadLib(int id,bool quiet){
   if(hasLib(id))return true; std::shared_ptr<Lib> l; auto c=cache.find(id); if(c!=cache.end())l=c->second; else { auto&m=ini["libs"];auto i=m.find(std::to_string(id)); if(i==m.end()){L("library %d is not listed",id);return false;}
     std::string p=findNoCase(root,i->second); l=std::make_shared<Lib>(); if(p.empty()||!l->load(p,id)){L("library %d is missing",id);return false;} cache[id]=l; size_t tot=0; for(auto&k:cache)tot+=k.second->data.size(); if(tot>(160u<<20))for(auto k=cache.begin();k!=cache.end();)if(!hasLib(k->first)&&k->first!=id)k=cache.erase(k);else ++k; }
   libs.push_front(l); L("+lib %d",id);
@@ -26,7 +26,7 @@ bool Engine::loadLib(int id){
     else if(t.first==T_BUTN&&n>=16){ Button b;int ty=rd16(p);b.id=r.first;b.on=ty>>15;b.type=ty&0xfff;b.prio=rd16(p+2);b.lib=id;int k=rd16(p+14);for(int i=0;i<k&&16u+i*2+2<=n;i++)b.d.push_back(b.type==4?(int)rd16(p+16+i*2):(int)rs16(p+16+i*2)); if((b.type<2&&b.d.size()<4)||b.d.empty())continue;
       auto i=std::upper_bound(buttons.begin(),buttons.end(),b.prio,[](int v,const Button&q){return v<q.prio;}); buttons.insert(i,b); }
     else if(t.first==T_EVNT&&n>=24){ EvDef e;e.lib=id;u32 o=16,k=rd32(p+o);o+=4; if(k>20)continue; for(u32 i=0;i<k&&o+4<=n;i++,o+=4)e.flags.push_back(rd32(p+o)); if(o+4>n)continue; k=rd32(p+o);o+=4; for(u32 i=0;i<k&&o+4<=n;i++,o+=8)e.map.push_back({(int)rd32(p+o),o+8<=n?(int)rd32(p+o+4):0}); events[r.first].push_back(e); } }
-  if(host.libLoaded)host.libLoaded(id); send(3,{id}); return true; }
+  if(quiet)return true; if(host.libLoaded)host.libLoaded(id); send(3,{id}); return true; }
 void Engine::unloadLib(int id){
   auto i=libs.begin(); while(i!=libs.end()&&(*i)->id!=id)++i; if(i==libs.end())return; auto l=*i;
   for(auto&a:l->types[T_ANIM])stopAnim(a.first); libs.erase(i); L("-lib %d",id);
@@ -88,7 +88,7 @@ int Engine::drawText(int spr,int sid,int l,int t,int r,int b){ Font*f=font(textF
   if(S&&full){r=S->w;b=S->h;} if(b==0)b=0x8000; int W=r-l,y=0; struct Ln{std::string s;int w;}; std::vector<Ln> v; auto adv=[&](u8 c){auto i=f->g.find(c);return i==f->g.end()?0:i->second.w+i->second.a+i->second.b;}; std::string cur; int cw=0; size_t sp=std::string::npos;int spw=0;
   for(size_t i=0;i<=s.size();i++){ if(i==s.size()||s[i]=='\r'){ if(!cur.empty()||i<s.size())v.push_back({cur,cw});cur.clear();cw=0;sp=std::string::npos;continue; } u8 c=s[i]; if(c=='\n')continue; if(c=='\\'){size_t e=s.find('\\',i+1); if(e!=std::string::npos){i=e-1;if(s[e]=='\\'&&e+1<s.size()&&!strchr("fFdDhH",s[e+1]))i=e;continue;}} if(c==' '){sp=cur.size();spw=cw;} cur+=(char)c;cw+=adv(c);
     if(cw>W&&c!=' '&&textWrap&&sp!=std::string::npos){v.push_back({cur.substr(0,sp),spw});cur=cur.substr(sp+1);cw=0;for(u8 q:cur)cw+=adv(q);sp=std::string::npos;} }
-  y=(int)v.size()*f->height+8; if(!spr)return std::min(y,b-t); if(!S){ Sprite q;q.id=spr;q.z=0;q.x=l;q.y=t;q.w=W;q.h=y;q.bmp=std::make_shared<Bitmap>();q.bmp->w=W;q.bmp->h=y;q.bmp->px.assign((size_t)W*y,0);insertSprite(q); for(auto&k:sprites)if(k.id==spr)S=&k; r-=l;l=0;b-=t;t=0;y=S->h; }
+  y=(int)v.size()*f->height+8; if(!spr)return std::min(y,b-t); if(!S){ Sprite q;q.id=spr;q.z=0;q.x=l;q.y=t;q.w=W;q.h=y;q.bmp=std::make_shared<Bitmap>();q.bmp->w=W;q.bmp->h=y;q.bmp->px.assign((size_t)W*y,0);q.textOnly=true;insertSprite(q); for(auto&k:sprites)if(k.id==spr)S=&k; r-=l;l=0;b-=t;t=0;y=S->h; }
   auto bm=std::make_shared<Bitmap>(*S->bmp);S->bmp=bm;S->textFont=textFont; int ty=t; auto&tl=spriteText[spr];
   for(auto&q:v){ if(ty+f->height>b)break; int x=l+(textAlign==0?0:textAlign==2?W-q.w:(W-q.w)/2); tl.push_back({q.s,textFont,x,ty,q.w,f->height,textAlign}); for(u8 c:q.s){auto i=f->g.find(c); if(i==f->g.end())continue; auto&g=i->second; int gx=x+g.a,gy=ty+f->height-g.h+g.c; for(int yy=0;yy<g.h;yy++)for(int xx=0;xx<g.w;xx++){u8 p=g.px[yy*g.w+xx];int X=gx+xx,Y=gy+yy;if(p&&X>=0&&Y>=0&&X<bm->w&&Y<bm->h)bm->px[(size_t)Y*bm->w+X]=p;} x+=g.w+g.a+g.b;} ty+=f->height; }
   return ty-t; }

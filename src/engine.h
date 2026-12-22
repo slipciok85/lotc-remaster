@@ -7,7 +7,7 @@
 #include <functional>
 constexpr int GW=640,GH=480;
 constexpr u32 ABSP=0x40000000;          // tag for script-memory pointers handed to native calls
-struct Sprite{int id=0;u32 owner=0;u16 z=0;int x=0,y=0,w=0,h=0;float scale=100;BitmapP bmp;int textFont=0;};
+struct Sprite{int id=0;u32 owner=0;u16 z=0;int x=0,y=0,w=0,h=0;float scale=100;BitmapP bmp;int textFont=0;bool textOnly=false;};
 struct Track{u16 type,z;u32 end;s16 delay;u16 cur;s16 ox,oy;};
 struct Anim{std::shared_ptr<Lib> lib;u32 id=0,alias=0;int x=0,y=0,z=0,cx=0,cy=0;bool paused=false;int total=0,rem=0;float scale=100;std::vector<Track> tr;const u8*p=nullptr,*base=nullptr,*end=nullptr;};
 struct Button{int id,prio;bool on;int type,lib;std::vector<int> d;};
@@ -49,7 +49,7 @@ struct Engine{
   s32 send(int id,std::initializer_list<s32> a){std::vector<s32> v(a);return send(id,v.data(),(int)v.size());}
   s32 send(int id,s32*a,int n);
   void mouseMove(int x,int y); void click(int msg); int hitButton(int x,int y); int hitSprite(int x,int y);
-  bool loadLib(int id); void unloadLib(int id); bool hasLib(int id)const; int pageLib()const;
+  bool loadLib(int id,bool quiet=false); int interpScale(int y){return wkS(y);} void loadQuiet(int id){loadLib(id,true);} void unloadLib(int id); bool hasLib(int id)const; int pageLib()const;
   Blob res(u32 type,int id,std::shared_ptr<Lib>*owner=nullptr); BitmapP bitmap(int id);
   bool save(std::vector<u8>&out); bool restore(const std::vector<u8>&in);
   std::string text(int sid)const; void L(const char*fmt,...); s32*ptr(s32 v,int bytes=4); void setPalette(const u8*rgb,int first,int n,int b);

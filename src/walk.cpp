@@ -65,4 +65,3 @@ void Engine::wkTick(){ if(wk.paused||wk.wait)return; if(wk.zoneChg){wk.zoneChg=f
     if(s.code!=-999){int c=abs(s.code);wk.dir=c<17?c:c<0x801?(c&15?c&15:16):c&255;} if(!s.anim){wk.lx=s.ax;wk.ly_=s.ay;wk.lzv=s.z;continue;}
     if(s.frame==1){startAnim(s.anim,s.ax,s.ay,s.z,0);if(s.code==-999)wk.wait=s.anim;} else send(35047,{s.anim,s.ax-wk.lx,s.ay-wk.ly_,s.z-wk.lzv}); wk.cur=s.anim; int i=slot(s.code); if(s.code!=-999&&i>=0)send(35048,{s.anim,s.scale,wk.hx[i],wk.hy[i]}); wk.lx=s.ax;wk.ly_=s.ay;wk.lzv=s.z; return; } }
 void Engine::wkEnd(){}
-bool Engine::save(std::vector<u8>&){return false;} bool Engine::restore(const std::vector<u8>&){return false;}
