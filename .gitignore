@@ -20,3 +20,4 @@ cache/
 saves/
 *.o
 *.zip
+dist/

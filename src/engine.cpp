@@ -90,7 +90,7 @@ int Engine::drawText(int spr,int sid,int l,int t,int r,int b){ Font*f=font(textF
     if(cw>W&&c!=' '&&textWrap&&sp!=std::string::npos){v.push_back({cur.substr(0,sp),spw});cur=cur.substr(sp+1);cw=0;for(u8 q:cur)cw+=adv(q);sp=std::string::npos;} }
   y=(int)v.size()*f->height+8; if(!spr)return y-8; if(!S){ Sprite q;q.id=spr;q.z=0;q.x=l;q.y=t;q.w=W;q.h=y;q.bmp=std::make_shared<Bitmap>();q.bmp->w=W;q.bmp->h=y;q.bmp->px.assign((size_t)W*y,0);q.textOnly=true;insertSprite(q); for(auto&k:sprites)if(k.id==spr)S=&k; r-=l;l=0;b-=t;t=0;y=S->h; }
   auto bm=std::make_shared<Bitmap>(*S->bmp);S->bmp=bm;S->textFont=textFont; int ty=t; auto&tl=spriteText[spr];
-  for(auto&q:v){ if(ty+f->height>b)break; int x=l+(textAlign==0?0:textAlign==2?W-q.w:(W-q.w)/2); tl.push_back({q.s,textFont,x,ty,q.w,f->height,textAlign}); for(u8 c:q.s){auto i=f->g.find(c); if(i==f->g.end())continue; auto&g=i->second; int gx=x+g.a,gy=ty+f->height-g.h+g.c; for(int yy=0;yy<g.h;yy++)for(int xx=0;xx<g.w;xx++){u8 p=g.px[yy*g.w+xx];int X=gx+xx,Y=gy+yy;if(p&&X>=0&&Y>=0&&X<bm->w&&Y<bm->h)bm->px[(size_t)Y*bm->w+X]=p;} x+=g.w+g.a+g.b;} ty+=f->height; }
+  for(auto&q:v){ int x=l+(textAlign==0?0:textAlign==2?W-q.w:(W-q.w)/2); tl.push_back({q.s,textFont,x,ty,q.w,f->height,textAlign}); for(u8 c:q.s){auto i=f->g.find(c); if(i==f->g.end())continue; auto&g=i->second; int gx=x+g.a,gy=ty+f->height-g.h+g.c; for(int yy=0;yy<g.h;yy++)for(int xx=0;xx<g.w;xx++){u8 p=g.px[yy*g.w+xx];int X=gx+xx,Y=gy+yy;if(p&&X>=0&&Y>=0&&X<bm->w&&Y<bm->h)bm->px[(size_t)Y*bm->w+X]=p;} x+=g.w+g.a+g.b;} ty+=f->height; }
   return ty-t; }
 // ---------------------------------------------------------------- native messages
 s32 Engine::native(int id,s32*a,int n,bool&h){
