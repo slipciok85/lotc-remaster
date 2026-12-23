@@ -1,6 +1,6 @@
 # Lord of the Clans - Remaster
 
-![Main menu: an orc camp by night](docs/menu.jpg)
+![The main menu, moving: a camp by night](docs/menu.webp)
 
 An unofficial, from-scratch engine for *Warcraft Adventures: Lord of the Clans* (1998, unreleased), for Windows 10/11 and Linux.
 
@@ -35,9 +35,12 @@ Command line: `lotc-remaster --game <folder>`. Settings and saves live in the us
 - **HD videos while they play:** a very small neural network, trained to imitate the large one, enlarges every video frame three times on the graphics card. Nothing is prepared or stored.
 - **Living pictures:** birds cross the sky, bats the caves, moths circle the lamps, feet raise dust or splash, smoke rises from fires, rain passes, daylight changes, places melt into each other. In the rain, drops leave rings on water and wet ground shines. Each can be switched off.
 - **Smooth motion:** walking and camera follow the speed of the monitor; camera moves in the 12 fps videos are shown at 30. The drawings themselves are never altered.
-- **Contextual interface:** the pointer shows what a click will do (walk, use, take, talk, open, leave), with the object's name and actions beside it. Hold for an action wheel. The original parchment menus are available as the Classic interface. Subtitles and messages are written on parchment (optional), and saved games hang in painted frames with the name of the place.
+- **Contextual interface:** the pointer shows what a click will do (walk, use, take, talk, open, leave), with the object's name above it (button hints are optional). Hold for an action wheel. The original parchment menus are available as the Classic interface. Subtitles and messages are written on parchment (optional), and saved games hang in painted frames with the name of the place.
 - **Full gamepad support:** direct walking, automatic selection of nearby objects, vibration, Xbox and PlayStation symbols.
 - **Pointer:** animated and fitted to what it touches: an eye to look, a book to read, a hand to use or take, a horn to talk, a door to open, weapons for beasts, an arrow for a way out, boots for ground you can walk on. The name of the object stands above it.
+
+  ![The moving pointers](docs/pointers.webp)
+
 - **Sound:** steps, weather, places, puzzles and menus have recorded sounds made for this project (with PixelLab), every sound comes from where its picture is; steps sound like the ground (snow, stone, grass, gravel, wood, ice, water, coins); old recordings are cleaned and levelled; birds, crickets, rain, lava and distant camps, all computed; music flows from place to place; separate volume controls.
 - **Normal and Hard difficulty.** In Hard things have no name until you have looked at them, and there are no hints, no highlight and no quick saves.
 - **Subtitles** with size control, and a log of everything said so far.
@@ -55,6 +58,10 @@ Command line: `lotc-remaster --game <folder>`. Settings and saves live in the us
 * twenty-four names to find and a *Book of Names* that tells who they were
 * Tobin, who can be asked along and helps with puzzles
 * a journal, hints, travel by cairn and twenty-one achievements
+
+![Twelve new places of New Game+](docs/places.jpg)
+
+![Four of the puzzles](docs/puzzles.jpg)
 
 In the new story the hero has an orc voice of his own, made for this project; it is not the voice of the original game and can be switched off (Options, Gameplay). His lines are listed in `assets/plus/me.txt`: line *n* is the recording `me<n>.mp3`, so your own recordings can take their place before `tools/pack-plus.py` is run. Open it from the glowing cairns in the campaign. After the last video of the campaign the story comes to its own end.
 
