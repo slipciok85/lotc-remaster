@@ -395,6 +395,9 @@ high	wysoki
 OX	WÓŁ
 Dead Wolf	Martwy wilk
 Feathered Quill	Gęsie pióro
+Smooth characters	Płynne ruchy postaci
+Light	Lekko
+Full	W pełni
 Stout branch	Mocna gałąź
 Thick as my arm. It would carry a wagon.	Gruba jak moje ramię. Uniosłaby wóz.
 Bundle of reeds	Wiązka trzcin

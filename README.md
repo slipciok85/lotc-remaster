@@ -43,6 +43,7 @@ Command line: `lotc-remaster --game <folder>`. Settings and saves live in the us
 
 - **Sound:** steps, weather, places, puzzles and menus have recorded sounds made for this project (with PixelLab), every sound comes from where its picture is; steps sound like the ground (snow, stone, grass, gravel, wood, ice, water, coins); old recordings are cleaned and levelled; birds, crickets, rain, lava and distant camps, all computed; music flows from place to place; separate volume controls.
 - **Normal and Hard difficulty.** In Hard things have no name until you have looked at them, and there are no hints, no highlight and no quick saves.
+- **Smooth characters** (Options, Graphics: Off, Light, Full): drawings in between are made from the motion of the two neighbouring ones, for the people of the campaign and of New Game+ alike.
 - **Subtitles** with size control, and a log of everything said so far.
 - **Text in English or Polish** (Options, Language): menus, interface, hints, puzzles and all of New Game+; voices stay English. Texts of the original campaign belong to the game, so they are not included: with a file `campaign-pl.txt` in the game folder (lines of `16 hex digits <tab> text`, see `src/lang.h`) the campaign is shown in Polish too.
 - Quick save, autosave, ten save slots with pictures, skippable videos, fast-forward, finish-walking, highlight of everything you can interact with.
