@@ -393,6 +393,8 @@ Campaign texts in Polish: campaign-pl.txt not found	Teksty kampanii: brak pliku 
 low	niski
 high	wysoki
 OX	WÓŁ
+Dead Wolf	Martwy wilk
+Feathered Quill	Gęsie pióro
 Stout branch	Mocna gałąź
 Thick as my arm. It would carry a wagon.	Gruba jak moje ramię. Uniosłaby wóz.
 Bundle of reeds	Wiązka trzcin
