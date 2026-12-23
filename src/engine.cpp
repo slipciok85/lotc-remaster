@@ -62,7 +62,11 @@ void Engine::click(int m){ if(!cursorShown)return; int b=hitButton(mx,my),s=hitS
 void Engine::setPalette(const u8*rgb,int f,int n,int b){ if(b==-1)b=bright; bright=std::clamp(b,0,100); if(rgb)for(int i=0;i<n&&f+i<256;i++)if(f+i>=0)memcpy(pal[f+i],rgb+i*3,3); memset(pal[0],0,3);memset(pal[255],255,3); for(int i=0;i<256;i++)for(int k=0;k<3;k++)eff[i][k]=(u8)(pal[i][k]*bright/100); palRev++; }
 // ---------------------------------------------------------------- animations
 // A close-up whose opening animation never made it into the game files would wait for its end for ever: give the pointer back instead.
-int Engine::startAnim(int id,int x,int y,int z,u32 o){ if(!id)return 1; u32 k=((id^o)&0xffff)^o; stopAnim(k); std::shared_ptr<Lib> l; Blob b=res(T_ANIM,id,&l); if(!b||b.n<12){if(!unknown[-id]++)L("missing animation %d",id);if(pageLib()>=100){lost=id;if(!cursorShown)send(35008,{});}return 0;}
+// Others were left out as well, and the story waits for them. A stand-in without pictures says what they would have said:
+// 101 the hero is in the animation, 103 the thing is his now, 102 the hero stands there again.
+static const u8*standIn(int page,int id){ static const int L[][2]={{6,1537}};/* taking the poster off the tree */ static const u16 F[12]={101,0,0,103,0,0,0,102,0,0,0,0};static u8 d[24];for(int i=0;i<12;i++){d[i*2]=(u8)F[i];d[i*2+1]=(u8)(F[i]>>8);}
+  for(auto&q:L)if(q[0]==page&&q[1]==id)return d;return nullptr; }
+int Engine::startAnim(int id,int x,int y,int z,u32 o){ if(!id)return 1; u32 k=((id^o)&0xffff)^o; stopAnim(k); std::shared_ptr<Lib> l; Blob b=res(T_ANIM,id,&l); if(!b||b.n<12){if(!unknown[-id]++)L("missing animation %d",id);if(auto d=o?nullptr:standIn(pageLib(),id)){Anim a;a.id=k;a.alias=0;a.x=x;a.y=y;a.z=z;a.total=a.rem=12;a.tr.push_back({1,0,0,0,0,0,0});a.base=a.p=d;a.end=d+24;anims.push_back(std::move(a));send(1,{(s32)k,0});return 1;}if(pageLib()>=100){lost=id;if(!cursorShown)send(35008,{});}return 0;}
   Anim a;a.lib=l;a.id=k;a.alias=o;a.x=x;a.y=y;a.z=z; u32 n=rd32(b.p); a.total=a.rem=(int)rd32(b.p+4)+1; if(n>64||12+n*6>b.n)return 0;
   for(u32 i=0;i<n;i++){const u8*q=b.p+12+i*6;a.tr.push_back({rd16(q),rd16(q+2),rd16(q+4),0,0,0,0});} a.p=b.p+12+n*6;a.base=b.p;a.end=b.p+b.n; anims.push_back(std::move(a)); send(1,{(s32)k,o!=0}); return 1; }
 bool Engine::stopAnim(u32 id){ bool r=false; for(auto&a:anims)if(!id||((id>>16)==(a.id>>16)&&(!(id&0xffff)||(id&0xffff)==(a.id&0xffff)||(id&0xffff)==(a.alias&0xffff)))){a.rem=0;r=true;for(auto&t:a.tr)if(t.type==2&&t.cur&&host.stopSound){host.stopSound(t.cur,0);}} return r; }
