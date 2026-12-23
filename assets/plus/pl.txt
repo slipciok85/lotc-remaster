@@ -465,6 +465,7 @@ Hard: bigger barrels, and nobody has cut any marks into them.	Trudny: większe b
 That one is full to the brim.	Ta jest pełna po brzegi.
 There is nothing left in that one.	W tej nic już nie ma.
 Poured: #	Przelano: #
+Ask Tobin what his book says about the black ale, or look at the barrels at the fence of Greywater. Then ask Orsha at the ford what she would give them instead.	Zapytaj Tobina, co jego księga mówi o czarnym piwie, albo obejrzyj beczki przy płocie Szarej Wody. Potem zapytaj Orshę przy brodzie, co dałaby im zamiast tego.
 Stout branch	Mocna gałąź
 Thick as my arm. It would carry a wagon.	Gruba jak moje ramię. Uniosłaby wóz.
 Bundle of reeds	Wiązka trzcin
