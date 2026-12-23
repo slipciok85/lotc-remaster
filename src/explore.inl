@@ -27,10 +27,10 @@ void explore(int minutes,const S&along=""){ std::vector<XState> A;std::set<S> ke
       for(int i:V)for(int j:V)if(i<j&&(pairs.insert(std::to_string(i)+"+"+std::to_string(j)).second||all))L.push_back({5,0,0,0,i,j,"mix "+std::to_string(i)+" "+std::to_string(j)});return L;}
     for(auto&q:e->buttons)if(q.on&&(q.id<29900||(q.id>=29993&&q.id<30000))){int x,y;if(hotPoint(q,x,y)){S t="press "+std::to_string(pg)+"/"+std::to_string(q.id);if(use(t,40))L.push_back({6,q.id,x,y,0,0,t});for(int it:V){S t2="give "+std::to_string(it)+" "+t;if(use(t2,2))L.push_back({4,q.id,x,y,it,0,t2});}}}return L;};
   auto perform=[&](const Act&a,int b){ // false: it could not be done
-      if(a.kind<=3){e->mouseMove(a.x,a.y);run(.05f);e->click(10);run(.05f);doAct(a.kind);return true;}
+      if(a.kind<=3){e->mouseMove(a.x,a.y);run(.05f);e->click(10);run(.05f);doAct(a.kind);for(int k=0;k<4&&e&&gm(272)==1;k++){run(.2f);if(e&&gm(272)==1)doAct(a.kind);}return true;}
       if(a.kind==6){e->mouseMove(a.x,a.y);run(.1f);e->click(10);run(.1f);if(e)e->click(11);return true;}
       bool sent=false;for(int go=0;go<3&&!sent;go++){ if(go){if(b>=0&&!back(b))break;run(.1f);int hx=e->wk.x,hy=e->wk.y;bool w=false;for(int dx:{go==1?190:-190,go==1?-300:300,go==1?110:-110}){int X=hx+dx;if(X>8&&X<fr.w-8&&e->wkZone(X,hy)>0&&!e->hitButton(X,hy)){e->mouseMove(X,hy);e->click(10);run(.05f);e->click(11);run(.6f);calm(20);w=true;break;}}if(!w)continue;} // the hero, once he holds something, covers what he stands before: step aside
-          refreshItems();int i=(int)(std::find(itemsV.begin(),itemsV.end(),a.it)-itemsV.begin());if(i>=(int)itemsV.size()||!toItem(i))break;e->click(10);run(.05f);e->click(11);run(.15f);if(gm(204)<=0)break;
+          if(gm(204)<=0){refreshItems();int i=(int)(std::find(itemsV.begin(),itemsV.end(),a.it)-itemsV.begin());if(i>=(int)itemsV.size()||!toItem(i))break;e->click(10);run(.05f);e->click(11);run(.15f);if(gm(204)<=0)break;}
           if(a.kind==5){int j=(int)(std::find(itemsV.begin(),itemsV.end(),a.it2)-itemsV.begin());if(!toItem(j))break;}else if(a.kind==7){closeBar();run(.3f);wide();e->mouseMove(e->wk.x,(int)(e->wk.y-120*interpS(e->wk.y)));}else{closeBar();run(.3f);wide();bool hit=false;for(auto&q:e->buttons)if(q.id==a.btn&&q.on){int x,y;if(hotPoint(q,x,y)&&e->hitButton(x,y)==a.btn){e->mouseMove(x,y);hit=true;}break;}if(!hit)continue;}
           run(.05f);e->click(10);run(.05f);if(e)e->click(11);sent=true;}
       return sent;};

@@ -68,6 +68,12 @@ scene ford "Reedwater Ford"
     me "I have seen that. I thought they had given up."
     say orsha "They have been put down, like a tool. A tool can be picked up again. I need something loud enough to remind them."
    endopt
+   opt "They are given something black to drink." if ford_done&!brew_ready
+    say orsha "The black ale. One flask a day, and the day goes past without you. We never touched it. We have a drink of our own, and it tastes so bad that nobody has ever fallen asleep over it."
+    say orsha "Reed tea. My people drank it before every drumming. You cannot hear a drum through a thick head. I will boil a kettle as big as a cart wheel. You find a way to get it through that fence."
+    set brew_ready
+    quest "Swap the black ale for reed tea: the barrels stand at the fence of Greywater."
+   endopt
    opt "Who are the Reedhand?" once
     say orsha "Nobody you were taught to fear. Eleven families by a river. We were too small to be asked about the war, so we were only told."
    endopt
@@ -258,6 +264,24 @@ scene hut "Charcoal Burner's Hut"
      say tobin "The belly went to a potter in the red canyon. The hide to the dwarves. The beater went to the marsh with a dead man. The cord is only marked with a snowflake."
     endif
    endopt
+   opt "What does the book say about the black ale?" if hut_done once
+    say tobin "It was the only delivery that was never late. No bread for a week, no blankets for a winter, and every single morning one flask for every head. I thought that it was kindness."
+    me "Whoever drinks it sits down. And does not get up again."
+    say tobin "It wears off. I know, because the cart lost a wheel once. Two days later they were asking me questions. On the third day the cart was mended."
+    set ale_known
+    quest "The prisoners are kept asleep with black ale. Ask Orsha what clears a head."
+   endopt
+   opt "Who pays for the ale?" if ale_known once
+    say tobin "An officer. He signs with one letter, a B, as if the rest of his name were nobody's business. The gnomes send him a bill for every barrel. They are very proud of the recipe."
+    me "I know a man whose name begins like that. I hope that I am wrong."
+   endopt
+   opt "Two of these pages are stuck together." if hut_done once
+    say tobin "They were glued. It is older than the camp. One child, orc, not yet walking. Do not enter a name. And then the costs: a nurse, a teacher, a man for the sword."
+    me "What did he want it for?"
+    say tobin "It is written at the bottom. An army of orcs will never follow a man. It may follow one of its own. And that one will follow me."
+    me "He paid for the teacher himself. He should have thought about that."
+    set page_one
+   endopt
    opt "Will you help us?" if hut_done
     say tobin "I can still walk into Greywater by the front gate. They think I am on leave. It is the most useful cowardly thing I have ever done."
     set tobin_ally
@@ -443,6 +467,7 @@ scene fence "The Fence of Greywater"
  hot tower 608,0,788,170 640,345 "Watchtower" use
  hot gap 402,128,452,290 428,335 "Gap in the fence" use
  hot hay 28,216,150,286 150,335 "Hay cart" use
+ hot casks 172,238,250,284 212,335 "Black barrels" use
  exit kiln 0,330,30,470 40,430 "Back to the kiln" kiln
  bead 4 806,348
  on enter
@@ -466,6 +491,48 @@ scene fence "The Fence of Greywater"
  end
  on use hay
   me "I wait for the light to pass."
+ end
+ on look casks
+  if ale_swapped
+   me "Reed tea, right up to the lid. Tomorrow will taste terrible."
+  else
+   me "Black ale. A cog wheel is burned into every barrel. Somebody is proud of this."
+  endif
+ end
+ on use casks
+  if ale_swapped
+   me "Reed tea, right up to the lid. Tomorrow will taste terrible."
+  else
+   if brew_ready
+    clear ok
+    if tobin_ally
+     menu
+      opt "Pour it myself. The big barrel has to look right."
+       puzzle casks
+       bye
+      endopt
+      opt "Let Tobin sign for the delivery."
+       nar "Tobin found eleven mistakes in the delivery note, and sent the ale back to the gnomes, with a list. In the evening he signed for a different load, and nobody asked what was in it, because nobody wanted to be shown the list."
+       set by_words
+       set ok
+       bye
+      endopt
+     endmenu
+    else
+     me "The guards measure the big barrel with a stick. What I leave in there has to be right."
+     puzzle casks
+    endif
+    if ok
+     set ale_swapped
+     sfx splash
+     nar "For two mornings the prisoners of Greywater were given something green that tasted like a wet fence. On the first day nobody noticed. On the second day somebody complained. It was the most beautiful complaint that had ever been made in that place."
+     quest "Their heads are clearing. Now they need something worth hearing: the Drum of Names."
+    endif
+   else
+    me "I could pour it out. They would only bring more. There has to be something else in there, and nobody may notice."
+    quest "Ask Orsha what the prisoners could be given instead of the black ale."
+   endif
+  endif
  end
  on use gap
   if fence_done
@@ -759,6 +826,13 @@ scene archive "Flintquill's Archive"
      say brunna "Three hundred and twelve names. I checked them twice, and then I had to sit down."
     endif
    endopt
+   opt "Do your books know who brews the black ale?" if archive_done once
+    say brunna "The gnomes. We sold them forty copper kettles. I asked what for, and they said: tea. I wrote down that they were lying."
+    say brunna "The man who paid had a castle to go home to. And there were two orcs with him, with one face between them. Brothers, I should say. They would not give their names, and they laughed all the way down the stairs."
+    me "Orcs? What were they laughing about?"
+    say brunna "About somebody who trusted them, lad. It is always that kind of laugh."
+    set two_brothers
+   endopt
    opt "Good night, keeper."
     bye
    endopt
@@ -1045,7 +1119,13 @@ scene yard "Greywater, Before Dawn"
    say orsha "Go. You have a castle to finish. We will be on the road west before the sun is up, and we will not be quiet."
   else
    if drum_done
+    ifnot ale_swapped
+     say orsha "It is whole. But they had their black flask this morning, every one of them, and you cannot hear a drum through a thick head. My kettle of reed tea is in the hay cart at the fence. Swap it for what is in those barrels. Then come back and play."
+     set brew_ready
+     quest "Swap the black ale for reed tea: the barrels stand at the fence of Greywater."
+    else
     say orsha "It is whole. Climb up there and hit it like you mean it. I would, but it asked for you."
+    endif
    else
     call build
    endif
@@ -1080,16 +1160,22 @@ scene yard "Greywater, Before Dawn"
   ifnot drum_done
    me "Orsha should put the drum together first."
   else
-   if yard_done
-    me "Nobody will be counted here again."
+   if !ale_swapped&!yard_done
+    me "They drank the black ale this morning. I could hit this drum until it breaks, and nobody would hear it."
+    set brew_ready
+    quest "Swap the black ale for reed tea: the barrels stand at the fence of Greywater."
    else
-    set holt_here
-    say holt "You there! Off the platform! Who gave you that thing?"
-    me "The people you wrote down as numbers."
-    say holt "They will not get up for you. I have watched them for two years. There is nothing left in there."
-    puzzle rhythm
-    if ok
-     call wake
+    if yard_done
+     me "Nobody will be counted here again."
+    else
+     set holt_here
+     say holt "You there! Off the platform! Who gave you that thing?"
+     me "The people you wrote down as numbers."
+     say holt "They will not get up for you. I have watched them for two years. There is nothing left in there."
+     puzzle rhythm
+     if ok
+      call wake
+     endif
     endif
    endif
   endif
@@ -1098,6 +1184,8 @@ scene yard "Greywater, Before Dawn"
   set yard_done
   shake
   nar "At the first beat, one of them lifted his head. At the second, he was not the only one. By the tenth, the doors were open, and nobody could say afterwards who had opened them."
+  say holt "They had their flasks! Every single one of them had his flask!"
+  me "They had tea."
   if names_done
    me "I have your names. All of them. I will read them once, and you will answer."
    nar "It took until sunrise. Three hundred and twelve times somebody said: here."
@@ -1197,6 +1285,16 @@ scene cliff "The Western Cliff"
      me "I owe a goblin an ugly rock."
     endif
    endopt
+   opt "What became of the dragons?" once
+    say orsha "They left before the smoke did. The big red one flew last, very low, right over the road. The children waved. I think that I waved."
+    say orsha "She was a prisoner longer than any of us, that one, and they made her children fight a war for it. I do not think that she came for the Horde. She came because somebody had asked her nicely, and not with a chain."
+    nar "One of the young ones had looked back. Nobody sat on its neck, and nobody ever would again."
+   endopt
+   opt "Why did the old one sit alone in the woods for so long?" once
+    say orsha "Doomhammer? He came through here once, at night. He wanted nothing, not even soup. He said: as long as they are hunting me in the forest, they are not counting you by the river."
+    me "He could have told me that."
+    say orsha "He would rather have been thought a coward. That is how you know."
+   endopt
    opt "It is time."
     say orsha "Then one more beat. Not for the dead. For whoever comes next."
     sfx drum
@@ -1220,6 +1318,12 @@ scene cliff "The Western Cliff"
     endif
     if by_words
      nar "It is said that the guards of that country argued for years about how he had got past them. None of them ever guessed that he had simply asked."
+    endif
+    if ale_swapped
+     nar "It is said that the gnomes received one more letter from Greywater. It praised the new recipe, and asked whether it could be made to taste any worse."
+    endif
+    if page_one
+     nar "It is said that a man once raised an orc because he wanted a sword of his own, and that he made one mistake, and that the mistake was a book."
     endif
     if soldier_camp
      nar "It is said that a man who had stood on a wall for two years never stood guard again, and that children used to fall asleep against his back."
@@ -1278,6 +1382,7 @@ hint marsh_done - "The marsh of the dead has its own cairn." "Not the green one.
 hint shore_done - "A goblin is at work on the black shore." "The corners of the chart have a frame." "Start with the compass, then follow the coast line."
 hint drum_done - "Orsha waits outside the castle, near Greywater." "She needs the hoop, the clay belly, the cord, the hide and the beater." "Use a cairn to go back to any place where something is missing."
 hint tea_done tea_told "Tobin needs reeds for his cough." "They grow at the ford, on the right." "Put the reeds on his stove, then give him the tea."
+hint ale_swapped ford_done "The prisoners get a black flask every morning." "Ask Orsha at the ford what she would give them instead. Then look at the barrels at the fence." "Fill the middle barrel from the big one, and the small one from the middle one. Empty the small one back into the big one, and go on."
 hint yard_done drum_done "The platform in the yard is waiting for a drummer." "Hit the drum when the ring closes." "If you miss, Orsha helps you find the beat."
 
 name 1 "Vorka" "Built boats that never sank, and was seasick in all of them."
@@ -1372,15 +1477,19 @@ assist rhythm "Do not look at the ring. Breathe with them. Look, they are all br
 
 # Small things on the main road that were not there before.
 trace 9 205,400 1 ford_done "Knotted reeds" "A reed, tied in a knot that I have seen on a cart. Somebody has been marking the way. Not for soldiers. For people who look down when they walk."
+trace 10 622,392 10 ford_done "A burnt map" "Every camp in the south is marked on it. Below, in an old, heavy hand: as long as they look for me here, they do not look there. So he is not hiding in this tree. He is the bait."
+trace 12 400,418 10 ford_done "A bill" "Black ale, forty barrels, to be paid by B. And in small letters: the sixth taster is still smiling and has stopped asking when he may go home. We regard this as a success."
 trace 15 338,348 1 ford_done "Reed rope" "The rope of the well was rotten. This one is new, and woven out of river reeds. She did buy rope, then. And she left some."
 trace 18 205,408 8 tobin_ally "Folded page" "Tobin's hand. It says: forty orcs, forty names, see other side. On the other side there are eleven names, and then: I am asking. It takes time."
 trace 18 205,408 8 hut_done "Folded page" "A page out of the ledger. Somebody has crossed out the numbers and has not known what to write instead."
+trace 19 560,396 3 ford_done "An empty cup" "Black at the bottom. The last drops ran into the grass, and there is no grass there any more. And they call it a present."
 trace 21 400,452 3 kiln_done "Small clay bowl" "It is still warm. There is a thumbprint under the rim, where a blind man would hold it to find out whether it is round."
 trace 24 330,440 11 hollow_done "Drum beat in the ice" "When I put my hand on the ice I can feel it. One, two, three, four. It has been going on since I left."
 trace 29 470,398 6 promise "A strand of cord" "The same cord. It lies on the snow, and the snow does not cover it. I think that I am being reminded."
 trace 29 470,398 6 shrine_done "A strand of cord" "It lies on the snow, and the snow does not cover it. No footprints, except mine."
 trace 33 330,452 15 toll_done "Square stone" "One of the weights from the toll. There is a new number cut into it, very small: a one. And below that: honest."
 trace 34 560,452 8 archive_done "A receipt" "Received from an orc: one correct answer. Paid: one hide. Balance: we are not finished talking. B. Flintquill."
+trace 41 228,342 3 ford_done "Three cups" "Three cups, far away from the fire. Two were poured out on the ground. One was emptied, and it is black at the bottom. Nobody took him in a fight. He had a drink with two people whom he trusted."
 trace 42 330,432 18 linnet "A small lamp" "It hangs too low for a grown woman to have put it there. It is lit. I will leave it lit."
 trace 42 330,432 18 marsh_done "An old lamp" "It is not green, it does not dance, and it hangs low. I have learned to read lamps. My teachers would be surprised."
 trace 47 560,352 22 rock_given "The ugliest rock" "He has made a copy of it, out of tar. It is worse. I did not think that this was possible."

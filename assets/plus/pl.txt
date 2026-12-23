@@ -387,7 +387,7 @@ The Winter Forest	Zimowy las
 The Workshop	Warsztat
 I or 1 - 9	I lub 1 - 9
 onto this window, or put this program inside it.	na to okno albo umieść ten program w środku.
-twelve new places, eleven puzzles, twenty-four lost names.	dwanaście nowych miejsc, jedenaście zagadek, dwadzieścia cztery zagubione imiona.
+twelve new places, twelve puzzles, twenty-four lost names.	dwanaście nowych miejsc, dwanaście zagadek, dwadzieścia cztery zagubione imiona.
 West	Zachód
 Campaign texts in Polish: campaign-pl.txt not found	Teksty kampanii: brak pliku campaign-pl.txt
 low	niski
@@ -398,6 +398,73 @@ Feathered Quill	Gęsie pióro
 Smooth characters	Płynne ruchy postaci
 Light	Lekko
 Full	W pełni
+They are given something black to drink.	Dają im coś czarnego do picia.
+The black ale. One flask a day, and the day goes past without you. We never touched it. We have a drink of our own, and it tastes so bad that nobody has ever fallen asleep over it.	Czarne piwo. Jedna flaszka dziennie i dzień mija bez ciebie. Myśmy go nie tknęli. Mamy własny napój, a smakuje tak źle, że jeszcze nikt przy nim nie zasnął.
+Reed tea. My people drank it before every drumming. You cannot hear a drum through a thick head. I will boil a kettle as big as a cart wheel. You find a way to get it through that fence.	Herbata z trzciny. Mój lud pił ją przed każdym bębnieniem. Z ciężką głową nie usłyszysz bębna. Zagotuję kocioł wielki jak koło od wozu. Ty znajdź sposób, żeby przeszedł przez ten płot.
+Swap the black ale for reed tea: the barrels stand at the fence of Greywater.	Zamień czarne piwo na herbatę z trzciny: beczki stoją przy płocie Szarej Wody.
+What does the book say about the black ale?	Co księga mówi o czarnym piwie?
+It was the only delivery that was never late. No bread for a week, no blankets for a winter, and every single morning one flask for every head. I thought that it was kindness.	To była jedyna dostawa, która nigdy się nie spóźniła. Tydzień bez chleba, zima bez koców, a co rano, dzień w dzień, jedna flaszka na głowę. Myślałem, że to dobroć.
+Whoever drinks it sits down. And does not get up again.	Kto to pije, ten siada. I już nie wstaje.
+It wears off. I know, because the cart lost a wheel once. Two days later they were asking me questions. On the third day the cart was mended.	To mija. Wiem, bo raz wóz zgubił koło. Dwa dni później zadawali mi pytania. Trzeciego dnia wóz był naprawiony.
+The prisoners are kept asleep with black ale. Ask Orsha what clears a head.	Więźniów usypia się czarnym piwem. Zapytaj Orshę, co rozjaśnia głowę.
+Who pays for the ale?	Kto płaci za piwo?
+An officer. He signs with one letter, a B, as if the rest of his name were nobody's business. The gnomes send him a bill for every barrel. They are very proud of the recipe.	Pewien oficer. Podpisuje się jedną literą, B, jakby reszta nazwiska była niczyją sprawą. Gnomy przysyłają mu rachunek za każdą beczkę. Są bardzo dumne z przepisu.
+I know a man whose name begins like that. I hope that I am wrong.	Znam człowieka, którego nazwisko tak się zaczyna. Mam nadzieję, że się mylę.
+Two of these pages are stuck together.	Te dwie strony są sklejone.
+They were glued. It is older than the camp. One child, orc, not yet walking. Do not enter a name. And then the costs: a nurse, a teacher, a man for the sword.	Ktoś je skleił. To starsze niż obóz. Jedno dziecko, ork, jeszcze nie chodzi. Imienia nie wpisywać. A dalej koszty: niańka, nauczyciel, człowiek od miecza.
+What did he want it for?	Po co mu było to dziecko?
+It is written at the bottom. An army of orcs will never follow a man. It may follow one of its own. And that one will follow me.	Napisał to na dole. Armia orków nigdy nie pójdzie za człowiekiem. Może pójść za jednym ze swoich. A ten jeden pójdzie za mną.
+He paid for the teacher himself. He should have thought about that.	Sam zapłacił za nauczyciela. Trzeba było się nad tym zastanowić.
+Black barrels	Czarne beczki
+Reed tea, right up to the lid. Tomorrow will taste terrible.	Herbata z trzciny, po samo wieko. Jutro będzie smakować okropnie.
+Black ale. A cog wheel is burned into every barrel. Somebody is proud of this.	Czarne piwo. Na każdej beczce wypalono koło zębate. Ktoś jest z tego dumny.
+Pour it myself. The big barrel has to look right.	Przeleję to sam. Duża beczka musi wyglądać jak zawsze.
+Let Tobin sign for the delivery.	Niech Tobin podpisze odbiór dostawy.
+Tobin found eleven mistakes in the delivery note, and sent the ale back to the gnomes, with a list. In the evening he signed for a different load, and nobody asked what was in it, because nobody wanted to be shown the list.	Tobin znalazł w liście przewozowym jedenaście błędów i odesłał piwo gnomom razem ze spisem. Wieczorem podpisał odbiór innego ładunku i nikt nie zapytał, co w nim jest, bo nikt nie chciał oglądać spisu.
+The guards measure the big barrel with a stick. What I leave in there has to be right.	Strażnicy mierzą dużą beczkę patykiem. To, co w niej zostawię, musi się zgadzać.
+For two mornings the prisoners of Greywater were given something green that tasted like a wet fence. On the first day nobody noticed. On the second day somebody complained. It was the most beautiful complaint that had ever been made in that place.	Przez dwa ranki więźniowie Szarej Wody dostawali coś zielonego, co smakowało jak mokry płot. Pierwszego dnia nikt tego nie zauważył. Drugiego dnia ktoś się poskarżył. Była to najpiękniejsza skarga, jaką kiedykolwiek tam złożono.
+Their heads are clearing. Now they need something worth hearing: the Drum of Names.	W głowach im się rozjaśnia. Teraz trzeba im czegoś, co warto usłyszeć: Bębna Imion.
+I could pour it out. They would only bring more. There has to be something else in there, and nobody may notice.	Mógłbym to wylać. Przywieźliby tylko więcej. Musi tam być coś innego i nikt nie może tego zauważyć.
+Ask Orsha what the prisoners could be given instead of the black ale.	Zapytaj Orshę, co można dać więźniom zamiast czarnego piwa.
+Do your books know who brews the black ale?	Czy twoje księgi wiedzą, kto warzy czarne piwo?
+The gnomes. We sold them forty copper kettles. I asked what for, and they said: tea. I wrote down that they were lying.	Gnomy. Sprzedaliśmy im czterdzieści miedzianych kotłów. Zapytałam po co, a one: na herbatę. Zapisałam, że kłamią.
+The man who paid had a castle to go home to. And there were two orcs with him, with one face between them. Brothers, I should say. They would not give their names, and they laughed all the way down the stairs.	Człowiek, który płacił, miał zamek, do którego wracał. A z nim dwaj orkowie, z jedną twarzą na spółkę. Bracia, jak sądzę. Imion nie chcieli podać i śmiali się przez całe schody w dół.
+Orcs? What were they laughing about?	Orkowie? Z czego się śmiali?
+About somebody who trusted them, lad. It is always that kind of laugh.	Z kogoś, kto im ufał, chłopcze. To zawsze jest taki śmiech.
+It is whole. But they had their black flask this morning, every one of them, and you cannot hear a drum through a thick head. My kettle of reed tea is in the hay cart at the fence. Swap it for what is in those barrels. Then come back and play.	Jest cały. Ale dziś rano każdy z nich dostał swoją czarną flaszkę, a z ciężką głową nie usłyszysz bębna. Mój kocioł herbaty z trzciny stoi w wozie z sianem przy płocie. Zamień go na to, co jest w tamtych beczkach. Potem wróć i graj.
+They drank the black ale this morning. I could hit this drum until it breaks, and nobody would hear it.	Dziś rano pili czarne piwo. Mógłbym bić w ten bęben, aż pęknie, i nikt by go nie usłyszał.
+They had their flasks! Every single one of them had his flask!	Dostali swoje flaszki! Każdy jeden dostał swoją flaszkę!
+They had tea.	Dostali herbatę.
+What became of the dragons?	Co się stało ze smokami?
+They left before the smoke did. The big red one flew last, very low, right over the road. The children waved. I think that I waved.	Odleciały wcześniej niż dym. Wielka czerwona leciała ostatnia, bardzo nisko, nad samą drogą. Dzieci machały. Zdaje się, że ja też machałam.
+She was a prisoner longer than any of us, that one, and they made her children fight a war for it. I do not think that she came for the Horde. She came because somebody had asked her nicely, and not with a chain.	Ona była w niewoli dłużej niż ktokolwiek z nas, a jej dzieciom kazano za to walczyć na wojnie. Nie sądzę, że przyleciała dla Hordy. Przyleciała, bo ktoś ją grzecznie poprosił, a nie przyszedł z łańcuchem.
+One of the young ones had looked back. Nobody sat on its neck, and nobody ever would again.	Jeden z młodych się obejrzał. Nikt nie siedział mu na karku i nikt już nigdy nie miał siedzieć.
+Why did the old one sit alone in the woods for so long?	Dlaczego ten stary tak długo siedział sam w lesie?
+Doomhammer? He came through here once, at night. He wanted nothing, not even soup. He said: as long as they are hunting me in the forest, they are not counting you by the river.	Doomhammer? Przechodził tędy raz, w nocy. Niczego nie chciał, nawet zupy. Powiedział: dopóki polują na mnie w lesie, nie liczą was nad rzeką.
+He could have told me that.	Mógł mi to powiedzieć.
+He would rather have been thought a coward. That is how you know.	Wolał, żeby go miano za tchórza. Po tym się poznaje.
+It is said that the gnomes received one more letter from Greywater. It praised the new recipe, and asked whether it could be made to taste any worse.	Mówią, że gnomy dostały z Szarej Wody jeszcze jeden list. Chwalono w nim nowy przepis i pytano, czy da się go jeszcze pogorszyć.
+It is said that a man once raised an orc because he wanted a sword of his own, and that he made one mistake, and that the mistake was a book.	Mówią, że pewien człowiek wychował orka, bo chciał mieć własny miecz, i że popełnił jeden błąd, a błędem tym była książka.
+The prisoners get a black flask every morning.	Więźniowie co rano dostają czarną flaszkę.
+Ask Orsha at the ford what she would give them instead. Then look at the barrels at the fence.	Zapytaj Orshę przy brodzie, co dałaby im zamiast tego. Potem obejrzyj beczki przy płocie.
+Fill the middle barrel from the big one, and the small one from the middle one. Empty the small one back into the big one, and go on.	Napełnij średnią beczkę z dużej, a małą ze średniej. Małą wylej z powrotem do dużej i rób tak dalej.
+A burnt map	Nadpalona mapa
+Every camp in the south is marked on it. Below, in an old, heavy hand: as long as they look for me here, they do not look there. So he is not hiding in this tree. He is the bait.	Zaznaczono na niej każdy obóz na południu. Pod spodem ktoś starą, ciężką ręką dopisał: dopóki szukają mnie tutaj, nie szukają tam. Więc on się w tym drzewie nie ukrywa. Jest przynętą.
+A bill	Rachunek
+Black ale, forty barrels, to be paid by B. And in small letters: the sixth taster is still smiling and has stopped asking when he may go home. We regard this as a success.	Czarne piwo, czterdzieści beczek, płaci B. A małymi literami: szósty próbujący wciąż się uśmiecha i przestał pytać, kiedy może iść do domu. Uważamy to za sukces.
+An empty cup	Pusty kubek
+Black at the bottom. The last drops ran into the grass, and there is no grass there any more. And they call it a present.	Czarny na dnie. Ostatnie krople wsiąkły w trawę i trawy już tam nie ma. A oni nazywają to prezentem.
+Three cups	Trzy kubki
+Three cups, far away from the fire. Two were poured out on the ground. One was emptied, and it is black at the bottom. Nobody took him in a fight. He had a drink with two people whom he trusted.	Trzy kubki, z dala od ognia. Dwa wylano na ziemię. Jeden wypito, a na dnie jest czarny. Nikt nie wziął go w walce. Napił się z dwoma, którym ufał.
+A Beautiful Complaint	Piękna skarga
+Swap the black ale for something green	Zamień czarne piwo na coś zielonego
+The Black Barrels	Czarne beczki
+Leave exactly four measures in the big barrel. Click one, then the one to pour into	Zostaw w dużej beczce dokładnie cztery miary. Kliknij jedną, potem tę, do której przelać
+Leave exactly five measures in the big barrel. Click one, then the one to pour into	Zostaw w dużej beczce dokładnie pięć miar. Kliknij jedną, potem tę, do której przelać
+Hard: bigger barrels, and nobody has cut any marks into them.	Trudny: większe beczki i nikt nie wyciął na nich miarek.
+That one is full to the brim.	Ta jest pełna po brzegi.
+There is nothing left in that one.	W tej nic już nie ma.
+Poured: #	Przelano: #
 Stout branch	Mocna gałąź
 Thick as my arm. It would carry a wagon.	Gruba jak moje ramię. Uniosłaby wóz.
 Bundle of reeds	Wiązka trzcin

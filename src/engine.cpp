@@ -10,7 +10,7 @@ bool Engine::init(const std::string&r,const std::string&saves,std::string&err){
   root=r;saveDir=saves; std::string p=findNoCase(root,"BOOK.INI"); std::vector<u8> d; if(p.empty()||!readFile(p,d)){err="BOOK.INI was not found in the selected folder.";return false;}
   std::string sec,ln; d.push_back('\n'); for(u8 c:d){ if(c!='\n'){ln+=(char)c;continue;} ln=trim(ln); if(!ln.empty()&&ln[0]=='['){sec=low(ln.substr(1,ln.find(']')-1));} else if(!ln.empty()&&ln[0]!=';'){size_t e=ln.find('='); if(e!=std::string::npos){auto k=low(trim(ln.substr(0,e))); if(!ini[sec].count(k))ini[sec][k]=trim(ln.substr(e+1));}} ln.clear(); }
   auto num=[&](const char*k,int def){auto&m=ini["common"];auto i=m.find(k);return i==m.end()?def:atoi(i->second.c_str());};
-  fps=std::clamp(num("fps",8),1,60); mem.assign(num("scriptmem",65536)+32768,0); sp=bp=(int)mem.size(); str.clear();str.push_back(nullptr); rng=(u32)time(nullptr);
+  fps=std::clamp(num("fps",8),1,60); mem.assign(num("scriptmem",65536)+32768,0); sp=bp=(int)mem.size(); str.clear();str.push_back(nullptr); rng=getenv("SEED")?(u32)atoi(getenv("SEED")):(u32)time(nullptr);
   if(!loadLib(num("startup",99))){err="The start-up library (warcr099.rsc) could not be loaded.";return false;} return true; }
 Blob Engine::res(u32 t,int id,std::shared_ptr<Lib>*o){ if(!(id&0xffff))return {}; for(auto&l:libs){Blob b=l->get(t,id); if(b){if(o)*o=l;return b;}} return {}; }
 BitmapP Engine::bitmap(int id){ static std::map<const u8*,std::weak_ptr<Bitmap>> wc; static std::list<std::pair<const u8*,BitmapP>> lru; Blob b=res(T_BMAP,id); if(!b)return nullptr;
@@ -56,9 +56,12 @@ int Engine::hitButton(int x,int y){ int s=hitSprite(x,y); for(auto&b:buttons){ i
     else if(b.type==1){float cx=(d[0]+d[2])*.5f,cy=(d[1]+d[3])*.5f,rx=std::max(1.f,(d[2]-d[0])*.5f),ry=std::max(1.f,(d[3]-d[1])*.5f),u=(x-cx)/rx,v=(y-cy)/ry;h=u*u+v*v<=1;}
     else if(b.type==3){int n=(int)d.size()/2;for(int i=0,j=n-1;i<n;j=i++){int xi=d[i*2],yi=d[i*2+1],xj=d[j*2],yj=d[j*2+1];if((yi>y)!=(yj>y)&&x<(float)(xj-xi)*(y-yi)/(yj-yi)+xi)h=!h;}}
     if(h)return b.id; } return 0; }
-void Engine::hoverAt(int x,int y){ if(mouseActive){ int b=hitButton(x,y); if(b!=hover){int o=hover;hover=b; if(o)send(15,{o}); if(b)send(14,{b}); send(16,{b,x,y});} else if(x!=mx||y!=my)send(16,{b,x,y}); } mx=x;my=y; }
+// A glint or a spark that flies over a thing for a moment does not take it away from the pointer.
+int Engine::aim(int x,int y){ int b=hitButton(x,y);if(b){aimB=b;aimT=now;aimX=x;aimY=y;return b;}if(!aimB||now-aimT>220||abs(x-aimX)>3||abs(y-aimY)>3)return 0;
+  for(auto&q:buttons)if(q.id==aimB&&q.on&&q.type==4)for(auto&s:sprites)if(s.z&&s.bmp&&s.w>0&&s.h>0&&x>=s.x&&y>=s.y&&x<s.x+s.w&&y<s.y+s.h&&std::find(q.d.begin(),q.d.end(),s.id)!=q.d.end()&&s.bmp->px[(size_t)((y-s.y)*s.bmp->h/s.h)*s.bmp->w+(x-s.x)*s.bmp->w/s.w])return aimB;return 0; }
+void Engine::hoverAt(int x,int y){ if(mouseActive){ int b=aim(x,y); if(b!=hover){int o=hover;hover=b; if(o)send(15,{o}); if(b)send(14,{b}); send(16,{b,x,y});} else if(x!=mx||y!=my)send(16,{b,x,y}); } mx=x;my=y; }
 void Engine::mouseMove(int x,int y){hoverAt(x,y);}
-void Engine::click(int m){ if(!cursorShown)return; int b=hitButton(mx,my),s=hitSprite(mx,my); send(m,{b,s}); }
+void Engine::click(int m){ if(!cursorShown)return; int b=aim(mx,my),s=hitSprite(mx,my); send(m,{b,s}); }
 void Engine::setPalette(const u8*rgb,int f,int n,int b){ if(b==-1)b=bright; bright=std::clamp(b,0,100); if(rgb)for(int i=0;i<n&&f+i<256;i++)if(f+i>=0)memcpy(pal[f+i],rgb+i*3,3); memset(pal[0],0,3);memset(pal[255],255,3); for(int i=0;i<256;i++)for(int k=0;k<3;k++)eff[i][k]=(u8)(pal[i][k]*bright/100); palRev++; }
 // ---------------------------------------------------------------- animations
 // A close-up whose opening animation never made it into the game files would wait for its end for ever: give the pointer back instead.
