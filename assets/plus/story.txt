@@ -30,10 +30,10 @@ scene ford "Reedwater Ford"
  light -500,-300,.9,2600,ffe2a0
  fx rays,leaves
  amb .35 0 0 .5
- npc orsha 330,372 172 "Orsha" 420,390
- npc tobin 560,384 168 "Tobin" 500,410 if camp_tobin&!tobin_along
- npc tobin 560,384 168 "Tobin" 500,410 if tobin_along
- npc grask 700,392 158 "Old Grask" 640,420 if grask_told
+ npc orsha 330,372 171 "Orsha" 420,390
+ npc tobin 560,384 170 "Tobin" 500,410 if camp_tobin&!tobin_along
+ npc tobin 560,384 170 "Tobin" 500,410 if tobin_along
+ npc grask 700,392 175 "Old Grask" 640,420 if grask_told
  light 455,402,.9,240,ff9a40,1 if camp_fire
  hot cart 0,184,156,272 170,330 "Broken cart" use
  hot wheel 80,220,122,264 150,335 "Sunken wheel" use
@@ -247,7 +247,7 @@ scene hut "Charcoal Burner's Hut"
  light 205,240,.7,220,ff5020,2
  room 1
  amb .1 0 .6 0
- npc tobin 610,392 205 "Tobin" 500,410
+ npc tobin 610,392 199 "Tobin" 500,410
  hot stove 160,178,262,296 230,345 "Iron stove" use
  hot wheelc 756,188,804,248 720,365 "Brass cipher wheel" use
  hot rug 314,294,702,328 480,365 "Rug" use
@@ -372,7 +372,7 @@ scene kiln "Grask's Kiln Yard"
  light 112,257,.8,200,ff7020,1
  fx dust,ember
  amb .5 0 .3 0
- npc grask 610,372 180 "Old Grask" 520,400
+ npc grask 610,372 169 "Old Grask" 520,400
  hot kilndoor 40,120,226,288 190,335 "Kiln" use
  hot jars 344,216,542,288 430,340 "Five clay jars" use
  hot chimes 628,116,698,226 660,340 "Bone chimes" use
@@ -477,7 +477,7 @@ scene fence "The Fence of Greywater"
  hot hay 28,216,150,286 150,335 "Hay cart" use
  exit kiln 0,330,30,470 40,430 "Back to the kiln" kiln
  bead 4 806,348
- npc tobin 150,440 176 "Tobin" 230,440 if tobin_along
+ npc tobin 150,440 200 "Tobin" 230,440 if tobin_along
  on enter
   ifnot fence_seen
    nar "Greywater. The rain had no reason to stop there, so it did not."
@@ -577,7 +577,7 @@ scene hollow "Drummers' Hollow"
  hot drums 194,128,594,234 410,350 "Frozen drums" use
  exit shrine 728,60,784,318 755,350 "Crack in the ice" shrine if hollow_done
  bead 5 690,330
- npc tobin 600,440 172 "Tobin" 520,440 if tobin_along
+ npc tobin 600,440 200 "Tobin" 520,440 if tobin_along
  on enter
   ifnot hollow_seen
    card "Four Frozen Voices"
@@ -735,7 +735,7 @@ scene toll "The Abandoned Toll"
  hot gate 695,110,838,300 740,400 "Portcullis" use
  exit archive 700,304,854,470 790,430 "Through the gate" archive if toll_done
  bead 7 246,336
- npc tobin 640,440 196 "Tobin" 560,440 if tobin_along
+ npc tobin 640,440 227 "Tobin" 560,440 if tobin_along
  on enter
   ifnot toll_seen
    card "What the Dwarves Wrote Down"
@@ -830,7 +830,7 @@ scene archive "Flintquill's Archive"
  hot fire 105,70,280,285 210,410 "Fireplace" use
  exit toll 0,50,88,330 90,440 "Back to the toll" toll
  bead 8 548,150
- npc tobin 400,450 182 "Tobin" 320,450 if tobin_along
+ npc tobin 400,450 214 "Tobin" 320,450 if tobin_along
  on enter
   ifnot met_brunna
    say brunna "Shut the door, you are letting the weather read my books. Oh. You are green. Well, shut it anyway."
@@ -954,12 +954,12 @@ scene marsh "Lantern Marsh"
  fx fog,flies
  amb .4 .4 0 .5
  water 0,196,600,196,603,232,622,292,560,312,470,318,330,300,270,272,230,250,180,232,0,225
- npc keeper 762,408 178 "The Ferrywoman" 680,425
+ npc keeper 762,408 186 "The Ferrywoman" 680,425
  hot boat 603,232,716,312 660,420 "Flat boat" use
  hot lanterns 95,20,300,215 250,400 "Lantern posts" use
  hot chapel 415,20,620,195 480,390 "Sunken chapel" use
  bead 9 128,350
- npc tobin 180,440 172 "Tobin" 260,440 if tobin_along
+ npc tobin 180,440 196 "Tobin" 260,440 if tobin_along
  on enter
   ifnot met_keeper
    card "The Slow Light"
@@ -1082,12 +1082,12 @@ scene shore "The Black Shore"
  fx ember
  amb .8 0 .4 .8
  water 330,196,854,196,854,278,780,272,660,262,560,248,480,232,380,208
- npc nizzle 330,384 128 "Nizzle" 440,410
+ npc nizzle 330,384 123 "Nizzle" 440,410
  hot wreck 40,15,366,242 230,330 "Broken ship" use
  hot table 402,226,470,270 440,320 "Crate with a torn map" use
  hot sea 560,190,854,278 680,340 "Open sea" use
  bead 10 612,352
- npc tobin 560,440 172 "Tobin" 480,440 if tobin_along
+ npc tobin 560,440 201 "Tobin" 480,440 if tobin_along
  on enter
   ifnot met_nizzle
    card "Past the Edge of the Map"
@@ -1212,9 +1212,9 @@ scene yard "Greywater, Before Dawn"
  light 795,130,.8,240,ffb050
  fx fog
  amb .4 .2 .1 0
- npc orsha 260,392 172 "Orsha" 350,410
- npc tobin 160,384 168 "Tobin" 240,420 if tobin_ally
- npc holt 640,380 186 "Warden Holt" 540,410 if holt_here
+ npc orsha 260,392 182 "Orsha" 350,410
+ npc tobin 160,384 170 "Tobin" 240,420 if tobin_ally
+ npc holt 640,380 178 "Warden Holt" 540,410 if holt_here
  hot platform 293,212,524,252 430,390 "Wooden platform" use
  hot barracks 595,70,854,255 700,400 "Barracks" use
  hot gate 303,50,495,208 400,380 "Camp gate" use
@@ -1347,8 +1347,8 @@ scene cliff "The Western Cliff"
  light 690,147,.9,1500,ffdca0
  fx leaves
  amb .5 0 .2 .5
- npc orsha 470,382 172 "Orsha" 380,400
- npc tobin 620,372 160 "Tobin" 540,400 if tobin_ally
+ npc orsha 470,382 176 "Orsha" 380,400
+ npc tobin 620,372 163 "Tobin" 540,400 if tobin_ally
  hot fire 225,170,330,247 300,400 "Small fire" use
  hot sea 560,155,854,290 680,390 "The sea" use
  bead 12 214,338
@@ -1513,10 +1513,10 @@ thought 54 "I left through that gate as a thing. I will not go back in as one."
 thought 57 "So many people in one room. And all of them waiting for somebody else to speak."
 
 # New friends who turn up on the main road, once their own story allows it.
-visit 15 orsha 470,405 190 ford_done "Orsha" "You did not see me. I am buying rope. If anybody asks, I am a very ugly horse." "Keep going. You are doing well. Do not let it make you proud."
-visit 33 tobin 330,430 190 tobin_ally "Tobin" "The dwarves let me copy a page. They charged me for the ink. My own ink." "I wrote down that I met you here. Then I crossed it out. Some things should not be in a book."
-visit 47 nizzle 560,300 105 shore_done "Nizzle" "Do not touch the ship. It is only holding on because it respects me." "If you see a seagull, tell it that I have a lawyer now."
-visit 55 orsha 330,420 200 yard_done "Orsha" "The road west is clear. Go on. We can hear the drum from here."
+visit 15 orsha 470,405 214 ford_done "Orsha" "You did not see me. I am buying rope. If anybody asks, I am a very ugly horse." "Keep going. You are doing well. Do not let it make you proud."
+visit 33 tobin 330,430 237 tobin_ally "Tobin" "The dwarves let me copy a page. They charged me for the ink. My own ink." "I wrote down that I met you here. Then I crossed it out. Some things should not be in a book."
+visit 47 nizzle 560,300 106 shore_done "Nizzle" "Do not touch the ship. It is only holding on because it respects me." "If you see a seagull, tell it that I have a lawyer now."
+visit 55 orsha 330,420 226 yard_done "Orsha" "The road west is clear. Go on. We can hear the drum from here."
 
 # Told between the chapters, over painted pictures (film_1 to film_7).
 film 1 kiln "The wheel came out of the mud with a sound like a kiss. She did not thank him. She gave him the hoop to hold, which was more." "That night he counted the cuts along its edge with his thumb. He stopped at a hundred. He was not at the end."
@@ -1586,10 +1586,10 @@ trace 54 250,446 8 yard_done "The last list" "Three hundred and twelve, every nu
 trace 55 250,436 1 yard_done "A ring of reeds" "It is as big as a drum hoop, and it hangs on the chain of the gate. They came past here in the night. The guards must have heard them. The guards must have decided not to."
 
 # More people on the main road.
-visit 21 grask 398,448 180 kiln_done "Old Grask" "Do not mind me. I am here to complain about a jug. Three axes on the wall and nobody in this place owns a jug that stands up straight." "You breathe differently in here. As if the walls had ears. They do. I made them. Ha! No. But you looked."
-visit 34 brunna 548,462 150 archive_done "Brunna" "I am not here. I am at home with a cold. If my brother asks, you have seen a very short bookshelf." "I came to see whether you would keep your word about the door. You closed it. I have written it down."
-visit 42 keeper 248,430 178 marsh_done "The Ferrywoman" "I tried the road today. It does not float, but one gets used to it." "Somebody small has been telling me stories about you, dear. She says that you ask people for their names. Go on doing that."
-visit 54 tobin 235,440 172 tobin_ally "Tobin" "I counted the windows. Force of habit. Sixty-two. In one of them somebody is awake, and is walking up and down." "I used to be afraid of this place. I still am. But now I am afraid of it from the outside."
+visit 21 grask 398,448 238 kiln_done "Old Grask" "Do not mind me. I am here to complain about a jug. Three axes on the wall and nobody in this place owns a jug that stands up straight." "You breathe differently in here. As if the walls had ears. They do. I made them. Ha! No. But you looked."
+visit 34 brunna 548,462 179 archive_done "Brunna" "I am not here. I am at home with a cold. If my brother asks, you have seen a very short bookshelf." "I came to see whether you would keep your word about the door. You closed it. I have written it down."
+visit 42 keeper 248,430 179 marsh_done "The Ferrywoman" "I tried the road today. It does not float, but one gets used to it." "Somebody small has been telling me stories about you, dear. She says that you ask people for their names. Go on doing that."
+visit 54 tobin 235,440 195 tobin_ally "Tobin" "I counted the windows. Force of habit. Sixty-two. In one of them somebody is awake, and is walking up and down." "I used to be afraid of this place. I still am. But now I am afraid of it from the outside."
 
 # Meetings on the road between two cairns.
 scene road "The Road"
