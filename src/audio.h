@@ -8,7 +8,7 @@ struct Audio{
   float vMaster=.9f,vMusic=.75f,vVoice=1,vSfx=.9f,vAmb=.5f; bool enhance=true; int room=0; float wind=0,drip=0,fire=0,water=0; float birds=0,crickets=0,rumble=0,camp=0,rain=0;  // the sound of a place
   float voicePan=0,firePan=0,waterPan=0; bool spatial=true;  // -1 left .. 1 right
   bool start(); void stop(); void sample(const std::string&name,const std::vector<u8>&mp3);  // recordings that take the place of the computed sounds
-  void play(Blob b,int id,int ch,float pan=0); void stopId(int id); void chanVol(int ch,int v); void stopAll(); void ui(int kind);
+  void play(Blob b,int id,int ch,float pan=0,float at=0); /* at: seconds already heard */ void stopId(int id); void chanVol(int ch,int v); void stopAll(); void ui(int kind);
   void tone(int kind,float vol,float freq=0,float pan=0); void step(int ground,float pan,float vol); void thunder(float pan,float vol); float mp3(int id,int ch,const std::vector<u8>&data,int kind,bool loop);  // built-in sounds; recordings (returns seconds)
   void videoPush(const std::vector<s16>&s,int rate); void videoClear(); void videoVol(float v){vidVol=v;} bool musicPlaying(); void render(float*o,int n);
  private:

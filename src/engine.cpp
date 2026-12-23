@@ -67,6 +67,8 @@ int Engine::startAnim(int id,int x,int y,int z,u32 o){ if(!id)return 1; u32 k=((
   for(u32 i=0;i<n;i++){const u8*q=b.p+12+i*6;a.tr.push_back({rd16(q),rd16(q+2),rd16(q+4),0,0,0,0});} a.p=b.p+12+n*6;a.base=b.p;a.end=b.p+b.n; anims.push_back(std::move(a)); send(1,{(s32)k,o!=0}); return 1; }
 bool Engine::stopAnim(u32 id){ bool r=false; for(auto&a:anims)if(!id||((id>>16)==(a.id>>16)&&(!(id&0xffff)||(id&0xffff)==(a.id&0xffff)||(id&0xffff)==(a.alias&0xffff)))){a.rem=0;r=true;for(auto&t:a.tr)if(t.type==2&&t.cur&&host.stopSound){host.stopSound(t.cur,0);}} return r; }
 void Engine::dropAnim(Anim&a,bool hide){ for(auto&t:a.tr)if(t.type==2&&t.cur){if(host.stopSound)host.stopSound(t.cur,0);}else if(t.type==4&&hide&&t.cur)hideSprite(t.cur,a.id); }
+// How many ticks ago the sound that is now on a track began: the animation is read again from its start, without doing anything. -1: not found.
+int Engine::waveAge(const Anim&a,size_t n)const{ const u8*p=a.p?a.base+12+a.tr.size()*6:nullptr;if(!p||n>=a.tr.size())return -1;std::vector<int> dl(a.tr.size(),0);int t=0,from=-1,cur=0,T=a.total-a.rem;for(;t<T&&t<200000;t++)for(size_t i=0;i<a.tr.size();i++){if(dl[i]){dl[i]--;continue;}if(p+2>a.end)return from<0||!cur?-1:T-from;u16 v=rd16(p);p+=2;if(v==0xffff){if(p+2>a.end)continue;dl[i]=(s16)(rd16(p)-1);p+=2;continue;}if(a.tr[i].type==4&&v)p+=4;if(i==n){cur=v;if(v)from=t;}}return from<0||!cur?-1:T-from; }
 void Engine::tick(){
   wkTick(); {bool h=false;dispatchEvent(9,nullptr,0,h);}
   for(auto i=anims.begin();i!=anims.end();){
