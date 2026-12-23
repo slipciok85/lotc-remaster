@@ -1,0 +1,1154 @@
+# Polish texts: english <tab> polish. Interface first, then the New Game+ story.
+Start a new game	Rozpocząć nową grę
+Continue	Kontynuuj
+New Game	Nowa gra
+New Game+	Nowa gra+
+Load Game	Wczytaj grę
+Save Game	Zapisz grę
+Achievements	Osiągnięcia
+Achievement	Osiągnięcie
+Options	Opcje
+Controls	Sterowanie
+Quit	Wyjście
+Back	Powrót
+Resume	Wróć do gry
+Paused	Pauza
+Main Menu	Menu główne
+Menu	Menu
+Restart	Od nowa
+Language	Język
+Graphics	Obraz
+Sound	Dźwięk
+Gameplay	Rozgrywka
+Effects	Efekty
+Gamepad	Pad
+Difficulty	Trudność
+Normal	Normalna
+Hard	Trudna
+Interface	Interfejs
+Modern	Nowoczesny
+Classic	Klasyczny
+Action hints	Podpowiedzi czynności
+Subtitles	Napisy
+Subtitles at the bottom	Napisy na dole
+Parchment subtitles	Napisy na pergaminie
+Sharp text	Ostry tekst
+Subtitle size	Wielkość napisów
+Autosave	Autozapis
+Autosaved	Zapisano automatycznie
+Hero speaks in New Game+	Bohater mówi w Nowej grze+
+On	Wł.
+Off	Wył.
+Yes	Tak
+No	Nie
+Art style	Styl grafiki
+Original	Oryginalny
+HD	HD
+Pixel Art	Pixel Art
+Picture shape	Format obrazu
+Fullscreen	Pełny ekran
+Brightness	Jasność
+CRT scanlines	Linie ekranu CRT
+Smooth motion (60 fps)	Płynny ruch (60 kl./s)
+Smooth videos (30 fps)	Płynne filmy (30 kl./s)
+Shadows and light	Cienie i światło
+Water reflections	Odbicia w wodzie
+Weather and particles	Pogoda i drobiny
+Glow	Poświata
+All effects	Wszystkie efekty
+Rain and daylight	Deszcz i pora dnia
+Lightning	Błyskawice
+Smoke and wildlife	Dym i zwierzęta
+Soft scene changes	Łagodne przejścia
+Depth	Głębia
+Master	Głośność ogólna
+Music	Muzyka
+Voices and videos	Głosy i filmy
+Ambience	Odgłosy otoczenia
+Restored sound	Oczyszczony dźwięk
+Sound follows the picture	Dźwięk przestrzenny
+Vibration	Wibracje
+Button symbols	Symbole przycisków
+Xbox	Xbox
+PlayStation	PlayStation
+Left stick	Lewa gałka
+Right stick	Prawa gałka
+Walk	Chodzenie
+Pointer	Wskaźnik
+Triangle	Trójkąt
+Square	Kwadrat
+Circle	Kółko
+Cross	Krzyżyk
+D-pad	Krzyżak
+Share	Share
+Start	Start
+Gamepad disconnected	Pad odłączony
+Press any button on it to see its controls here	Naciśnij na nim dowolny przycisk, aby zobaczyć tu jego sterowanie
+Game saved	Gra zapisana
+Quick save done	Szybki zapis gotowy
+Quick save	Szybki zapis
+Quick save / quick load	Szybki zapis / szybkie wczytanie
+Loaded	Wczytano
+Empty	Puste
+Cannot save at this moment	Teraz nie można zapisać
+Saving failed: disk error	Zapis się nie udał: błąd dysku
+Saving failed: the folder is not writable	Zapis się nie udał: do folderu nie można pisać
+This save cannot be read	Tego zapisu nie da się odczytać
+This slot is empty	To miejsce jest puste
+Reserved for autosave and quick save	Zarezerwowane na autozapis i szybki zapis
+Your saves are kept.	Twoje zapisy zostaną zachowane.
+No quick saves in Hard mode	Na poziomie trudnym nie ma szybkiego zapisu
+Start New Game+	Rozpocznij Nową grę+
+New Game+ files are missing	Brakuje plików Nowej gry+
+Start a new game?	Rozpocząć nową grę?
+Screenshot	Zrzut ekranu
+Screenshot saved	Zrzut ekranu zapisany
+Skip	Pomiń
+Esc - skip	Esc - pomiń
+A - skip	A - pomiń
+Cross - skip	Krzyżyk - pomiń
+Leave	Wyjdź
+Ask Tobin	Spytaj Tobina
+Use	Użyj
+Look	Obejrzyj
+Take	Weź
+Talk	Rozmawiaj
+Open	Otwórz
+Give	Daj
+Put away	Schowaj
+of oil	z olejem
+Journal	Dziennik
+Conversations	Rozmowy
+Nobody has said anything yet.	Nikt jeszcze nic nie powiedział.
+Everything said so far	Wszystko, co dotąd powiedziano
+Goal	Cel
+New goal	Nowy cel
+Chapters	Rozdziały
+Errands	Prośby
+Done	Zrobione
+Given	Oddane
+Not given	Nieoddane
+Follow the main road.	Idź główną drogą.
+Escape first. Then look for a cairn in the forest.	Najpierw ucieknij. Potem poszukaj kopca w lesie.
+Find every lost name	Znajdź wszystkie zagubione imiona
+Bring news to the old potter	Zanieś wieści staremu garncarzowi
+Cure a cough	Wylecz kaszel
+Give somebody the ugliest rock	Podaruj komuś najbrzydszy kamień
+Send Tobin back to ask the prisoners their names	Poproś Tobina, żeby spytał więźniów o imiona
+The promise to the winter	Obietnica dana zimie
+Travel by cairn	Podróż przez kopce
+The Cairns	Kopce
+Back to the main road	Powrót na główną drogę
+The Book of Names	Księga Imion
+Book of Names	Księga Imion
+Next name	Następne imię
+Previous name	Poprzednie imię
+Names found	Znalezione imiona
+All twenty-four names found	Znaleziono wszystkie dwadzieścia cztery imiona
+The pages are empty. The names are written on small bright beads. Some lie where the other story passes. Some have been lying on the main road all the time.	Strony są puste. Imiona wypisano na małych jasnych paciorkach. Jedne leżą tam, gdzie biegnie druga historia. Inne cały czas leżały na głównej drodze.
+Something small and bright	Coś małego i jasnego
+The Drum of Names	Bęben Imion
+The other story	Druga historia
+The other story goes on. Press C for the cairns.	Druga historia trwa dalej. Naciśnij C, aby otworzyć kopce.
+The great story had been told to its end. But another one had been walking in its shadow all the time, and that one was not finished.	Wielka historia dobiegła końca. Ale przez cały czas w jej cieniu szła inna i ta jeszcze się nie skończyła.
+The original campaign, with a second story beside it:	Oryginalna kampania, a obok niej druga historia:
+Hard: things have no name until you look at them, no hints, no highlight, no quick saves.	Trudna: rzeczy nie mają nazw, dopóki ich nie obejrzysz, bez wskazówek, bez podświetlania, bez szybkich zapisów.
+Normal: names, action hints, highlight and quick saves.	Normalna: nazwy, podpowiedzi, podświetlanie i szybkie zapisy.
+No hint is needed now	Teraz wskazówka nie jest potrzebna
+No hints in Hard mode	Na poziomie trudnym nie ma wskazówek
+Hint # of #: Time	Wskazówka # z #: Czas
+Hints used	Użyte wskazówki
+Time	Czas
+Puzzles solved	Rozwiązane zagadki
+People met on the road	Ludzie spotkani w drodze
+Small changes noticed	Dostrzeżone drobne zmiany
+Location	Miejsce
+On the road	W drodze
+Click to run to the next cover while the light is elsewhere	Kliknij, aby przebiec do następnej osłony, gdy światło jest gdzie indziej
+Seen! Back behind the last cover.	Zauważony! Z powrotem za ostatnią osłonę.
+Seen! Back to the beginning.	Zauważony! Z powrotem na początek.
+Hard: the guard is awake tonight. Seen once is seen.	Trudna: strażnik dziś nie śpi. Raz zauważony, to zauważony.
+The Warden's Cipher	Szyfr naczelnika
+Turn the rings: click their left or right half	Obracaj pierścienie: klikaj ich lewą lub prawą połowę
+Hard: the rings are worn. Each one drags the next one with it.	Trudna: pierścienie są zużyte. Każdy pociąga za sobą następny.
+Moon - river - blade,	Księżyc - rzeka - ostrze,
+from the outside in	od zewnętrznego pierścienia do środka
+Five Voices	Pięć głosów
+Knock on a jar to hear it. Drag it onto another one to swap them, low to high	Kliknij dzban, aby go usłyszeć. Przeciągnij na inny, aby je zamienić, od najniższego do najwyższego
+Hard: they have a lot to say.	Trudna: mają dużo do powiedzenia.
+On the Wall by Night	Nocą pod murem
+Off the Main Road	Poza główną drogą
+Knock Back	Odpukaj
+Listen, then repeat: left is low, right is high	Posłuchaj i powtórz: lewa niska, prawa wysoka
+ - listen	- słuchaj
+- listen	- słuchaj
+- your turn	- twoja kolej
+Not quite. Listen again.	Niezupełnie. Posłuchaj jeszcze raz.
+Something knocks back. Longer this time.	Coś odpukuje. Tym razem dłużej.
+Hard: nothing helps you but your ears.	Trudna: pomogą ci tylko uszy.
+Firelight	Blask ognia
+Turn the mirrors until the light touches all four drums	Obracaj zwierciadła, aż światło dotknie wszystkich czterech bębnów
+Hard: some of the mirrors are tied together.	Trudna: niektóre zwierciadła są ze sobą związane.
+The Long Way	Długa droga
+You slide until something stops you. Reach the altar	Ślizgasz się, aż coś cię zatrzyma. Dotrzyj do ołtarza
+Hard: the ice will not carry you for long.	Trudna: lód nie utrzyma cię długo.
+The ice gives way. Back to the shore, and with fewer steps.	Lód pęka. Z powrotem na brzeg, tym razem mniej kroków.
+The Honest Scale	Uczciwa waga
+Exactly three stones that weigh as much as the ox	Dokładnie trzy kamienie, które ważą tyle co wół
+Three stones pay for one traveller. Take one back first.	Trzy kamienie płacą za jednego podróżnego. Najpierw zdejmij jeden.
+Hard: the numbers have worn away. Weigh and compare.	Trudna: liczby się starły. Waż i porównuj.
+Brunna's Books	Księgi Brunny
+Put them in the order of the events, the oldest on top	Ustaw je w kolejności wydarzeń, najstarsza na górze
+Hard: the backs of the books have faded.	Trudna: grzbiety ksiąg wyblakły.
+The Lanterns	Latarnie
+One of these lights is honest.	Jedno z tych świateł jest uczciwe.
+Hard: six lights. One of these is honest.	Trudna: sześć świateł. Jedno z nich jest uczciwe.
+The Ferrywoman said: not the green one, not the dancing one.	Przewoźniczka mówiła: nie zielona, nie ta, która tańczy.
+Solid ground. The next lights rise out of the mist.	Twardy grunt. Z mgły wyłaniają się następne światła.
+The green light goes out. Cold water.	Zielone światło gaśnie. Zimna woda.
+It danced away, and the path with it.	Odtańczyło, a ścieżka razem z nim.
+It hung too high. There was no path below it.	Wisiało za wysoko. Pod nim nie było ścieżki.
+A Chewed Chart	Przeżuta mapa
+Swap the pieces until the coast is whole	Zamieniaj kawałki, aż wybrzeże będzie całe
+Hard: some pieces are upside down. Click a piece twice to turn it.	Trudna: niektóre kawałki są do góry nogami. Kliknij kawałek dwa razy, aby go obrócić.
+Wake Greywater	Obudź Szarą Wodę
+Hit the drum when the ring closes on it	Uderz w bęben, gdy pierścień się na nim zamknie
+Orsha: Listen first. Then hit. I will count with you.	Orsha: Najpierw słuchaj. Potem uderzaj. Będę liczyć z tobą.
+Hard: she will not wait for you.	Trudna: nie będzie na ciebie czekać.
+The Fall of Stormwind	Upadek Wichrogrodu
+A madman opened a door between two worlds, and the orcs walked through it.	Szaleniec otworzył drzwi między dwoma światami i przeszli przez nie orkowie.
+What had come through the door burned a kingdom.	To, co przeszło przez drzwi, spaliło królestwo.
+The Seven Banners	Siedem sztandarów
+The survivors sailed north, and seven kingdoms agreed on something for once.	Ocalali popłynęli na północ i siedem królestw choć raz się zgodziło.
+The Broken Portal	Zniszczony portal
+The seven banners marched south, and the door was destroyed.	Siedem sztandarów ruszyło na południe i drzwi zniszczono.
+The Price of Fences	Cena płotów
+With the door gone there was no way home. So the defeated were locked up.	Bez drzwi nie było drogi do domu. Pokonanych więc zamknięto.
+Steps: #	Kroki: #
+Steps: # of #	Kroki: # z #
+Round # of #	Runda # z #
+Round # of # - listen	Runda # z # - słuchaj
+Round # of # - your turn	Runda # z # - twoja kolej
+Hint # of #	Wskazówka # z #
+Slot #	Miejsce #
+Chapter #	Rozdział #
+and # more	i jeszcze #
+Names found: # of #	Znalezione imiona: # z #
+Names found: #	Znalezione imiona: #
+# of #	# z #
+# h # min	# h # min
+Cairn	Kopiec
+Location #	Miejsce #
+Still missing	Wciąż brakuje
+Nothing unusual.	Nic niezwykłego.
+That will not help here.	To tu nie pomoże.
+Those two do not belong together.	Te dwie rzeczy do siebie nie pasują.
+I leave it as it is.	Zostawiam to tak, jak jest.
+Something sharp would help ahead. A dagger is still in the first dungeon.	Dalej przyda się coś ostrego. W pierwszym lochu został sztylet.
+The game files were not found.	Nie znaleziono plików gry.
+Drag the folder that contains BOOK.INI and W4	Przeciągnij tu folder, w którym są BOOK.INI i W4
+That folder has no BOOK.INI.	W tym folderze nie ma BOOK.INI.
+Game folder set	Folder gry ustawiony
+The hero could not be prepared	Nie udało się przygotować bohatera
+All pictures of the game are ready in HD.	Wszystkie obrazy gry są gotowe w HD.
+Every picture is redrawn once, in the background. The place you are in comes first, and the result is kept.	Każdy obraz jest rysowany na nowo tylko raz, w tle. Najpierw miejsce, w którym jesteś, a wynik zostaje zachowany.
+Getting the rest of the game ready in HD: #.#%. You can play meanwhile.	Przygotowuję resztę gry w HD: #,#%. Możesz w tym czasie grać.
+Preparing HD pictures  #%	Przygotowuję obrazy HD  #%
+Preparing HD pictures #%	Przygotowuję obrazy HD: #%
+Unofficial fan remaster. Uses your own copy of the game files. Not affiliated with or endorsed by Blizzard Entertainment.	Nieoficjalny fanowski remaster. Korzysta z twojej własnej kopii plików gry. Niezwiązany z Blizzard Entertainment i przez tę firmę niezatwierdzony.
+All actions: look, talk, use	Wszystkie czynności: obejrzyj, rozmawiaj, użyj
+Choose an item, then A takes it in hand	Wybierz przedmiot, A bierze go do ręki
+Click to run	Kliknij, aby biec
+Double click	Dwuklik
+F11 or Alt+Enter	F11 lub Alt+Enter
+Finish walking at once	Od razu dojdź na miejsce
+Graphics mode / aspect ratio	Styl grafiki / format obrazu
+H - hint    C - cairns    1 to 9 - items    J - journal	H - wskazówka    C - kopce    1 do 9 - przedmioty    J - dziennik
+Hold F	Przytrzymaj F
+Hold left	Przytrzymaj lewy
+Inventory, take an item in hand	Ekwipunek, wzięcie przedmiotu do ręki
+Jump to the next object	Przeskocz do następnego obiektu
+L3 - hint    R3 - cairns    LB / RB - items    Back - journal	L3 - wskazówka    R3 - kopce    LB / RB - przedmioty    Back - dziennik
+Left click	Lewy przycisk
+Right click	Prawy przycisk
+Look at something, or open the inventory	Obejrzyj coś lub otwórz ekwipunek
+Look, or put an item away	Obejrzyj lub schowaj przedmiot
+Menu, or skip a video	Menu lub pominięcie filmu
+Move the pointer	Ruch wskaźnika
+Show everything you can interact with	Pokaż wszystko, czego można użyć
+Space or Tab	Spacja lub Tab
+Speed the game up	Przyspiesz grę
+Use (hold: look, talk, use)	Użyj (przytrzymaj: obejrzyj, rozmawiaj, użyj)
+Walk, use	Idź, użyj
+Left: look	Lewy: obejrzyj
+Left: take in hand   Right: look	Lewy: weź do ręki   Prawy: obejrzyj
+Left: talk	Lewy: rozmawiaj
+Left: use   Right: look	Lewy: użyj   Prawy: obejrzyj
+A Breath Going In	Wdech
+A Small Bowl, for a Guest	Mała miska, dla gościa
+Cross the marsh	Przejdź przez bagno
+Edge of the Map	Krawędź mapy
+Exact Change	Odliczona kwota
+Finish the story in Hard mode	Ukończ historię na poziomie trudnym
+Finish the story without a single hint	Ukończ historię bez ani jednej wskazówki
+Follow a cairn for the first time	Pierwszy raz skorzystaj z kopca
+Follow the right light four times	Cztery razy idź za właściwym światłem
+Free the cart at the ford	Uwolnij wóz przy brodzie
+Get past a puzzle by talking	Omiń zagadkę rozmową
+Good Company	Dobre towarzystwo
+Had to read the names	Musiał przeczytać imiona
+He Simply Asked	Po prostu spytał
+It Has Her Chin	Ma jej podbródek
+It Remembers You	Pamięta cię
+Meet six people on the road	Spotkaj w drodze sześć osób
+Meet someone from the other story on the main road	Spotkaj na głównej drodze kogoś z drugiej historii
+Mud on Both Hands	Błoto na obu rękach
+Names, Not Numbers	Imiona, nie liczby
+No Help, Thank You	Dziękuję, bez pomocy
+Nobody asked	Nikt nie pytał
+Notice eight changes on the main road	Dostrzeż osiem zmian na głównej drodze
+Old Friends, New Road	Starzy znajomi, nowa droga
+Pay the toll of the dwarves	Zapłać krasnoludom myto
+Put the chart together	Złóż mapę
+Put the five voices in order	Ustaw pięć głosów po kolei
+Read the whole Book of Names	Przeczytaj całą Księgę Imion
+Sat on the bench	Siedzi na ławce
+See the end of The Drum of Names	Zobacz zakończenie Bębna Imion
+Somebody Read Them	Ktoś je przeczytał
+Take the winter cord	Zdobądź zimowy sznur
+Tastes Like a Wet Fence	Smakuje jak mokry płot
+The Small Things	Drobiazgi
+Through the Front Gate	Główną bramą
+Twenty-Four	Dwadzieścia cztery
+Walked free	Odszedł wolny
+War drums	Bębny wojenne
+Warden Holt	Naczelnik Holt
+Holt	Holt
+Thrall	Thrall
+Aviary	Ptaszarnia
+The Aviary	Ptaszarnia
+Inside the Temple	Wewnątrz świątyni
+On the Castle Wall	Na murze zamku
+The Broken Bridge	Zerwany most
+The Burning Plain	Płonąca równina
+The Campfire	Ognisko
+The Castle by Night	Zamek nocą
+The Council Cave	Jaskinia narad
+The Courtyard	Dziedziniec
+The Crypt	Krypta
+The Dark Chamber	Mroczna komnata
+The Dead Grove	Martwy gaj
+The Dead Lands	Martwa kraina
+The Door in the Swamp	Drzwi na bagnie
+The Dungeon	Loch
+The Edge of the Forest	Skraj lasu
+The Fire Cave	Ognista jaskinia
+The Forest	Las
+The Forge	Kuźnia
+The Frozen Valley	Zamarznięta dolina
+The Frozen Waterfall	Zamarznięty wodospad
+The Gathering	Zebranie
+The Great Entrance	Wielkie wejście
+The Guardroom	Wartownia
+The Hollow Tree	Dziuplaste drzewo
+The Ice Cave	Lodowa jaskinia
+The Ice Tomb	Lodowy grobowiec
+The Iron Gate	Żelazna brama
+The Lake	Jezioro
+The Lantern	Latarnia
+The Lava Cave	Jaskinia lawy
+The Lookout	Punkt widokowy
+The Map	Mapa
+The Meeting	Spotkanie
+The Mountain Path	Górska ścieżka
+The Old Well	Stara studnia
+The Powder Store	Prochownia
+The Purple Cave	Fioletowa jaskinia
+The Red Plain	Czerwona równina
+The Ridge	Grań
+The Sealed Gate	Zapieczętowana brama
+The Shore	Brzeg
+The Slow Light	Powolne światło
+The Snowy Cliff	Śnieżny klif
+The Stone Hall	Kamienna sala
+The Storeroom	Magazyn
+The Study	Gabinet
+The Swamp	Bagno
+The Tailors' Room	Krawiarnia
+The Temple	Świątynia
+The Thorn Gate	Cierniowa brama
+The Trading Post	Faktoria
+The Treasure	Skarbiec
+The Tunnel	Tunel
+The Village	Wioska
+The White Door	Białe drzwi
+The White Pass	Biała przełęcz
+The Winter Forest	Zimowy las
+The Workshop	Warsztat
+I or 1 - 9	I lub 1 - 9
+onto this window, or put this program inside it.	na to okno albo umieść ten program w środku.
+twelve new places, eleven puzzles, twenty-four lost names.	dwanaście nowych miejsc, jedenaście zagadek, dwadzieścia cztery zagubione imiona.
+West	Zachód
+Campaign texts in Polish: campaign-pl.txt not found	Teksty kampanii: brak pliku campaign-pl.txt
+low	niski
+high	wysoki
+OX	WÓŁ
+Stout branch	Mocna gałąź
+Thick as my arm. It would carry a wagon.	Gruba jak moje ramię. Uniosłaby wóz.
+Bundle of reeds	Wiązka trzcin
+Long, green and tough. Twisted, they make rope.	Długie, zielone i twarde. Skręcone dają powróz.
+Lever and rope	Dźwignia z powrozem
+A branch with a reed rope tied to it. Not pretty. Strong.	Gałąź z przywiązanym powrozem z trzciny. Brzydka. Mocna.
+Drum hoop	Obręcz bębna
+A ring of old ash wood. Hundreds of small cuts run along its edge. Each one is a name.	Krąg ze starego jesionu. Wzdłuż krawędzi biegną setki małych nacięć. Każde to imię.
+Camp ledger	Księga obozowa
+Page after page of numbers. Nobody wrote down that the numbers are people.	Strona za stroną same liczby. Nikt nie zapisał, że te liczby to ludzie.
+Clay belly	Gliniany brzuch
+A ring of fired red clay. It hums when I breathe near it.	Krąg z wypalonej czerwonej gliny. Mruczy, gdy oddycham blisko niego.
+Winter cord	Zimowy sznur
+A cord that never freezes. It smells of snow and pine.	Sznur, który nigdy nie zamarza. Pachnie śniegiem i sosną.
+Honest hide	Uczciwa skóra
+Pale, thin and perfect. It was paid for, not taken.	Jasna, cienka i doskonała. Zapłacono za nią, nie zabrano jej.
+Bone beater	Kościana pałka
+Smooth from many hands. Heavier than it looks.	Gładka od wielu dłoni. Cięższa, niż wygląda.
+Sea chart	Mapa morska
+The known coast on the right. On the left, water, and then a shore with no name on it.	Po prawej znane wybrzeże. Po lewej woda, a dalej brzeg bez nazwy.
+Reed tea	Napar z trzciny
+Hot, green and bitter. My old cook swore by it.	Gorący, zielony i gorzki. Mój dawny kucharz na niego przysięgał.
+The ugliest rock	Najbrzydszy kamień
+It looks like a face that has just heard bad news.	Wygląda jak twarz, która właśnie usłyszała złą wiadomość.
+It is whole. I can feel it waiting.	Jest cały. Czuję, że czeka.
+The Reedhand	Trzcinowa Dłoń
+The Man Who Listens to Clay	Człowiek, który słucha gliny
+Four Frozen Voices	Cztery zamarznięte głosy
+What the Dwarves Wrote Down	Co zapisały krasnoludy
+Past the Edge of the Map	Poza krawędź mapy
+Greywater	Szara Woda
+Reedwater Ford	Trzcinowy Bród
+Orsha	Orsha
+Tobin	Tobin
+Old Grask	Stary Grask
+Broken cart	Zepsuty wóz
+Sunken wheel	Ugrzęzłe koło
+Tall reeds	Wysokie trzciny
+Fallen branch	Powalona gałąź
+Smoke among the trees	Dym między drzewami
+There were clans whose names every child could shout. And there were clans like the Reedhand: a few potters, a few drummers, and one drum. Nobody sang about them. That is why they kept the drum.	Były klany, których nazwy umiało wykrzyczeć każde dziecko. I były klany takie jak Trzcinowa Dłoń: kilku garncarzy, kilku bębniarzy i jeden bęben. Nikt o nich nie śpiewał. Dlatego trzymali bęben.
+Talk to the woman at the broken cart.	Porozmawiaj z kobietą przy zepsutym wozie.
+Stop there. If you came for the hides, take them. If you came for the hoop, I bite.	Stój tam. Jeśli przyszedłeś po skóry, bierz. Jeśli po obręcz, to gryzę.
+I came because your cart is sinking.	Przyszedłem, bo twój wóz tonie.
+Hm. An orc who asks nothing and offers something. You did not grow up among us, did you?	Hm. Ork, który o nic nie pyta, a coś proponuje. Nie dorastałeś wśród nas, prawda?
+I grew up in a cage. Among men.	Dorastałem w klatce. Wśród ludzi.
+Then you will understand me better than most. I am Orsha, of the Reedhand. I mend drums. I used to mend one drum.	No to zrozumiesz mnie lepiej niż większość. Jestem Orsha z Trzcinowej Dłoni. Naprawiam bębny. Kiedyś naprawiałam jeden bęben.
+Free Orsha's cart from the mud.	Uwolnij wóz Orshy z błota.
+What drum?	Jaki bęben?
+The Drum of Names. When one of us was lost, we cut the name into the hoop and beat it once into the skin. As long as the drum was whole, nobody was forgotten.	Bęben Imion. Gdy ktoś z nas ginął, wycinaliśmy jego imię w obręczy i raz wybijaliśmy je na skórze. Dopóki bęben był cały, nikt nie był zapomniany.
+The camp soldiers thought it was a war drum. They broke it and carried the pieces off for luck. I kept the hoop.	Żołnierze z obozu myśleli, że to bęben wojenny. Rozbili go i roznieśli kawałki na szczęście. Ja zachowałam obręcz.
+What happens in the camps?	Co się dzieje w obozach?
+Nothing. That is the horror of it. They sit. They look at the mud. Ask one his name and he has to think. Ask him in the spring and he does not know.	Nic. To jest w nich najstraszniejsze. Siedzą. Patrzą w błoto. Spytaj którego o imię, a musi się zastanowić. Spytaj go wiosną, a już nie wie.
+I have seen that. I thought they had given up.	Widziałem to. Myślałem, że się poddali.
+They have been put down, like a tool. A tool can be picked up again. I need something loud enough to remind them.	Odłożono ich, jak narzędzie. Narzędzie można znowu wziąć do ręki. Potrzebuję czegoś dość głośnego, żeby im o tym przypomnieć.
+Who are the Reedhand?	Kim są ludzie Trzcinowej Dłoni?
+Nobody you were taught to fear. Eleven families by a river. We were too small to be asked about the war, so we were only told.	Nikim, kogo uczono cię się bać. Jedenaście rodzin nad rzeką. Byliśmy za mali, żeby pytać nas o wojnę, więc nam o niej tylko powiedziano.
+How do I move the cart?	Jak ruszyć ten wóz?
+With something long and something that ties. I have neither, or I would be gone.	Czymś długim i czymś, co wiąże. Nie mam ani jednego, ani drugiego, inaczej już by mnie tu nie było.
+Where do we find the other pieces?	Gdzie szukać pozostałych części?
+Wherever a soldier can sell a trinket. The clay belly, the hide, the cord, the beater. I will ask. You will walk. You look like you are good at walking.	Wszędzie tam, gdzie żołnierz może sprzedać błyskotkę. Gliniany brzuch, skóra, sznur, pałka. Ja będę pytać. Ty będziesz chodzić. Wyglądasz na takiego, co umie chodzić.
+The camp is growing.	Obóz rośnie.
+Three hundred and twelve, and one goat. The goat is in charge. Nobody dares to tell it otherwise.	Trzysta dwanaście osób i jeden kozioł. Rządzi kozioł. Nikt nie ma odwagi powiedzieć mu, że jest inaczej.
+They come at night, one by one. They have heard that somebody is asking for names. I give them soup first. Then I ask.	Przychodzą nocą, po jednym. Słyszeli, że ktoś pyta o imiona. Najpierw daję im zupę. Potem pytam.
+There is a scribe who wants to help.	Jest pewien skryba, który chce pomóc.
+A camp scribe? Here? Hm. Can he carry water?	Skryba z obozu? Tutaj? Hm. Umie nosić wodę?
+Badly.	Kiepsko.
+Then he will learn something. Send him.	No to czegoś się nauczy. Przyślij go.
+He carries water badly. But he carries it.	Kiepsko nosi wodę. Ale nosi.
+A soldier may come. He is not dangerous.	Może przyjść żołnierz. Nie jest groźny.
+He is here. He asked where he should stand. I told him that he could sit. He has been sitting for two days and he looks as if it hurts.	Już tu jest. Spytał, gdzie ma stać. Powiedziałam, że może usiąść. Siedzi od dwóch dni i wygląda, jakby go to bolało.
+Tonight he peeled the onions. Everybody pretended that it was the onions.	Dziś wieczorem obierał cebulę. Wszyscy udawali, że to przez cebulę.
+Did a girl with a goat come by?	Była tu dziewczynka z kozłem?
+The goat came by. The girl was attached. It has inspected the soup, the wheel and the children, and it found us wanting.	Kozioł był. Dziewczynka była do niego przywiązana. Obejrzał zupę, koło i dzieci i nie był z nas zadowolony.
+I should go.	Powinienem iść.
+I am writing a new book. It has no numbers in it at all. Orsha says that it is very hard to find anything in it.	Piszę nową księgę. Nie ma w niej ani jednej liczby. Orsha mówi, że bardzo trudno coś w niej znaleźć.
+I came to give back what I counted. She handed me a bucket. I think that means yes.	Przyszedłem oddać to, co policzyłem. Podała mi wiadro. To chyba znaczy tak.
+It is the first camp that I have ever seen without a fence. I keep looking for it. I walked into a tent.	To pierwszy obóz bez płotu, jaki widzę. Ciągle go szukam. Wszedłem w namiot.
+They told me that there are children here. I cannot see them. But somebody has stolen my cane twice, so it must be true.	Mówią, że są tu dzieci. Nie widzę ich. Ale ktoś już dwa razy ukradł mi laskę, więc to musi być prawda.
+One wheel is under the mud up to the axle. Pushing will not help.	Jedno koło tkwi w błocie aż po oś. Pchanie nic nie da.
+Too heavy. The wheel has to come up first.	Za ciężki. Najpierw trzeba podnieść koło.
+If I could get something under it, and pull at the same time.	Gdybym mógł coś pod nie podłożyć i jednocześnie ciągnąć.
+My hands only make the hole deeper.	Rękami tylko pogłębiam dziurę.
+This will do.	To się nada.
+It came down in a storm. Still sound.	Spadła w czasie burzy. Jeszcze zdrowa.
+Three handfuls. Twisted together they will hold.	Trzy garście. Skręcone razem wytrzymają.
+A few more, for Tobin's cough. His stove will do the rest.	Jeszcze kilka, na kaszel Tobina. Resztę zrobi jego piec.
+I have enough.	Mam dość.
+Reedhand. Now I see where the name comes from.	Trzcinowa Dłoń. Teraz wiem, skąd ta nazwa.
+A lever, and a rope to pull it with.	Dźwignia i powróz, żeby za nią ciągnąć.
+It slips. I need to pull it from the side while I lift. Something to tie to it.	Ześlizguje się. Muszę ciągnąć z boku, gdy podnoszę. Trzeba coś do niej przywiązać.
+Rope alone only drags the cart sideways.	Sam powróz tylko ściąga wóz na bok.
+Hold on to something!	Trzymaj się czegoś!
+Ha! Eleven families, and not one of us could lift like that.	Ha! Jedenaście rodzin, a żadne z nas tak by nie podniosło.
+Here. The hoop. I have carried it long enough to know when somebody else should.	Masz. Obręcz. Noszę ją dość długo, żeby wiedzieć, kiedy powinien nieść ją ktoś inny.
+There is a boy in the charcoal hut behind those trees. A human. He counted us for the camp, and then he ran from it. I have not decided whether to thank him or to eat him. You go first.	W chacie węglarza za tamtymi drzewami siedzi chłopak. Człowiek. Liczył nas dla obozu, a potem stamtąd uciekł. Jeszcze nie wiem, czy mu podziękować, czy go zjeść. Idź pierwszy.
+Find the scribe in the charcoal hut.	Znajdź skrybę w chacie węglarza.
+Charcoal Burner's Hut	Chata węglarza
+Iron stove	Żelazny piec
+Brass cipher wheel	Mosiężny szyfrator
+Rug	Dywanik
+Shuttered window	Okno z okiennicą
+Back to the ford	Powrót do brodu
+Please! I am unarmed! I have ink. That is all I have. Ink and a very bad cough.	Proszę! Jestem bez broni! Mam atrament. Tylko tyle mam. Atrament i bardzo brzydki kaszel.
+I am not here to hurt you.	Nie przyszedłem zrobić ci krzywdy.
+That is exactly what I would say too, in your place.	Na twoim miejscu powiedziałbym dokładnie to samo.
+Win Tobin's trust and learn what the ledger says.	Zdobądź zaufanie Tobina i dowiedz się, co mówi księga.
+Orsha says you counted the prisoners.	Orsha mówi, że liczyłeś więźniów.
+I wrote numbers in a book. Forty blankets, forty bowls, forty orcs. It took me a year to notice that the blankets had better columns.	Pisałem liczby w księdze. Czterdzieści koców, czterdzieści misek, czterdziestu orków. Rok zajęło mi zauważenie, że koce miały ładniejsze kolumny.
+You noticed. Many never do.	Zauważyłeś. Wielu nigdy tego nie robi.
+Do not be kind to me. I have not earned it. But thank you.	Nie bądź dla mnie dobry. Nie zasłużyłem. Ale dziękuję.
+A year is a long time to be blind.	Rok to długo jak na ślepotę.
+Yes. It is. I think about that every night, if that helps. It does not help me.	Tak. Długo. Myślę o tym co noc, jeśli to coś pomoże. Mnie nie pomaga.
+What is in the ledger?	Co jest w księdze?
+Everybody who went into Greywater, and where every stolen thing was sold. It is in the warden's cipher. I had the key by heart, and then I ran for three days without sleep.	Wszyscy, którzy trafili do Szarej Wody, i miejsca, gdzie sprzedano każdą skradzioną rzecz. Szyfrem naczelnika. Znałem klucz na pamięć, a potem uciekałem trzy dni bez snu.
+He made us learn it as a rhyme. The moon looks down. It sees the river. The river hides the blade. Three rings, three pictures. I cannot make them turn in my head any more.	Kazał nam się go uczyć jako wierszyka. Księżyc patrzy w dół. Widzi rzekę. Rzeka kryje ostrze. Trzy pierścienie, trzy obrazki. Nie umiem ich już obracać w głowie.
+The belly went to a potter in the red canyon. The hide to the dwarves. The beater went to the marsh with a dead man. The cord is only marked with a snowflake.	Brzuch trafił do garncarza w czerwonym kanionie. Skóra do krasnoludów. Pałka na bagna, z pewnym umarłym. Przy sznurze jest tylko płatek śniegu.
+Will you help us?	Pomożesz nam?
+I can still walk into Greywater by the front gate. They think I am on leave. It is the most useful cowardly thing I have ever done.	Wciąż mogę wejść do Szarej Wody główną bramą. Myślą, że jestem na urlopie. To najpożyteczniejsza tchórzliwa rzecz, jaką zrobiłem.
+Somebody has to go back in there and ask them their names.	Ktoś musi tam wrócić i spytać ich o imiona.
+Me? Out there? On purpose?	Ja? Tam? Z własnej woli?
+I will bring the ink. If I scream, it is only to let you know where I am.	Wezmę atrament. Jeśli będę krzyczał, to tylko po to, żebyś wiedział, gdzie jestem.
+That cough is getting worse.	Ten kaszel jest coraz gorszy.
+It is the smoke, or the damp, or my conscience. My grandmother boiled river reeds for it. It tasted like a wet fence. It worked.	To dym albo wilgoć, albo moje sumienie. Babcia gotowała na to rzeczną trzcinę. Smakowała jak mokry płot. Pomagało.
+Bring Tobin some reeds from the ford for his cough.	Przynieś Tobinowi trzciny znad brodu na kaszel.
+Rest. I will come back.	Odpocznij. Wrócę.
+Three rings of little pictures around a pointer. It opens the lock on the book.	Trzy pierścienie z obrazkami wokół wskazówki. Otwierają zamek księgi.
+The book is open. The wheel has done its work.	Księga jest otwarta. Szyfrator zrobił swoje.
+That is it! Moon, river, blade. You read human rhymes better than humans do.	To jest to! Księżyc, rzeka, ostrze. Czytasz ludzkie wierszyki lepiej niż ludzie.
+I was taught to read by people who wanted me to understand orders.	Czytać uczyli mnie ci, którzy chcieli, żebym rozumiał rozkazy.
+Then take the book. It should be read by somebody who gets angry.	Więc weź tę księgę. Powinien ją czytać ktoś, kto umie się rozgniewać.
+Follow the pieces: a potter near the orc village knows clay.	Idź śladem części: garncarz koło wioski orków zna się na glinie.
+No more. Please. I am cured. I promise.	Wystarczy. Proszę. Jestem zdrowy. Obiecuję.
+Oh, that is terrible. That is exactly right. Thank you. Nobody has made me anything since... no, I will not count it. I will just drink it.	Och, to jest okropne. Dokładnie takie, jak trzeba. Dziękuję. Nikt mi nic nie zrobił od... nie, nie będę liczył. Po prostu wypiję.
+It keeps him warm, and it shows his smoke to the whole forest. He is not good at hiding.	Grzeje go i pokazuje jego dym całemu lasowi. Nie umie się ukrywać.
+The reeds go into the pot. The smell alone could cure somebody.	Trzciny idą do garnka. Już sam zapach mógłby kogoś uzdrowić.
+I close the damper a little. Less smoke.	Trochę przymykam szyber. Mniej dymu.
+There is a hollow sound under it. A trapdoor. He does have a plan after all.	Pod spodem brzmi pusto. Klapa. A jednak ma jakiś plan.
+His way out. I will leave it where it is.	Jego droga ucieczki. Zostawię ją tam, gdzie jest.
+Moonlight on the river. Nobody is coming.	Światło księżyca na rzece. Nikt nie idzie.
+Better closed.	Lepiej zamknąć.
+Grask's Kiln Yard	Podwórze pieca Graska
+Kiln	Piec garncarski
+Five clay jars	Pięć glinianych dzbanów
+Bone chimes	Dzwonki z kości
+Tracks to the camp	Ślady do obozu
+He had been a drummer once, before the light left his eyes. After that he found out that clay also speaks, if one knocks politely.	Kiedyś był bębniarzem, zanim światło opuściło jego oczy. Potem odkrył, że glina też mówi, jeśli grzecznie zapukać.
+Ask the old potter about the clay belly.	Spytaj starego garncarza o gliniany brzuch.
+You are not afraid of strangers.	Nie boisz się obcych.
+I am blind, boy, not deaf. You walk like a man who was taught to stand in a line. And then you walk like one who hated it.	Jestem ślepy, chłopcze, nie głuchy. Chodzisz jak ktoś, kogo uczono stać w szeregu. A zaraz potem jak ktoś, kto tego nienawidził.
+The Drum of Names had a clay belly.	Bęben Imion miał gliniany brzuch.
+It did. I made it. Then a soldier sold it back to me for two copper coins, cracked right through.	Miał. Ja go zrobiłem. Potem żołnierz odsprzedał mi go za dwa miedziaki, pękniętego na wylot.
+I baked it again. But the kiln will not open for my hands. I locked it with a song, so that I could not break the thing in my anger. Five jars. From the deepest to the highest, like a breath going in.	Wypaliłem go na nowo. Ale piec nie otworzy się przed moimi rękami. Zamknąłem go pieśnią, żebym w gniewie nie mógł go stłuc. Pięć dzbanów. Od najniższego do najwyższego, jak wdech.
+Do not trust your eyes. A big jar can have a small voice. I had an uncle like that.	Nie ufaj oczom. Wielki dzban może mieć mały głos. Miałem takiego wuja.
+Put the five jars in order, from the deepest voice to the highest.	Ustaw pięć dzbanów od najniższego głosu do najwyższego.
+Did you lose somebody?	Straciłeś kogoś?
+Two sons. One in the war, and I was proud. One after it, sitting on a bench in Greywater, and I was not told for a year.	Dwóch synów. Jednego na wojnie, i byłem dumny. Drugiego po niej, na ławce w Szarej Wodzie, i nie mówiono mi o tym przez rok.
+What was his name?	Jak miał na imię?
+Morrok. There. You see how easy that is? One breath. They could not even spend one breath on it.	Morrok. No właśnie. Widzisz, jakie to łatwe? Jeden oddech. Nie chcieli wydać na niego nawet jednego oddechu.
+Will they listen to a drum?	Czy posłuchają bębna?
+There is one way to know. Go to the fence, where nobody looks. Knock. If something in there still knocks back, your drum will have ears to talk to.	Jest tylko jeden sposób, żeby się dowiedzieć. Idź do płotu, tam, gdzie nikt nie patrzy. Zapukaj. Jeśli coś w środku jeszcze odpuka, twój bęben będzie miał do kogo mówić.
+Go to the fence of the camp and knock.	Idź do płotu obozu i zapukaj.
+Morrok's name was read aloud in Greywater.	Imię Morroka odczytano głośno w Szarej Wodzie.
+There was a name on the list that I should have asked you about.	Na liście było imię, o które powinienem był cię spytać.
+Morrok. My youngest. So. He is on a list. That is more than he was yesterday.	Morrok. Mój najmłodszy. Więc tak. Jest na liście. To więcej, niż był wczoraj.
+And did somebody answer?	I ktoś odpowiedział?
+Everybody did.	Wszyscy.
+The old potter said nothing for a long time. Then he took a lump of clay and began to make a bowl. A small one. For a guest.	Stary garncarz długo nic nie mówił. Potem wziął bryłę gliny i zaczął lepić miskę. Małą. Dla gościa.
+I will leave you to your work.	Zostawię cię z twoją pracą.
+Five jars. All shapes. He says each one has a voice.	Pięć dzbanów. Każdy inny. Mówi, że każdy ma głos.
+They are in order. The bench hums by itself now.	Stoją jak trzeba. Ławka już sama mruczy.
+Ahh. There it is. Like a breath going in.	Ach. Jest. Jak wdech.
+Take it out with both hands. Clay is like people. Strong once it has been through the fire, and still easy to drop.	Wyjmij go obiema rękami. Glina jest jak ludzie. Mocna, gdy przeszła przez ogień, a wciąż łatwo ją upuścić.
+Ask Grask whether anyone in the camp can still hear.	Spytaj Graska, czy ktoś w obozie jeszcze słyszy.
+The door has no handle. Something inside it is waiting for the right sound.	Drzwiczki nie mają klamki. Coś w środku czeka na właściwy dźwięk.
+Empty now, and still warm.	Pusty i wciąż ciepły.
+It will not move. This is not about strength.	Nie ruszy się. Tu nie chodzi o siłę.
+Bones and string. The wind plays them. It is not very good.	Kości i sznurek. Gra na nich wiatr. Niezbyt dobrze.
+Those are chickens, before you ask.	To kurze, zanim spytasz.
+The Fence of Greywater	Płot Szarej Wody
+Watchtower	Wieża strażnicza
+Gap in the fence	Szpara w płocie
+Hay cart	Wóz z sianem
+Back to the kiln	Powrót do pieca
+Greywater. The rain had no reason to stop there, so it did not.	Szara Woda. Deszcz nie miał powodu, żeby tam ustać, więc nie ustał.
+Reach the gap in the fence without being seen.	Dotrzyj niezauważony do szpary w płocie.
+One guard, one lantern, one bored hand turning it. It has a rhythm. Everything has.	Jeden strażnik, jedna latarnia, jedna znudzona ręka, która nią kręci. Ma swój rytm. Wszystko go ma.
+I am not here for him. Not tonight.	Nie przyszedłem po niego. Nie dziś.
+Two logs have shrunk apart. There is somebody sitting behind them.	Dwa bale rozeschły się od siebie. Za nimi ktoś siedzi.
+Good cover. Bad smell.	Dobra osłona. Brzydki zapach.
+I wait for the light to pass.	Czekam, aż światło przejdzie.
+Somebody knocks twice, very softly. I knock back.	Ktoś puka dwa razy, bardzo cicho. Odpukuję.
+Go alone, between two turns of the light.	Idź sam, między jednym obrotem światła a drugim.
+Let Tobin talk to the guard.	Niech Tobin porozmawia ze strażnikiem.
+Tobin walked up to the tower with a list in his hand and asked the guard to confirm the number of his buttons. It took eleven minutes. Nobody turned the lantern.	Tobin podszedł do wieży z listą w ręku i poprosił strażnika o potwierdzenie liczby guzików. Trwało to jedenaście minut. Nikt nie obracał latarni.
+I knock on the log. Three times. Like a heart.	Pukam w bal. Trzy razy. Jak serce.
+The hand behind the fence had not moved for a season. Now it knocked, and did not want to stop.	Dłoń za płotem nie poruszyła się od miesięcy. Teraz pukała i nie chciała przestać.
+What is your name?	Jak masz na imię?
+It took a long time. The rain had gone round the yard twice before the answer came. But it came.	Trwało to długo. Deszcz dwa razy obszedł plac, zanim padła odpowiedź. Ale padła.
+They can still hear. Look for the cord in the snow, near the frozen waterfall.	Wciąż słyszą. Szukaj sznura w śniegu, koło zamarzniętego wodospadu.
+Drummers' Hollow	Kotlina Bębniarzy
+Brazier	Koksownik
+Bronze mirrors	Brązowe zwierciadła
+Frozen drums	Zamarznięte bębny
+Crack in the ice	Szczelina w lodzie
+Every clan of the mountain once sent one drum here, so that nobody could start a song alone. When the clans marched away, the drums stayed. They are still waiting for the second half of a beat.	Każdy klan z gór przysłał tu kiedyś jeden bęben, żeby nikt nie mógł zacząć pieśni sam. Klany odeszły, bębny zostały. Wciąż czekają na drugą połowę uderzenia.
+Wake the four drums in the ice.	Obudź cztery bębny w lodzie.
+I blow on it. The light runs along the bronze and gets lost.	Dmucham. Światło biegnie po brązie i gubi się.
+Bronze discs on poles. They can be turned. They carried the firelight from drum to drum.	Brązowe tarcze na słupkach. Można je obracać. Niosły blask ognia od bębna do bębna.
+Cold ash, a wooden spoon, and next to it the ugliest rock that I have ever seen.	Zimny popiół, drewniana łyżka, a obok najbrzydszy kamień, jaki widziałem.
+I know somebody who will love you.	Znam kogoś, kto cię pokocha.
+Hide, wood, bone. Different clans, the same height. Nobody stood above the others here.	Skóra, drewno, kość. Różne klany, ta sama wysokość. Tutaj nikt nie stał nad innymi.
+Four voices. Still a little hoarse.	Cztery głosy. Jeszcze trochę zachrypnięte.
+Frozen solid. They need warmth, not force.	Zamarznięte na kość. Trzeba im ciepła, nie siły.
+The light goes where it should.	Światło trafia tam, gdzie powinno.
+One. Two. Three. Four. The hollow took a breath that it had been holding for years, and somewhere behind the ice, something with hooves answered.	Raz. Dwa. Trzy. Cztery. Kotlina zaczerpnęła oddech, który wstrzymywała od lat, a gdzieś za lodem odpowiedziało coś, co ma kopyta.
+Follow the sound through the crack in the ice.	Idź za dźwiękiem przez szczelinę w lodzie.
+The Winter Shrine	Zimowe Sanktuarium
+Altar	Ołtarz
+Frozen lake	Zamarznięte jezioro
+Blocks of ice	Bryły lodu
+Back to the hollow	Powrót do kotliny
+It was not a god. It was only very old, and very cold, and it liked company.	To nie był bóg. Było tylko bardzo stare i bardzo zimne, i lubiło towarzystwo.
+Cross the ice to the altar.	Przejdź po lodzie do ołtarza.
+Antlers made of ice. A cord is wound around them. It is the only thing here without frost on it.	Poroże z lodu. Owinięto wokół niego sznur. Tylko na nim nie ma tu szronu.
+Smooth as a blade. Once I slide, I will not stop until something stops me.	Gładkie jak ostrze. Gdy się poślizgnę, stanę dopiero wtedy, gdy coś mnie zatrzyma.
+They are standing in the way. Or they are the way.	Stoją na drodze. Albo same są drogą.
+The antlers are bare now. The cold feels friendlier.	Poroże jest teraz nagie. Chłód wydaje się przyjaźniejszy.
+The ice lowered its head. It did not give the cord away. It asked for something in return, as winter does: a promise to come back in the spring.	Lód pochylił głowę. Nie oddał sznura za darmo. Poprosił o coś w zamian, jak to zima: o obietnicę powrotu na wiosnę.
+I promise.	Obiecuję.
+The cave warmed by the width of one breath.	Jaskinia ogrzała się o jeden oddech.
+I do not make promises that I may not live to keep.	Nie składam obietnic, których mogę nie dożyć.
+The ice considered this. It had heard many promises. It had heard very few honest answers.	Lód rozważył to. Słyszał wiele obietnic. Szczerych odpowiedzi bardzo niewiele.
+The hide was sold to the dwarves. Look near their gryphon road.	Skórę sprzedano krasnoludom. Szukaj przy ich drodze gryfów.
+The Abandoned Toll	Opuszczona rogatka
+Toll scale	Waga celna
+Stone weights	Kamienne odważniki
+Brass bell	Mosiężny dzwonek
+Portcullis	Krata
+Through the gate	Przez bramę
+Dwarves do not trust gates that can be opened by strength. Strength is common. They built one that opens for the honest.	Krasnoludy nie ufają bramom, które otwiera siła. Siła jest pospolita. Zbudowały taką, która otwiera się przed uczciwymi.
+Pay the toll and open the gate.	Zapłać myto i otwórz bramę.
+A stone the size of an ox sits on one side. The other side wants the same weight. Not more. Not less.	Po jednej stronie leży kamień wielki jak wół. Druga strona chce tego samego ciężaru. Nie więcej. Nie mniej.
+Seven square stones. A number is cut into each of them. There is a line below: three stones pay for one traveller.	Siedem kwadratowych kamieni. Na każdym wycięto liczbę. Niżej napis: trzy kamienie płacą za jednego podróżnego.
+The scale is level. I paid the full price.	Waga stoi równo. Zapłaciłem pełną cenę.
+Even. The gate goes up by itself.	Równo. Brama sama idzie w górę.
+Go through the gate.	Przejdź przez bramę.
+For complaints, it says. The rope has never been used.	Do skarg, jak głosi napis. Sznura nigdy nie używano.
+I had no complaint. I only wanted to hear it.	Nie miałem skargi. Chciałem go tylko usłyszeć.
+Iron as thick as my leg.	Żelazo grube jak moja noga.
+It is open.	Jest otwarta.
+It does not even notice me.	Nawet mnie nie zauważa.
+Flintquill's Archive	Archiwum Flintquill
+Brunna	Brunna
+Book stand	Stojak na księgi
+Rolling ladder	Drabina na kółkach
+Fireplace	Kominek
+Back to the toll	Powrót do rogatki
+Shut the door, you are letting the weather read my books. Oh. You are green. Well, shut it anyway.	Zamykaj drzwi, bo pogoda czyta mi książki. Och. Jesteś zielony. No trudno, i tak zamknij.
+I paid the toll.	Zapłaciłem myto.
+Aye, I heard the scale. First honest weight in eleven years. Brunna Flintquill, keeper of things that people would like to forget.	Ano, słyszałam wagę. Pierwszy uczciwy ciężar od jedenastu lat. Brunna Flintquill, strażniczka rzeczy, o których ludzie woleliby zapomnieć.
+Ask Brunna about the hide.	Spytaj Brunnę o skórę.
+I am looking for a hide. It belonged to a drum.	Szukam skóry. Należała do bębna.
+It belongs to the drum. We bought it from a soldier, and I wrote down that he was lying. It is locked in the wall, and the lock is the stand over there.	Należy do bębna. Kupiliśmy ją od żołnierza, a ja zapisałam, że kłamał. Jest zamknięta w ścianie, a zamkiem jest tamten stojak.
+Five books, in the order in which things happened. My apprentice took them all out to dust them. He is now an apprentice baker.	Pięć ksiąg, w kolejności, w jakiej działy się rzeczy. Mój uczeń wyjął wszystkie, żeby je odkurzyć. Teraz jest uczniem piekarza.
+Put Brunna's five books in the right order.	Ustaw pięć ksiąg Brunny we właściwej kolejności.
+This is the ledger of the camp. It belongs with your books.	To jest księga obozu. Jej miejsce jest wśród twoich.
+Forty blankets. Forty bowls. Forty... Oh. Oh, those are people.	Czterdzieści koców. Czterdzieści misek. Czterdziestu... Och. Och, to są ludzie.
+Sit down, lad. No. I will sit down. You shall have your hide, and the books can sort themselves.	Siadaj, chłopcze. Nie. To ja usiądę. Dostaniesz tę skórę, a księgi niech się same poustawiają.
+Go to the book stand. Brunna will open it.	Idź do stojaka na księgi. Brunna go otworzy.
+I do not have it yet. Somebody must have written one.	Jeszcze jej nie mam. Ktoś musiał taką spisać.
+Why would a dwarf keep orc things?	Po co krasnoludce rzeczy orków?
+Because one day somebody will ask who was here, and somebody else will say: nobody. I cannot stand a wrong answer, lad.	Bo pewnego dnia ktoś spyta, kto tu był, a ktoś inny powie: nikt. Nie znoszę błędnych odpowiedzi, chłopcze.
+I do not have to like you to write down that you were here.	Nie muszę cię lubić, żeby zapisać, że tu byłeś.
+Do you have the names from Greywater?	Masz imiona z Szarej Wody?
+Your scribe wrote numbers. But the warden bought his iron from us, and we do not sell to numbers. We made him sign for every chain. Name by name.	Twój skryba pisał liczby. Ale naczelnik kupował żelazo od nas, a my nie sprzedajemy liczbom. Musiał podpisać każdy łańcuch. Imię po imieniu.
+Three hundred and twelve. I will copy them for you. No charge. Do not tell anyone about the no charge.	Trzysta dwanaście. Przepiszę ci je. Za darmo. Nikomu nie mów o tym za darmo.
+Three hundred and twelve names. I checked them twice, and then I had to sit down.	Trzysta dwanaście imion. Sprawdziłam je dwa razy, a potem musiałam usiąść.
+Good night, keeper.	Dobranoc, strażniczko.
+Five empty places, and five heavy books on the floor.	Pięć pustych miejsc i pięć ciężkich ksiąg na podłodze.
+In order. She will know if I touch them.	Stoją po kolei. Pozna, jeśli ich dotknę.
+She reads the ledger once, slowly. Then she puts the five books in their places herself.	Czyta księgę raz, powoli. Potem sama odkłada pięć ksiąg na miejsce.
+Ha! Right to the page. You were wasted on fighting.	Ha! Co do strony. Marnowałeś się w walce.
+There. The hide. The hunter who first sold it to us wrote on the inside: paid in full, no blood owed. I always liked that.	Proszę. Skóra. Łowca, który pierwszy ją nam sprzedał, napisał od środka: zapłacono w całości, krwi nikt nie jest winien. Zawsze mi się to podobało.
+Ask Brunna whether anyone wrote down the names of the prisoners.	Spytaj Brunnę, czy ktoś spisał imiona więźniów.
+It is made for shorter legs.	Zrobiona na krótsze nogi.
+If you break it, I write it down!	Jak ją złamiesz, zapiszę to!
+Books and a fire in the same room. Dwarves are braver than people say.	Książki i ogień w jednym pokoju. Krasnoludy są odważniejsze, niż się mówi.
+Warm.	Ciepło.
+Lantern Marsh	Bagno Latarni
+The Ferrywoman	Przewoźniczka
+Flat boat	Płaska łódź
+Lantern posts	Słupy z latarniami
+Sunken chapel	Zatopiona kaplica
+The dead of that country were not evil. They had simply been told to wait, and nobody had come back to tell them that they could stop.	Umarli z tamtych stron nie byli źli. Po prostu kazano im czekać i nikt nie wrócił, żeby powiedzieć, że mogą przestać.
+Speak to the ferrywoman.	Porozmawiaj z przewoźniczką.
+Are you dead?	Jesteś martwa?
+I have not asked. It seemed rude. The boat still floats, and somebody has to sit in it.	Nie pytałam. Wydawało mi się to nieuprzejme. Łódź wciąż pływa, a ktoś musi w niej siedzieć.
+A man was buried here with a bone beater.	Pochowano tu człowieka z kościaną pałką.
+He is on the far bank, with his boots on. He holds on to it. He is afraid that he will be asked for it, and more afraid that he will not.	Jest na tamtym brzegu, w butach. Trzyma ją mocno. Boi się, że ktoś go o nią poprosi, a jeszcze bardziej, że nikt.
+The lanterns know the way. Remember this. Never trust the green. Never follow the light that dances. And when two are left, take the lower one.	Latarnie znają drogę. Zapamiętaj. Nigdy nie ufaj zielonej. Nigdy nie idź za tą, która tańczy. A gdy zostaną dwie, wybierz niższą.
+Cross the marsh by the right lanterns.	Przejdź przez bagno za właściwymi latarniami.
+Why do you stay?	Dlaczego tu zostajesz?
+Because the last thing I said to my daughter was: wait here. She did. I would like to be where she can find me.	Bo ostatnie, co powiedziałam córce, to: czekaj tutaj. Czekała. Chciałabym być tam, gdzie może mnie znaleźć.
+What is her name?	Jak ma na imię?
+Linnet. Oh. I have not said that aloud since the water came.	Linnet. Och. Nie mówiłam tego głośno, odkąd przyszła woda.
+I am sorry.	Przykro mi.
+So am I, dear. It passes the time.	Mnie też, kochanie. Jakoś czas schodzi.
+Can the boat take you away from here?	Czy łódź może cię stąd zabrać?
+It always could. I think I was waiting for a passenger who wanted nothing. You are close. Off you go.	Zawsze mogła. Chyba czekałam na pasażera, który niczego nie chce. Niewiele ci brakuje. No, idź już.
+Farewell.	Żegnaj.
+No oars. It does not seem to miss them.	Bez wioseł. Chyba za nimi nie tęskni.
+She did not invite me.	Nie zapraszała mnie.
+It leans like somebody trying to hear something under the water.	Pochyla się jak ktoś, kto próbuje usłyszeć coś pod wodą.
+I leave the drowned their roof.	Zostawiam utopionym ich dach.
+Three paths of lights. Some burn steadily. Some do not want me to arrive.	Trzy ścieżki świateł. Jedne palą się spokojnie. Inne nie chcą, żebym doszedł.
+The way is dark again. It is resting.	Droga znów jest ciemna. Odpoczywa.
+Follow the lanterns.	Idź za latarniami.
+Call the name into the mist: Linnet.	Zawołaj w mgłę: Linnet.
+For a while there was only the water. Then a small light came out of the reeds, too low for a grown woman to be carrying it, and it waited until he followed.	Przez chwilę była tylko woda. Potem z trzcin wyszło małe światło, za nisko, by niosła je dorosła kobieta, i poczekało, aż pójdzie za nim.
+He lay on the far bank with his boots on. When the orc asked, politely, the hand opened. It had been closed for such a long time that it creaked.	Leżał na tamtym brzegu, w butach. Gdy ork grzecznie poprosił, dłoń się otworzyła. Była zaciśnięta tak długo, że zaskrzypiała.
+And on the way back, one small light walked beside him for a while, and then ran ahead, to the boat.	A w drodze powrotnej jedno małe światło szło chwilę obok niego, a potem pobiegło przodem, do łodzi.
+Every piece has been found but one: a way out. Look on the black shore.	Znalazłeś wszystkie części prócz jednej: drogi wyjścia. Szukaj na czarnym brzegu.
+The Black Shore	Czarny Brzeg
+Nizzle	Nizzle
+Broken ship	Wrak statku
+Crate with a torn map	Skrzynia z podartą mapą
+Open sea	Otwarte morze
+Customer! Do not step on the gears. Do not step on the glue. In fact, float, if you can.	Klient! Nie nadepnij na zębatki. Nie nadepnij na klej. A najlepiej unoś się, jeśli umiesz.
+See what the goblin is building.	Zobacz, co buduje goblin.
+What are you building?	Co budujesz?
+A ship out of a ship. Cheaper than wood. Nizzle Threebolt, shipbreaker. I used to only break them. This is me growing as a person.	Statek ze statku. Taniej niż z drewna. Nizzle Trójśrub, rozbiórka statków. Kiedyś je tylko rozbierałem. Tak oto rozwijam się jako osoba.
+Where will it go?	Dokąd popłynie?
+West! There is a chart. There was a chart. There was a disagreement between me, the chart, and a seagull.	Na zachód! Jest mapa. Była mapa. Zaszła różnica zdań między mną, mapą i pewną mewą.
+Put it back together, and I will tell you what my old captain saw out there. Free of charge. I feel ill just saying that.	Złóż ją, a powiem ci, co widział tam mój dawny kapitan. Za darmo. Niedobrze mi od samego mówienia tego.
+Put the torn sea chart back together.	Złóż podartą mapę morską.
+Red hills, he said. Big sky, nobody's fence on it. Hot as a boiler and twice as empty. Goblins cannot sell empty. But you, you look like people who could use some.	Czerwone wzgórza, mówił. Wielkie niebo, na którym nikt nie postawił płotu. Gorąco jak w kotle i dwa razy bardziej pusto. Gobliny nie umieją sprzedać pustki. Ale wy wyglądacie na takich, którym by się przydała.
+How many could a ship like that carry?	Ilu zabrałby taki statek?
+This one? Thirty, if nobody breathes in at the same time. But somebody with a bigger army could borrow bigger ships. I say borrow. You know what I mean.	Ten? Trzydziestu, jeśli nie będą wszyscy naraz oddychać. Ale ktoś z większą armią mógłby pożyczyć większe statki. Mówię: pożyczyć. Wiesz, o co chodzi.
+I am not a thief.	Nie jestem złodziejem.
+No, no. You are a customer with a delayed payment.	Nie, nie. Jesteś klientem z odroczoną płatnością.
+What do you want for the chart?	Co chcesz za mapę?
+Name something after me. Anything. A hill. A well. A very ugly rock.	Nazwij coś moim imieniem. Cokolwiek. Wzgórze. Studnię. Bardzo brzydki kamień.
+A well. People will be glad to see it.	Studnię. Ludzie ucieszą się na jej widok.
+A well! They will be thirsty, and they will think of me. That is marketing.	Studnia! Będą spragnieni i pomyślą o mnie. To się nazywa reklama.
+The ugliest rock I can find.	Najbrzydszy kamień, jaki znajdę.
+You remembered the details. I am touched.	Zapamiętałeś szczegóły. Jestem wzruszony.
+I have brought you a rock.	Przyniosłem ci kamień.
+Look at that. LOOK at it. It is hideous. It has my mother's chin. I will put it on the bow, and no storm will dare to touch us.	Popatrz na to. POPATRZ na to. Jest ohydny. Ma podbródek mojej matki. Umieszczę go na dziobie i żaden sztorm nie odważy się nas tknąć.
+Shh. It is sleeping.	Ćśś. Śpi.
+Good luck with the seagull.	Powodzenia z mewą.
+Half ship, half workshop. The half that floats is not finished.	Pół statek, pół warsztat. Ta połowa, która pływa, jest nieskończona.
+Hands off the bow! It is only holding on out of politeness.	Ręce precz od dziobu! Trzyma się tylko z grzeczności.
+A sea chart, in nine pieces. Some of them have been chewed.	Mapa morska w dziewięciu kawałkach. Niektóre ktoś przeżuł.
+The coast on the right I know. The one on the left has no name yet.	Wybrzeże po prawej znam. To po lewej nie ma jeszcze nazwy.
+Look at that! Not even a gap where the seagull was.	Popatrz tylko! Nawet dziury po mewie nie widać.
+There is a shore here. Nobody has written anything on it.	Jest tu brzeg. Nikt nic na nim nie napisał.
+Best kind. Nobody to argue with about the spelling.	Najlepszy gatunek. Nie ma z kim się kłócić o pisownię.
+All pieces are together. Orsha is waiting outside the castle, near Greywater.	Wszystkie części są razem. Orsha czeka przed zamkiem, koło Szarej Wody.
+I have never seen so much of anything that nobody owned.	Nigdy nie widziałem tak wiele czegoś, co do nikogo nie należy.
+Not yet.	Jeszcze nie.
+Greywater, Before Dawn	Szara Woda, przed świtem
+Wooden platform	Drewniane podwyższenie
+Barracks	Baraki
+Camp gate	Brama obozu
+Three hundred and twelve people slept in Greywater that night. The guards had been called away to the castle, where, they were told, something was going badly wrong.	Tej nocy w Szarej Wodzie spało trzysta dwanaście osób. Strażników wezwano do zamku, gdzie, jak im powiedziano, coś szło bardzo źle.
+Bring the pieces of the drum to Orsha.	Zanieś Orshy części bębna.
+Go. You have a castle to finish. We will be on the road west before the sun is up, and we will not be quiet.	Idź. Masz zamek do dokończenia. Ruszymy na zachód, zanim wstanie słońce, i nie będziemy cicho.
+It is whole. Climb up there and hit it like you mean it. I would, but it asked for you.	Jest cały. Wejdź tam i uderz tak, jakbyś naprawdę tego chciał. Sama bym to zrobiła, ale prosił o ciebie.
+Hoop. Belly. Cord. Hide. Beater. Move your elbow. Move your other elbow. There.	Obręcz. Brzuch. Sznur. Skóra. Pałka. Weź ten łokieć. Weź drugi łokieć. No.
+Do you hear that? It is not even being played. It is only happy.	Słyszysz? Nikt nawet na nim nie gra. Po prostu się cieszy.
+Play the Drum of Names on the platform.	Zagraj na Bębnie Imion na podwyższeniu.
+Not yet. A drum with a piece missing is a bucket.	Jeszcze nie. Bęben bez jednej części to wiadro.
+Find the missing pieces. The cairns show the way back to every place.	Znajdź brakujące części. Kopce wskażą drogę do każdego miejsca.
+The gate is unlocked. I told them it was for the laundry cart. There is no laundry cart. There has never been any laundry.	Brama jest otwarta. Powiedziałem, że to dla wozu z praniem. Nie ma żadnego wozu z praniem. Nigdy nie było żadnego prania.
+They stood here every morning to be counted.	Stali tu co rano, żeby ich policzono.
+Orsha should put the drum together first.	Najpierw Orsha powinna złożyć bęben.
+Nobody will be counted here again.	Nikogo już tu nie policzą.
+You there! Off the platform! Who gave you that thing?	Ej, ty! Złaź z podwyższenia! Kto ci to dał?
+The people you wrote down as numbers.	Ludzie, których zapisałeś jako liczby.
+They will not get up for you. I have watched them for two years. There is nothing left in there.	Nie wstaną dla ciebie. Patrzę na nich od dwóch lat. Nic już w nich nie ma.
+At the first beat, one of them lifted his head. At the second, he was not the only one. By the tenth, the doors were open, and nobody could say afterwards who had opened them.	Przy pierwszym uderzeniu jeden z nich podniósł głowę. Przy drugim nie był już jedyny. Przy dziesiątym drzwi stały otworem i nikt nie umiał potem powiedzieć, kto je otworzył.
+I have your names. All of them. I will read them once, and you will answer.	Mam wasze imiona. Wszystkie. Przeczytam je raz, a wy odpowiecie.
+It took until sunrise. Three hundred and twelve times somebody said: here.	Trwało to do wschodu słońca. Trzysta dwanaście razy ktoś powiedział: jestem.
+Say your names. Loudly. I want him to hear them.	Powiedzcie swoje imiona. Głośno. Chcę, żeby je usłyszał.
+They began slowly. Then they began to help one another.	Zaczęli powoli. Potem zaczęli sobie pomagać.
+And one for Morrok, who sat on that bench. Grask sends him his breath.	I jeszcze jedno: Morrok, który siedział na tej ławce. Grask przesyła mu swój oddech.
+What. What are you going to do with me?	Co. Co ze mną zrobicie?
+You will read the names aloud. Every one.	Przeczytasz głośno imiona. Wszystkie.
+I... Arrak. Benna. Dorgul...	Ja... Arrak. Benna. Dorgul...
+Somewhere around the hundredth name his voice broke. He went on without it.	Gdzieś koło setnego imienia załamał mu się głos. Czytał dalej bez niego.
+Nothing. You will walk home, and you will remember.	Nic. Pójdziesz do domu i będziesz pamiętał.
+That is all?	To wszystko?
+It is not a small thing. You will see.	To nie jest mało. Zobaczysz.
+You will sit on the bench until your own people find you.	Będziesz siedział na tej ławce, aż znajdą cię twoi.
+He sat. Nobody guarded him. That was the worst part of it.	Usiadł. Nikt go nie pilnował. To było w tym najgorsze.
+The gate is open. All of it. I even took it off the hinges. I was nervous, and I had a crowbar.	Brama jest otwarta. Cała. Zdjąłem ją nawet z zawiasów. Denerwowałem się i miałem łom.
+West, then. The goblin's shore. Finish what you came for, son of nobody's cage, and come after us.	A więc na zachód. Na brzeg goblina. Dokończ to, po co przyszedłeś, synu niczyjej klatki, i chodź za nami.
+Finish your own story. The freed prisoners are on their way to the sea.	Dokończ własną historię. Uwolnieni więźniowie idą nad morze.
+No sound. Not even snoring. People who dream snore.	Ani dźwięku. Nawet chrapania. Ludzie, którzy śnią, chrapią.
+Empty. The doors are still swinging.	Puste. Drzwi jeszcze się kołyszą.
+I could break the door. They would only look at me. They have to stand up by themselves.	Mógłbym wyłamać drzwi. Tylko by na mnie patrzyli. Muszą wstać sami.
+It was built to keep them in. It opens inwards. Nobody ever tried it.	Zbudowano ją, żeby ich zatrzymać. Otwiera się do środka. Nikt nigdy nie spróbował.
+Not without them.	Nie bez nich.
+The Western Cliff	Zachodni Klif
+Small fire	Małe ognisko
+The sea	Morze
+After	Potem
+The castle had fallen, and the songs about that were already being written. This is about the morning after, for which nobody writes songs.	Zamek upadł, a pieśni o tym już powstawały. Ta historia jest o następnym poranku, o którym nikt nie pisze pieśni.
+How are they?	Co u nich?
+Loud. They argue about soup. A woman hit a man with a ladle yesterday. I cried, I was so happy.	Głośno. Kłócą się o zupę. Wczoraj kobieta uderzyła mężczyznę chochlą. Popłakałam się ze szczęścia.
+Will you keep the drum?	Zatrzymasz bęben?
+For now. Somebody young should learn it. I have my eye on a girl who cannot sit still.	Na razie. Powinien się go nauczyć ktoś młody. Mam na oku dziewczynę, która nie umie usiedzieć w miejscu.
+And in the spring we take the cord back to its mountain. You promised. I heard that you promised. Winter talks.	A wiosną odniesiemy sznur na jego górę. Obiecałeś. Słyszałam, że obiecałeś. Zima dużo mówi.
+There is a land in the west. Red hills, a big sky.	Na zachodzie jest kraina. Czerwone wzgórza, wielkie niebo.
+What is it called?	Jak się nazywa?
+Nothing, yet.	Jeszcze nijak.
+Then somebody will have to name it. Name it after someone who should have seen it.	Więc ktoś będzie musiał ją nazwać. Nazwijcie ją imieniem kogoś, kto powinien był ją zobaczyć.
+He thought of a father whom he had never met. He did not say it aloud. Not yet.	Pomyślał o ojcu, którego nigdy nie poznał. Nie powiedział tego głośno. Jeszcze nie.
+I owe a goblin a well.	Jestem winien goblinowi studnię.
+I owe a goblin an ugly rock.	Jestem winien goblinowi brzydki kamień.
+It is time.	Już czas.
+Then one more beat. Not for the dead. For whoever comes next.	Więc jeszcze jedno uderzenie. Nie dla umarłych. Dla tych, którzy przyjdą.
+It is said that a man in a small village far away reads a list of names aloud, once a year, although nobody there understands why.	Mówią, że w małej wiosce, daleko stąd, pewien człowiek raz w roku czyta na głos listę imion, choć nikt tam nie rozumie po co.
+It is said that a man far away took down the fence around his own garden that spring, and could not explain it.	Mówią, że pewien człowiek, daleko stąd, rozebrał tamtej wiosny płot wokół własnego ogrodu i nie umiał tego wyjaśnić.
+It is said that a man far away cannot sit on a bench. He stands in church, in the rain, everywhere.	Mówią, że pewien człowiek, daleko stąd, nie umie usiąść na ławce. Stoi w kościele, na deszczu, wszędzie.
+It is said that a blind potter came down from the canyon that winter, with a mule and forty bowls, and never went back up.	Mówią, że tamtej zimy ślepy garncarz zszedł z kanionu z mułem i czterdziestoma miskami i nigdy tam nie wrócił.
+It is said that a thin man with ink on his fingers taught two hundred people to write their own names, and coughed only when he laughed.	Mówią, że chudy człowiek z atramentem na palcach nauczył dwieście osób pisać własne imiona, a kaszlał tylko wtedy, gdy się śmiał.
+It is said that a ship sailed west with a terrible face on its bow, and that the seagulls kept well away from it.	Mówią, że na zachód popłynął statek ze straszliwą twarzą na dziobie, a mewy trzymały się od niego z daleka.
+It is said that the guards of that country argued for years about how he had got past them. None of them ever guessed that he had simply asked.	Mówią, że strażnicy z tamtych stron latami spierali się, jak ich minął. Nikt nie wpadł na to, że po prostu poprosił.
+It is said that a man who had stood on a wall for two years never stood guard again, and that children used to fall asleep against his back.	Mówią, że człowiek, który dwa lata stał na murze, nigdy więcej nie stanął na straży, a dzieci zasypiały oparte o jego plecy.
+It is said that there is a chapel without a roof in the hills, and that somebody has begun to rebuild it, and that not all of the hands are human.	Mówią, że na wzgórzach stoi kaplica bez dachu, że ktoś zaczął ją odbudowywać i że nie wszystkie ręce są ludzkie.
+It is said that a man with a cooking pot came up the road to a mill one evening, very late, and that the pot had a dent in it, and that he did not.	Mówią, że pewnego wieczoru, bardzo późno, drogą do młyna przyszedł człowiek z garnkiem. Garnek miał wgniecenie, a on nie.
+It is said that there is a ballad with a very bad rhyme on the word green, and that nobody can remember the old one.	Mówią, że jest ballada z bardzo złym rymem do słowa zielony i że nikt nie pamięta tej dawnej.
+It is said that in the spring something large got up out of the snow, stretched, and looked for a long time for somebody to thank.	Mówią, że wiosną coś wielkiego wstało ze śniegu, przeciągnęło się i długo szukało kogoś, komu mogłoby podziękować.
+It is said that the scribe kept one page of the old ledger. It has a drawing of two pairs of feet on it, one of them very large, and no numbers.	Mówią, że skryba zachował jedną stronę dawnej księgi. Są na niej narysowane dwie pary stóp, jedna bardzo duża, i ani jednej liczby.
+Twenty-four beads were tied to the drum before the ships left. The names on them had been lost. They are not lost any more.	Zanim statki odpłynęły, do bębna przywiązano dwadzieścia cztery paciorki. Imiona na nich były zagubione. Już nie są.
+The Drum of Names went west. If you ever walk through a dusty red land, and hear a beat in the evening, and nobody can tell you who started it: that is all right. It is meant to be answered.	Bęben Imion popłynął na zachód. Jeśli będziesz kiedyś szedł przez czerwoną, zakurzoną krainę i wieczorem usłyszysz uderzenie, a nikt nie umie powiedzieć, kto zaczął: to nic. Ono czeka na odpowiedź.
+I am learning the language. So far I can say good morning, thank you, and please put me down.	Uczę się języka. Na razie umiem powiedzieć dzień dobry, dziękuję i proszę mnie postawić.
+They kept it small. Old habits.	Zrobili małe. Stary nawyk.
+I add a branch. We do not have to hide any more.	Dokładam gałąź. Nie musimy się już ukrywać.
+Somewhere behind that light.	Gdzieś za tym światłem.
+Soon.	Wkrótce.
+Somebody is standing next to a broken cart.	Ktoś stoi obok zepsutego wozu.
+The cart needs something long and something that ties.	Wóz potrzebuje czegoś długiego i czegoś, co wiąże.
+Look for a fallen branch and for the reeds on the bank.	Poszukaj powalonej gałęzi i trzcin na brzegu.
+Take both, use one with the other in your inventory, then use the lever with the wheel.	Weź jedno i drugie, połącz je w ekwipunku, a potem użyj dźwigni na kole.
+The scribe's hut lies behind the trees, to the left of the ford.	Chata skryby stoi za drzewami, na lewo od brodu.
+Tobin remembers a rhyme. Ask him about the ledger.	Tobin pamięta wierszyk. Spytaj go o księgę.
+Turn the three rings to moon, river, blade.	Ustaw trzy pierścienie: księżyc, rzeka, ostrze.
+The orc village has a potter. Look for a cairn near the camp fire.	W wiosce orków jest garncarz. Szukaj kopca przy ognisku.
+Knock on each jar and listen. Size means nothing.	Zapukaj w każdy dzban i słuchaj. Rozmiar nic nie znaczy.
+Swap two jars at a time until each one sounds higher than the one before it.	Zamieniaj po dwa dzbany, aż każdy będzie brzmiał wyżej niż poprzedni.
+The gap in the fence is worth a visit.	Warto zajrzeć do szpary w płocie.
+Watch the lantern. It always takes the same way.	Obserwuj latarnię. Zawsze idzie tą samą drogą.
+Rest behind cover, move when the light has just passed, then repeat the knocks.	Odpoczywaj za osłoną, ruszaj, gdy światło właśnie przeszło, a potem powtórz pukanie.
+A cairn stands near the frozen waterfall.	Koło zamarzniętego wodospadu stoi kopiec.
+The ember's light has to touch every drum.	Światło żaru musi dotknąć każdego bębna.
+Turn one mirror at a time, starting at the brazier.	Obracaj po jednym zwierciadle, zaczynając od koksownika.
+Behind the crack in the ice lies a lake.	Za szczeliną w lodzie jest jezioro.
+You slide until something stops you. Look for the last stop before the altar and work backwards.	Ślizgasz się, aż coś cię zatrzyma. Znajdź ostatni przystanek przed ołtarzem i idź myślą wstecz.
+Try right and down first.	Spróbuj najpierw w prawo i w dół.
+There is a cairn on the way to the dwarves.	Na drodze do krasnoludów jest kopiec.
+Three stones, no more and no fewer.	Trzy kamienie, ani jednego więcej, ani jednego mniej.
+Two heavy stones and a light one.	Dwa ciężkie kamienie i jeden lekki.
+Brunna's books belong in the order of the events.	Księgi Brunny ustawia się w kolejności wydarzeń.
+Something has to be built before it can fall.	Coś trzeba najpierw zbudować, zanim może upaść.
+Read the backs of the books again: each one mentions the one before it.	Przeczytaj jeszcze raz grzbiety ksiąg: każdy wspomina o poprzednim.
+The marsh of the dead has its own cairn.	Bagno umarłych ma własny kopiec.
+Not the green one. Not the dancing one.	Nie ta zielona. Nie ta, która tańczy.
+Of the two that remain, take the lower one.	Z dwóch, które zostaną, wybierz niższą.
+A goblin is at work on the black shore.	Na czarnym brzegu pracuje goblin.
+The corners of the chart have a frame.	Rogi mapy mają ramkę.
+Start with the compass, then follow the coast line.	Zacznij od róży wiatrów, potem idź wzdłuż wybrzeża.
+Orsha waits outside the castle, near Greywater.	Orsha czeka przed zamkiem, koło Szarej Wody.
+She needs the hoop, the clay belly, the cord, the hide and the beater.	Potrzebuje obręczy, glinianego brzucha, sznura, skóry i pałki.
+Use a cairn to go back to any place where something is missing.	Użyj kopca, żeby wrócić tam, gdzie czegoś brakuje.
+Tobin needs reeds for his cough.	Tobin potrzebuje trzcin na kaszel.
+They grow at the ford, on the right.	Rosną przy brodzie, po prawej.
+Put the reeds on his stove, then give him the tea.	Połóż trzciny na jego piecu, a potem daj mu napar.
+The platform in the yard is waiting for a drummer.	Podwyższenie na placu czeka na bębniarza.
+Hit the drum when the ring closes.	Uderz w bęben, gdy pierścień się zamyka.
+If you miss, Orsha helps you find the beat.	Jeśli nie trafisz, Orsha pomoże ci znaleźć rytm.
+Vorka	Vorka
+Built boats that never sank, and was seasick in all of them.	Budowała łodzie, które nigdy nie tonęły, i w każdej miała chorobę morską.
+Tahl	Tahl
+Could whistle two notes at once. Nobody else has managed it since.	Umiał gwizdać dwa tony naraz. Nikomu więcej się to nie udało.
+Morga	Morga
+Planted an apple tree in a war camp. It bore fruit.	Zasadziła jabłoń w obozie wojennym. Miała owoce.
+Hesh	Hesh
+Shared his blanket with the guard's dog.	Dzielił koc z psem strażnika.
+Little Druun	Mały Druun
+Was nine, and very brave, and wanted that written down.	Miał dziewięć lat, był bardzo dzielny i chciał, żeby to zapisać.
+Skarra	Skarra
+Climbed the ice alone to bring down a stranger.	Sama wspięła się po lodzie, żeby sprowadzić na dół obcego.
+Obbak	Obbak
+Lost every arm-wrestling match of his life and never missed one.	Przegrał w życiu każde siłowanie na rękę i żadnego nie opuścił.
+Zenna	Zenna
+Taught herself to read from a wanted poster. It was hers.	Nauczyła się czytać z listu gończego. Był za nią.
+Rukh	Rukh
+Went back for the old ones. Twice.	Wrócił po starych. Dwa razy.
+Ishka	Ishka
+Mended nets, quarrels and one broken heart.	Naprawiała sieci, kłótnie i jedno złamane serce.
+Dorn	Dorn
+Sang under his breath on every march. The sergeant pretended not to hear.	Śpiewał pod nosem w każdym marszu. Sierżant udawał, że nie słyszy.
+Asha	Asha
+Saw the sea once and talked about it for forty years.	Raz widziała morze i opowiadała o nim czterdzieści lat.
+Korgul Halfstep	Korgul Półkrok
+Limped into every battle and walked straight out of them.	Do każdej bitwy kuśtykał, a wychodził z niej prosto.
+Belka	Belka
+Kept bees. In a siege.	Hodowała pszczoły. Podczas oblężenia.
+Trogg	Trogg
+Said sorry first.	Pierwszy powiedział przepraszam.
+Yarna	Yarna
+Knew the way home from anywhere.	Zewsząd znała drogę do domu.
+Kolm	Kolm
+Carried water. Nobody remembers a battle that he was in. Everybody drank.	Nosił wodę. Nikt nie pamięta bitwy, w której był. Wszyscy pili.
+Two-Knives Marn	Marn Dwa Noże
+Only ever used them for cooking.	Używał ich wyłącznie do gotowania.
+Sill	Sill
+Told the children that thunder is the sky moving its furniture.	Mówiła dzieciom, że grzmot to niebo, które przesuwa meble.
+Old Hargha	Stara Hargha
+Outlived three chieftains and gave all of them advice.	Przeżyła trzech wodzów i każdemu dawała rady.
+Pell	Pell
+Drew horses on every wall she was locked behind.	Rysowała konie na każdej ścianie, za którą ją zamknięto.
+Urzoth	Urzoth
+Forgave his brother on the last day that it was possible.	Wybaczył bratu w ostatnim dniu, kiedy było to możliwe.
+Nim	Nim
+Laughed at the wrong moment, always, and was always missed.	Zawsze śmiał się w złym momencie i zawsze go brakowało.
+The one from the river	Ten z rzeki
+Nobody knew the name. So the bead says: we knew you were here.	Nikt nie znał imienia. Paciorek mówi więc: wiedzieliśmy, że tu byłeś.
+I know every stone of this floor. I have never seen it from this side of the door.	Znam każdy kamień tej podłogi. Nigdy nie widziałem jej z tej strony drzwi.
+Nobody has told me where to stand. I do not know what to do with my hands.	Nikt mi nie powiedział, gdzie mam stać. Nie wiem, co zrobić z rękami.
+The world is so much wider than a yard.	Świat jest o tyle szerszy niż plac.
+Somebody built a bridge here, and somebody was afraid of who would use it.	Ktoś zbudował tu most, a ktoś bał się tych, którzy po nim przejdą.
+A well in the middle of nowhere. Somebody hoped for company.	Studnia pośrodku niczego. Ktoś liczył na towarzystwo.
+They look at me as if I had come to collect something.	Patrzą na mnie, jakbym przyszedł coś odebrać.
+They are sitting at a fire, and nobody is counting them.	Siedzą przy ogniu i nikt ich nie liczy.
+The cold does not care who my father was. That is almost a relief.	Zimna nie obchodzi, kim był mój ojciec. To prawie ulga.
+Even the water has stopped to think.	Nawet woda przystanęła, żeby pomyśleć.
+It is warm in here, and not only because of the fire.	Ciepło tu, i nie tylko od ognia.
+From up here nobody looks like an enemy.	Stąd z góry nikt nie wygląda na wroga.
+I have never seen people so happy to be burned.	Nigdy nie widziałem ludzi tak szczęśliwych, że się palą.
+The dead have a door. I wonder who knocks.	Umarli mają drzwi. Ciekawe, kto do nich puka.
+Something out there is humming. I hope that it is the wind.	Coś tam mruczy. Mam nadzieję, że to wiatr.
+This is where the land gives up.	Tutaj ziemia się poddaje.
+Whatever happened here, it is not finished.	Cokolwiek się tu stało, jeszcze się nie skończyło.
+I left through that gate as a thing. I will not go back in as one.	Wyszedłem przez tę bramę jako rzecz. Nie wrócę przez nią jako rzecz.
+So many people in one room. And all of them waiting for somebody else to speak.	Tylu ludzi w jednym pokoju. I każdy czeka, aż odezwie się ktoś inny.
+You did not see me. I am buying rope. If anybody asks, I am a very ugly horse.	Nie widziałeś mnie. Kupuję powróz. Jeśli ktoś spyta, jestem bardzo brzydkim koniem.
+Keep going. You are doing well. Do not let it make you proud.	Idź dalej. Dobrze ci idzie. Tylko nie bądź z tego dumny.
+The dwarves let me copy a page. They charged me for the ink. My own ink.	Krasnoludy pozwoliły mi przepisać stronę. Policzyły mi za atrament. Mój własny atrament.
+I wrote down that I met you here. Then I crossed it out. Some things should not be in a book.	Zapisałem, że cię tu spotkałem. Potem to skreśliłem. Niektóre rzeczy nie powinny trafiać do ksiąg.
+Do not touch the ship. It is only holding on because it respects me.	Nie dotykaj statku. Trzyma się tylko dlatego, że mnie szanuje.
+If you see a seagull, tell it that I have a lawyer now.	Jeśli spotkasz mewę, powiedz jej, że mam teraz prawnika.
+The road west is clear. Go on. We can hear the drum from here.	Droga na zachód jest wolna. Idź. Słychać stąd bęben.
+The wheel came out of the mud with a sound like a kiss. She did not thank him. She gave him the hoop to hold, which was more.	Koło wyszło z błota z odgłosem pocałunku. Nie podziękowała mu. Dała mu do potrzymania obręcz, a to było więcej.
+That night he counted the cuts along its edge with his thumb. He stopped at a hundred. He was not at the end.	Tamtej nocy liczył kciukiem nacięcia na jej krawędzi. Przestał przy stu. Nie był przy końcu.
+One piece had been fired in clay, by a man who could not see it. It was the first thing in years that he had made for somebody.	Jedną część wypalił w glinie człowiek, który nie mógł jej zobaczyć. Pierwszy raz od lat zrobił coś dla kogoś.
+The road went up from there, and the air grew thin and clean, like a page before anyone has written on it.	Dalej droga szła w górę, a powietrze robiło się rzadkie i czyste, jak strona, na której nikt jeszcze nie pisał.
+Four old drums had said one word together. He did not know the word. His hands did.	Cztery stare bębny powiedziały razem jedno słowo. Nie znał tego słowa. Znały je jego ręce.
+South of the snow the land was green again, and it belonged to people who wrote everything down.	Na południe od śniegu ziemia znów była zielona i należała do ludu, który wszystko zapisuje.
+A dwarf had kept a hide in a wall for eleven years, because it was not hers. He thought about that for a long way.	Pewna krasnoludka przez jedenaście lat trzymała w ścianie skórę, bo nie była jej. Myślał o tym przez długą drogę.
+Where the road ended, there was water, and over the water there were lights.	Tam, gdzie kończyła się droga, była woda, a nad wodą były światła.
+He carried the beater under his coat. Sometimes it felt warm. He told himself that it was only his own heart.	Niósł pałkę pod płaszczem. Czasem wydawała się ciepła. Mówił sobie, że to tylko jego własne serce.
+Then he smelled salt, and tar, and somebody else's cooking.	Potem poczuł sól, smołę i czyjś obiad.
+Now there was a shore on the map with no name on it. He folded it carefully, and put it where he kept the few things that were his.	Teraz na mapie był brzeg bez nazwy. Złożył ją starannie i schował tam, gdzie trzymał tych kilka rzeczy, które były jego.
+Behind him lay every place that he had walked through. In front of him lay the one that he had been walking around.	Za nim leżały wszystkie miejsca, przez które przeszedł. Przed nim to jedno, które ciągle obchodził.
+The castle had fallen by then. People who were there will tell you about the fire.	Zamek już wtedy upadł. Ci, którzy tam byli, opowiedzą wam o ogniu.
+The people of the Reedhand will tell you about the quiet that came after it, and about who broke it.	Ludzie Trzcinowej Dłoni opowiedzą wam o ciszy, która przyszła potem, i o tym, kto ją przerwał.
+Vorka measured every plank twice and trusted neither result. Her boats were ugly and dry. When the clan crossed the great river she stood at the back of the last one, green as the reeds, and counted heads until the number was right.	Vorka mierzyła każdą deskę dwa razy i nie wierzyła żadnemu wynikowi. Jej łodzie były brzydkie i suche. Gdy klan przeprawiał się przez wielką rzekę, stała na rufie ostatniej, zielona jak trzciny, i liczyła głowy, aż liczba się zgadzała.
+She never went aboard again. She said that a boat is a promise to somebody else.	Nigdy więcej nie weszła na pokład. Mówiła, że łódź to obietnica dana komuś innemu.
+Tahl used the two notes to call his goats, and later to call his sons, and later, when there was nobody left to call, he whistled them anyway, at the hour when he used to.	Tahl wołał dwoma tonami kozy, później synów, a jeszcze później, gdy nie było już kogo wołać, i tak gwizdał, o tej samej porze co kiedyś.
+In Greywater a guard learned the lower note. He never managed the other one. He stood under the window for a whole winter and tried.	W Szarej Wodzie pewien strażnik nauczył się niższego tonu. Drugiego nigdy. Całą zimę stał pod oknem i próbował.
+Everybody told Morga that there was no time for an apple tree. She agreed, and dug the hole. The army marched away three years later and cut down the whole wood for the ovens, and left one tree standing, because it had been polite enough to have fruit on it that morning.	Wszyscy mówili Mordze, że nie ma czasu na jabłoń. Zgodziła się i wykopała dołek. Trzy lata później armia odchodziła i wycięła cały las na opał, a jedno drzewo zostawiła, bo tego ranka było na tyle uprzejme, żeby mieć owoce.
+The dog was supposed to bite him. That was its work. Hesh told it that he understood, and lifted the edge of the blanket.	Pies miał go gryźć. Taką miał pracę. Hesh powiedział mu, że rozumie, i uniósł brzeg koca.
+When the dog grew old, the guards let it sleep in the barracks. They said that it was for the warmth. They did not say whose.	Gdy pies się zestarzał, strażnicy pozwolili mu spać w baraku. Mówili, że dla ciepła. Nie mówili czyjego.
+Little Druun had a wooden sword and a list of enemies. The first was darkness, the second was soup. On the night of the fire he led six smaller children out through the smoke, holding on to one another's shirts, and he sang so that they could follow.	Mały Druun miał drewniany miecz i listę wrogów. Pierwsza była ciemność, druga zupa. W noc pożaru wyprowadził przez dym sześcioro mniejszych dzieci, trzymających się za koszule, i śpiewał, żeby mogły iść za nim.
+He was nine. It is written down now.	Miał dziewięć lat. Teraz jest to zapisane.
+The stranger was human. Skarra had seen that from the bottom of the ice wall, and she said so later, when they asked her, a little surprised that it was a question.	Obcy był człowiekiem. Skarra widziała to już spod lodowej ściany i powiedziała tak później, gdy ją pytano, trochę zdziwiona, że to w ogóle jest pytanie.
+He lived. She lost two fingers. She used to say that she had never been able to count to ten properly anyway.	Przeżył. Ona straciła dwa palce. Mówiła, że i tak nigdy nie umiała porządnie liczyć do dziesięciu.
+Obbak had arms like bread dough and no shame at all. He challenged smiths. He challenged an ogre. When people were sad they went to him and won.	Obbak miał ramiona jak ciasto chlebowe i ani odrobiny wstydu. Wyzywał kowali. Wyzwał ogra. Gdy ludzie byli smutni, szli do niego i wygrywali.
+At his fire there was always a queue. Years later it was found out that he had been holding back since he was fourteen.	Przy jego ognisku zawsze była kolejka. Po latach wyszło na jaw, że od czternastego roku życia się powstrzymywał.
+The poster had eleven words. Zenna learned them in one evening, on her stomach in the rain, across the road from it. Then she went through the towns at night and learned the rest of the language from the other posters.	List gończy miał jedenaście słów. Zenna nauczyła się ich w jeden wieczór, leżąc na brzuchu w deszczu po drugiej stronie drogi. Potem nocami chodziła po miastach i uczyła się reszty języka z innych listów.
+She corrected the spelling on hers. That is how they caught her.	Na swoim poprawiła błędy. Tak ją złapano.
+The first time he brought back four old ones on a cart. The second time there was no cart, so he brought back one, on his shoulders, and she complained all the way about his posture.	Za pierwszym razem przywiózł czworo starych na wozie. Za drugim wozu już nie było, więc przyniósł jedną, na barana, a ona całą drogę narzekała, że się garbi.
+He was going back again. They did not let him finish the sentence.	Chciał wrócić jeszcze raz. Nie pozwolono mu dokończyć zdania.
+People brought Ishka whatever had a hole in it. She did not ask how it had happened. She held it up to the light, sighed, and began at the edge.	Ludzie przynosili Ishce wszystko, co miało dziurę. Nie pytała, skąd się wzięła. Unosiła rzecz do światła, wzdychała i zaczynała od brzegu.
+The broken heart took four years. She said that nets are easier, because a net wants to be a net again.	Złamane serce zajęło cztery lata. Mówiła, że sieci są łatwiejsze, bo sieć chce znowu być siecią.
+It was always the same song and always the wrong tune. The sergeant shouted at everybody for everything, but when the third row began to hum he looked at the clouds and marched a little slower.	Zawsze ta sama pieśń i zawsze fałszywie. Sierżant krzyczał na wszystkich o wszystko, ale gdy trzeci szereg zaczynał nucić, patrzył w chmury i maszerował trochę wolniej.
+After Dorn fell, the sergeant hummed it himself. He had the tune right. Nobody liked it as much.	Gdy Dorn poległ, sierżant sam ją nucił. Czysto. Nikomu nie podobała się tak bardzo.
+She was a girl, on her father's shoulders, and it was only one afternoon. She told it to her children and to theirs: that it breathed, that it was the colour of nothing else, that it came towards you and changed its mind.	Była dziewczynką, siedziała na ramionach ojca, i było to tylko jedno popołudnie. Opowiadała o nim dzieciom, a potem ich dzieciom: że oddychało, że miało kolor, jakiego nie ma nic innego, że szło w twoją stronę i zmieniało zdanie.
+When they asked her what she wanted, at the end, she said: is it still there?	Gdy pod koniec spytano ją, czego pragnie, powiedziała: czy ono tam jeszcze jest?
+One leg was shorter from birth. The healers offered to pray for the other one. Korgul said that he liked to arrive at a different height from what they expected.	Jedną nogę miał krótszą od urodzenia. Uzdrowiciele chcieli modlić się za tę drugą. Korgul mówił, że lubi przybywać na innej wysokości, niż się go spodziewają.
+It saved him eleven times. He kept the arrows and used them as tent pegs.	Uratowało go to jedenaście razy. Strzały zachował i używał ich jako śledzi do namiotu.
+The siege lasted for two summers. In the second one there was nothing left to eat but what the bees brought over the wall, from the gardens of the people who were besieging them.	Oblężenie trwało dwa lata. W drugie lato nie było już nic do jedzenia prócz tego, co pszczoły nosiły przez mur z ogrodów oblegających.
+Belka sent a jar of it back, with a thank you. The siege ended nine days later. Historians have never agreed on why.	Belka odesłała im słoik, z podziękowaniem. Oblężenie skończyło się dziewięć dni później. Historycy do dziś nie są zgodni dlaczego.
+It had been a quarrel about a goat, and it had been going on since before Trogg was born. He walked across the valley on his own, in the open, and said it. Then he stood there.	Kłótnia była o kozę i trwała, jeszcze zanim Trogg się urodził. Przeszedł sam przez dolinę, na widoku, i powiedział to słowo. A potem stał.
+It was quiet for so long that a bird landed on him. Then somebody laughed. The goat had been dead for thirty years.	Cisza trwała tak długo, że usiadł na nim ptak. Wtedy ktoś się zaśmiał. Koza nie żyła od trzydziestu lat.
+You could spin Yarna round in a cave with a sack on her head and she would point. She did not know how. She said that home pulls a little, like a loose thread.	Można było zakręcić Yarną w jaskini, z workiem na głowie, a ona i tak wskazywała kierunek. Nie wiedziała jak. Mówiła, że dom trochę ciągnie, jak luźna nitka.
+In the camp she turned her bed every spring. The others thought that it was an illness. She was only keeping it straight.	W obozie co wiosnę obracała łóżko. Inni myśleli, że to choroba. Ona tylko pilnowała, żeby stało prosto.
+Two buckets, one yoke, from the river to the line and back again. He was at eleven battles and did not see one of them, because one has to look at the water or it spills.	Dwa wiadra, jedno nosidło, od rzeki do szeregu i z powrotem. Był w jedenastu bitwach i żadnej nie widział, bo trzeba patrzeć na wodę, inaczej się rozleje.
+Forty men came to speak about him. Each of them began with: I do not know if you remember him.	Czterdziestu ludzi przyszło o nim opowiedzieć. Każdy zaczynał tak samo: nie wiem, czy go pamiętacie.
+The knives were called Salt and Not Enough Salt. Recruits were told terrible stories about them. Marn let them talk.	Noże nazywały się Sól i Za Mało Soli. Rekrutom opowiadano o nich straszne historie. Marn nie zaprzeczał.
+On the last night he fed three hundred out of a pot that was made for fifty. When they asked how, he showed them the knives and said: thin.	Ostatniej nocy nakarmił trzystu z garnka zrobionego na pięćdziesięciu. Gdy pytali jak, pokazał im noże i powiedział: cieniutko.
+The thunder was the sky moving its furniture. The rain was because it had dropped a bowl. The wind was looking for a door.	Grzmot to niebo, które przesuwa meble. Deszcz, bo upuściło miskę. Wiatr szukał drzwi.
+The children of Sill's row grew up without being afraid of the weather. Nobody noticed that she held on to the bedpost with her other hand.	Dzieci z szeregu Sill dorastały bez lęku przed burzą. Nikt nie zauważył, że drugą ręką trzymała się słupka łóżka.
+The first chieftain had her thrown out of the tent. The second listened and did the opposite. The third was fourteen years old, and cried, and asked her to stay.	Pierwszy wódz kazał ją wyrzucić z namiotu. Drugi wysłuchał i zrobił na odwrót. Trzeci miał czternaście lat, rozpłakał się i poprosił, żeby została.
+Her advice was always the same. Eat first. Then ask who is not here.	Jej rada była zawsze taka sama. Najpierw zjedz. Potem spytaj, kogo tu nie ma.
+Fat ones, thin ones, one with a hat. When the charcoal ran out she used mud, and when there was no mud she used her finger, on the frost, and it was gone by noon.	Grube, chude, jeden w kapeluszu. Gdy skończył się węgiel, używała błota, a gdy nie było błota, palca na szronie, i do południa już ich nie było.
+They painted over the walls when they closed the prison. In wet weather the horses come back.	Gdy zamykano więzienie, zamalowano ściany. W deszczowe dni konie wracają.
+It was not a small thing, what his brother had done. Urzoth never said that it was. He sat down on the edge of the bed and talked about a river where they had caught a fish, long ago, that was bigger than either of them.	To, co zrobił jego brat, nie było drobiazgiem. Urzoth nigdy nie mówił, że było. Usiadł na brzegu łóżka i opowiadał o rzece, w której dawno temu złapali rybę większą od każdego z nich.
+They argued about how big. It took all night. That was the forgiving.	Kłócili się o to, jak bardzo większą. Zajęło to całą noc. To właśnie było wybaczenie.
+At weddings. At oaths. At the burial of a chieftain, when the priest sneezed. Nim would press both hands over his mouth, and then it came out through his ears.	Na weselach. Na przysięgach. Na pogrzebie wodza, gdy kapłan kichnął. Nim zatykał usta obiema rękami, a wtedy śmiech wychodził mu uszami.
+At his own burial it was very quiet, and everybody waited. In the end somebody laughed for him.	Na jego własnym pogrzebie było bardzo cicho i wszyscy czekali. W końcu ktoś zaśmiał się za niego.
+The river brought him in spring. He had good boots and a flute, and there was nothing written on him anywhere. The clan sat up with him as one does.	Rzeka przyniosła go wiosną. Miał dobre buty i flet, i nigdzie nie było na nim nic napisane. Klan czuwał przy nim, jak trzeba.
+They made a bead, because everybody gets one. There was a long talk about what to put on it. Then an old woman said: put down that we would have liked to know.	Zrobili paciorek, bo każdy go dostaje. Długo radzili, co na nim umieścić. Wtedy pewna staruszka powiedziała: napiszcie, że chcielibyśmy byli go poznać.
+Moon, river, blade. I can hear my old sergeant saying it. He always spat on the word blade.	Księżyc, rzeka, ostrze. Słyszę, jak mówi to mój dawny sierżant. Przy słowie ostrze zawsze spluwał.
+Do not look at the ring. Breathe with them. Look, they are all breathing.	Nie patrz na pierścień. Oddychaj razem z nimi. Popatrz, wszyscy oddychają.
+Knotted reeds	Związane trzciny
+A reed, tied in a knot that I have seen on a cart. Somebody has been marking the way. Not for soldiers. For people who look down when they walk.	Trzcina zawiązana w węzeł, jaki widziałem na wozie. Ktoś znaczy drogę. Nie dla żołnierzy. Dla tych, którzy idąc, patrzą pod nogi.
+Reed rope	Powróz z trzciny
+The rope of the well was rotten. This one is new, and woven out of river reeds. She did buy rope, then. And she left some.	Sznur przy studni był zbutwiały. Ten jest nowy, upleciony z rzecznej trzciny. A więc naprawdę kupowała powróz. I trochę zostawiła.
+Folded page	Złożona kartka
+Tobin's hand. It says: forty orcs, forty names, see other side. On the other side there are eleven names, and then: I am asking. It takes time.	Pismo Tobina. Jest tam: czterdziestu orków, czterdzieści imion, patrz druga strona. Na drugiej jest jedenaście imion, a potem: pytam. To zajmuje czas.
+A page out of the ledger. Somebody has crossed out the numbers and has not known what to write instead.	Strona z księgi. Ktoś skreślił liczby i nie wiedział, co napisać w zamian.
+Small clay bowl	Mała gliniana miseczka
+It is still warm. There is a thumbprint under the rim, where a blind man would hold it to find out whether it is round.	Jest jeszcze ciepła. Pod krawędzią jest odcisk kciuka, tam, gdzie trzymałby ją ślepiec, żeby sprawdzić, czy jest okrągła.
+Drum beat in the ice	Bicie bębna w lodzie
+When I put my hand on the ice I can feel it. One, two, three, four. It has been going on since I left.	Gdy kładę dłoń na lodzie, czuję je. Raz, dwa, trzy, cztery. Trwa, odkąd odszedłem.
+A strand of cord	Nitka sznura
+The same cord. It lies on the snow, and the snow does not cover it. I think that I am being reminded.	Ten sam sznur. Leży na śniegu, a śnieg go nie przykrywa. Myślę, że ktoś mi o czymś przypomina.
+It lies on the snow, and the snow does not cover it. No footprints, except mine.	Leży na śniegu, a śnieg jej nie przykrywa. Żadnych śladów prócz moich.
+Square stone	Kwadratowy kamień
+One of the weights from the toll. There is a new number cut into it, very small: a one. And below that: honest.	Jeden z odważników z rogatki. Wycięto na nim nową liczbę, bardzo małą: jeden. A pod nią: uczciwy.
+A receipt	Pokwitowanie
+Received from an orc: one correct answer. Paid: one hide. Balance: we are not finished talking. B. Flintquill.	Otrzymano od orka: jedną właściwą odpowiedź. Wydano: jedną skórę. Saldo: jeszcze nie skończyliśmy rozmawiać. B. Flintquill.
+A small lamp	Mała lampka
+It hangs too low for a grown woman to have put it there. It is lit. I will leave it lit.	Wisi za nisko, by powiesiła ją dorosła kobieta. Pali się. Zostawię ją zapaloną.
+An old lamp	Stara lampa
+It is not green, it does not dance, and it hangs low. I have learned to read lamps. My teachers would be surprised.	Nie jest zielona, nie tańczy i wisi nisko. Nauczyłem się czytać lampy. Moi nauczyciele byliby zdziwieni.
+He has made a copy of it, out of tar. It is worse. I did not think that this was possible.	Zrobił jego kopię ze smoły. Jest gorsza. Nie sądziłem, że to możliwe.
+Painted board	Malowana deska
+It says: NIZZLE'S WELL. Below that, smaller: water not included, position not final.	Napis głosi: STUDNIA NIZZLE'A. A niżej, mniejszymi literami: woda nie wchodzi w cenę, miejsce może ulec zmianie.
+A piece of a chart	Kawałek mapy
+It has been chewed on one side. On the other somebody has written: if found, please throw it at the seagull.	Z jednej strony ktoś go przeżuł. Na drugiej ktoś napisał: znalazcę uprasza się o rzucenie tym w mewę.
+The last list	Ostatnia lista
+Three hundred and twelve, every number crossed out. At the bottom, in a child's letters: and one goat.	Trzysta dwanaście, każda liczba skreślona. Na dole dziecięcym pismem: i jeden kozioł.
+A ring of reeds	Wianek z trzciny
+It is as big as a drum hoop, and it hangs on the chain of the gate. They came past here in the night. The guards must have heard them. The guards must have decided not to.	Jest wielki jak obręcz bębna i wisi na łańcuchu bramy. Przechodzili tędy nocą. Strażnicy musieli ich słyszeć. Strażnicy musieli postanowić, że nie słyszą.
+Do not mind me. I am here to complain about a jug. Three axes on the wall and nobody in this place owns a jug that stands up straight.	Nie przejmuj się mną. Przyszłam poskarżyć się na dzban. Trzy topory na ścianie i nikt tu nie ma dzbana, który stoi prosto.
+You breathe differently in here. As if the walls had ears. They do. I made them. Ha! No. But you looked.	Inaczej tu oddychasz. Jakby ściany miały uszy. Mają. Sam je zrobiłem. Ha! Nie. Ale spojrzałeś.
+I am not here. I am at home with a cold. If my brother asks, you have seen a very short bookshelf.	Nie ma mnie tu. Leżę w domu z katarem. Jeśli brat spyta, widziałeś bardzo niską półkę na książki.
+I came to see whether you would keep your word about the door. You closed it. I have written it down.	Przyszłam sprawdzić, czy dotrzymasz słowa w sprawie drzwi. Zamknąłeś je. Zapisałam to.
+I tried the road today. It does not float, but one gets used to it.	Spróbowałem dziś drogi. Nie pływa, ale można się przyzwyczaić.
+Somebody small has been telling me stories about you, dear. She says that you ask people for their names. Go on doing that.	Ktoś mały opowiada mi o tobie historie, kochanie. Mówi, że pytasz ludzi o imiona. Rób to dalej.
+I counted the windows. Force of habit. Sixty-two. In one of them somebody is awake, and is walking up and down.	Policzyłem okna. Z przyzwyczajenia. Sześćdziesiąt dwa. W jednym ktoś nie śpi i chodzi w tę i z powrotem.
+I used to be afraid of this place. I still am. But now I am afraid of it from the outside.	Kiedyś bałem się tego miejsca. Wciąż się boję. Ale teraz boję się go z zewnątrz.
+The Road	Droga
+The Pedlar	Domokrążca
+A Deserter	Dezerter
+A Girl With a Goat	Dziewczynka z kozłem
+A Tired Priest	Zmęczony kapłan
+The Woman at the Mill	Kobieta z młyna
+Half an Ogre	Pół ogra
+The Hunter	Łowca
+The Ballad Singer	Śpiewak ballad
+The Grave Digger	Grabarz
+Two Brothers	Dwaj bracia
+There was a pedlar at the crossroads, asleep on his feet, with his whole shop on his back.	Na rozstaju dróg stał domokrążca. Spał na stojąco, z całym sklepem na plecach.
+Pots! Pins! Lucky pieces of a real orc drum! Oh. Oh no. You are... I mean. Pots.	Garnki! Szpilki! Szczęśliwe kawałki prawdziwego bębna orków! Och. O nie. Ty jesteś... To znaczy. Garnki.
+Show me the pieces of the drum.	Pokaż mi te kawałki bębna.
+They are chair legs. I am so sorry. They were always chair legs. The real ones were bought up years ago.	To nogi od krzesła. Bardzo przepraszam. Zawsze były nogami od krzesła. Prawdziwe wykupiono lata temu.
+By whom?	Kto wykupił?
+Soldiers bought them, and then sold them when they could not sleep. Funny, that. Nobody ever slept well near them.	Żołnierze kupowali, a potem sprzedawali, gdy nie mogli spać. Zabawne. Nikt nigdy nie spał przy nich dobrze.
+You carry too much. Sit down for a while.	Za dużo dźwigasz. Usiądź na chwilę.
+He sat. It took him a moment to remember how. He talked about his feet, and then about his daughter, and then he gave the orc a needle, because it was the only thing in the shop that he was not ashamed of.	Usiadł. Chwilę przypominał sobie, jak to się robi. Opowiadał o swoich stopach, potem o córce, a potem dał orkowi igłę, bo była jedyną rzeczą w sklepie, której się nie wstydził.
+Walk on.	Idź dalej.
+Somebody was trying to hide behind a tree that was thinner than he was.	Ktoś próbował ukryć się za drzewem cieńszym od siebie.
+Please do not. I have already run away from everybody else. I do not have anywhere left to run.	Proszę, nie. Uciekłem już od wszystkich innych. Nie mam dokąd uciekać.
+What did you run away from?	Od czego uciekłeś?
+From standing. Two years on a wall, looking down at them. One day one of them looked back up at me. That was all. That was the whole battle.	Od stania. Dwa lata na murze, patrząc na nich z góry. Pewnego dnia jeden z nich spojrzał na mnie. To wszystko. To była cała bitwa.
+What did he look like?	Jak wyglądał?
+Like somebody who wanted to know what time it was.	Jak ktoś, kto chce wiedzieć, która godzina.
+There is a camp by a river. They have soup.	Nad rzeką jest obóz. Mają zupę.
+For me?	Dla mnie?
+The woman there will shout at you. Then she will give you a bowl. In that order.	Kobieta, która tam rządzi, nakrzyczy na ciebie. Potem da ci miskę. W tej kolejności.
+I have not seen you.	Nie widziałem cię.
+Thank you. That is the kindest thing that anybody has said to me this year. I know how that sounds.	Dziękuję. To najmilsza rzecz, jaką ktoś mi powiedział w tym roku. Wiem, jak to brzmi.
+A goat came round the bend, and then a rope, and then a girl who was being taken for a walk.	Zza zakrętu wyszedł kozioł, potem sznurek, a potem dziewczynka wyprowadzona na spacer.
+He is not lost. He is choosing.	On się nie zgubił. On wybiera.
+Where is he going?	Dokąd idzie?
+To the drum. He heard it before I did. He has been very difficult about it.	Do bębna. Usłyszał go przede mną. Bardzo z tego powodu grymasi.
+There is no drum yet. It is in pieces.	Bębna jeszcze nie ma. Jest w kawałkach.
+I know. He says that it is all right. He says that you walk like somebody who is carrying it.	Wiem. On mówi, że to nic. Mówi, że idziesz jak ktoś, kto go niesie.
+You should not be here alone.	Nie powinnaś chodzić tu sama.
+I am not alone. I am with him. Are you alone?	Nie jestem sama. Jestem z nim. A ty jesteś sam?
+He thought about it for a good part of the next hill.	Rozmyślał o tym przez sporą część następnego wzgórza.
+The chapel had lost its roof, and the priest was sweeping the inside of it anyway.	Kaplica straciła dach, a kapłan i tak zamiatał ją w środku.
+I used to bless the soldiers on their way to Greywater. I thought that somebody ought to. It did not occur to me to ask who was at the other end of the road.	Błogosławiłem żołnierzy idących do Szarej Wody. Myślałem, że ktoś powinien. Nie przyszło mi do głowy spytać, kto jest na drugim końcu drogi.
+You could walk to the other end of it.	Mógłbyś pójść na ten drugi koniec.
+Yes. I have been sweeping very thoroughly, so as not to think of that.	Tak. Zamiatam bardzo dokładnie, żeby o tym nie myśleć.
+When the orc looked back from the ridge, the broom was leaning against the wall, and nobody was holding it.	Gdy ork obejrzał się z grzbietu wzgórza, miotła stała oparta o ścianę i nikt jej nie trzymał.
+Would your blessing work on an orc?	Czy twoje błogosławieństwo działa na orka?
+I have never tried. Hold still. ... There. Do you feel anything?	Nigdy nie próbowałem. Stój spokojnie. ... No. Czujesz coś?
+Dust.	Kurz.
+That is mostly what it is.	Głównie tym właśnie jest.
+Leave him to his floor.	Zostaw go z jego podłogą.
+The mill was not turning. A woman stood at the window with a lamp, and held it up when she heard his steps, and then let it sink.	Młyn stał. W oknie była kobieta z lampą. Uniosła ją, gdy usłyszała kroki, a potem opuściła.
+You are the wrong height. Never mind. Everybody is.	Nie ten wzrost. Nie szkodzi. Nikt nie ma tego wzrostu.
+Who are you waiting for?	Na kogo czekasz?
+He went to the war with a cooking pot on his head. He thought that it was funny. It was funny. I told him to be careful with the pot.	Poszedł na wojnę z garnkiem na głowie. Myślał, że to śmieszne. To było śmieszne. Mówiłam, żeby uważał na garnek.
+What is his name?	Jak ma na imię?
+Ansel. You are the first one who has asked for that and not for his regiment.	Ansel. Jesteś pierwszy, który pyta o to, a nie o jego pułk.
+He said the name once more at the next cairn, aloud, so that the road would have it too.	Przy następnym kopcu powiedział to imię jeszcze raz, głośno, żeby droga też je miała.
+The wheel is only stuck. I can free it.	Koło tylko się zacięło. Mogę je uwolnić.
+It was a branch, and an old nest. When the stones began to turn, she put down the lamp to listen, and it was some time before she picked it up again.	Była to gałąź i stare gniazdo. Gdy kamienie ruszyły, odstawiła lampę, żeby posłuchać, i minęła dłuższa chwila, nim znów po nią sięgnęła.
+Walk on quietly.	Idź cicho dalej.
+Half of an ogre was sticking out of the snow. The half was in good spirits.	Ze śniegu wystawała połowa ogra. Połowa była w dobrym humorze.
+Is it spring?	Czy już wiosna?
+No.	Nie.
+Then I am early. Put the snow back, please. There was a warm bit behind my knees.	No to jestem za wcześnie. Zasyp mnie z powrotem, proszę. Za kolanami było mi tak ciepło.
+He put the snow back. It was thanked for, from underneath, in a very deep voice.	Zasypał go z powrotem. Podziękowano mu za to spod spodu, bardzo głębokim głosem.
+Let me help you out.	Pomogę ci wyjść.
+Out? I have only just got in. Do you know how long it takes to find a hole that fits?	Wyjść? Dopiero co wszedłem. Wiesz, jak długo szuka się dziury, która pasuje?
+No. I have never been asked to stay in one that I liked.	Nie. Nigdy nie proszono mnie, żebym został w takiej, którą lubię.
+Then you should look for a better hole, friend.	No to powinieneś poszukać lepszej dziury, przyjacielu.
+The hunter had seen him long before, and had put down the bow, and was making tea.	Łowca zobaczył go dużo wcześniej, odłożył łuk i parzył herbatę.
+You stepped around the nest. Back there, by the ditch. In the dark, with those feet. So I thought: tea.	Obszedłeś gniazdo. Tam, przy rowie. Po ciemku, z takimi stopami. No to pomyślałem: herbata.
+Did you sell a hide to the dwarves, once?	Sprzedałeś kiedyś skórę krasnoludom?
+Paid in full, no blood owed. You have seen it? Good. The beast was old, and I sat with it. I told it what it would become. I had no idea, of course. I said: something that people will stand still for.	Zapłacono w całości, krwi nikt nie jest winien. Widziałeś ją? Dobrze. Zwierzę było stare, siedziałem przy nim. Mówiłem mu, czym się stanie. Nie miałem pojęcia, rzecz jasna. Powiedziałem: czymś, przy czym ludzie przystają.
+It is good tea.	Dobra herbata.
+It is terrible tea. But you are polite. The army never was. They used to say: it is wet.	Okropna herbata. Ale jesteś grzeczny. Wojsko nigdy nie było. Mówili: mokra.
+One could hear the ballad singer from a great distance, and wished that it were greater.	Śpiewaka ballad słychać było z wielkiej odległości i żałowało się, że nie z większej.
+The fearsome beast with eyes of flame! Hm. Flame. Shame. Name. You, sir. What rhymes with green?	Straszliwa bestia, w oczach płomienie! Hm. Płomienie. Cienie. Kamienie. Pan pozwoli. Co się rymuje z: zielony?
+Seen.	Zobaczony.
+Seen! The beast that nobody had ever... seen. Oh. That makes it a different song.	Zobaczony! Bestia, której nikt nigdy naprawdę nie... zobaczył. Och. To już inna pieśń.
+Yes.	Tak.
+It is a better one. Blast. I will have to start again from the beginning.	Jest lepsza. A niech to. Będę musiał zacząć od początku.
+Who is the beast?	Kim jest ta bestia?
+Well. It is generally... that is, in the tradition... I have never met one. Are they nice?	No cóż. Zazwyczaj... to znaczy, tradycyjnie... Nigdy żadnej nie spotkałem. Są miłe?
+Some of them step around nests.	Niektóre omijają gniazda.
+Nothing rhymes with green.	Z zielonym nic się nie rymuje.
+You are no help at all. Good evening!	Żadnego z pana pożytku. Dobrego wieczoru!
+He was filling in a grave, which was unusual only because there was nobody in it.	Zasypywał grób, co było niezwykłe tylko dlatego, że nikogo w nim nie było.
+Dug it for a fellow in the marsh. Boots on, bone in his hand. Went to fetch him yesterday, and he says: no need, thank you, somebody has asked me nicely.	Wykopałem dla jednego z bagna. W butach, z kością w garści. Poszedłem wczoraj po niego, a on: nie trzeba, dziękuję, ktoś mnie ładnie poprosił.
+It was me.	To byłem ja.
+Ah. Then you owe me for the digging.	A. To jesteś mi winien za kopanie.
+How much?	Ile?
+Hold the lamp. ... That will do. Most people never hold the lamp.	Potrzymaj lampę. ... Wystarczy. Mało kto potrzyma lampę.
+Will you miss the work?	Będzie ci brakowało tej pracy?
+I hope so. I hope that I get to be bored to tears.	Mam nadzieję. Mam nadzieję, że będę się nudził jak mops.
+Two brothers were standing on the road with one boat, pulling it in opposite directions.	Na drodze stali dwaj bracia z jedną łodzią i ciągnęli ją w przeciwne strony.
+He says east! There are taxes in the east! Tell him! No, tell HIM! There is nothing in the west at all!	On mówi, że na wschód! Na wschodzie są podatki! Powiedz mu! Nie, JEMU powiedz! Na zachodzie nie ma zupełnie nic!
+Nothing is a good beginning.	Nic to dobry początek.
+Ha! You see? ... Wait. Which one of us was he agreeing with?	Ha! Widzisz? ... Zaraz. Któremu z nas on przyznał rację?
+They were still arguing when they passed out of hearing. But the boat was moving, and it was moving west.	Kłócili się jeszcze, gdy przestało ich być słychać. Ale łódź się ruszała, i to na zachód.
+You are both right. Cut the boat in half.	Obaj macie rację. Przetnijcie łódź na pół.
+... He is worse than you are. Pick up your end.	... On jest gorszy od ciebie. Bierz swój koniec.
