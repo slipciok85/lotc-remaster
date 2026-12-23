@@ -24,8 +24,8 @@ chapter yard 54 "Greywater"
 
 scene ford "Reedwater Ford"
  bg ford
- walk 20,470 60,345 330,318 700,330 840,360 840,470
- scale 470:100 320:62
+ walk 20,470 40,306 330,296 700,300 840,318 840,470
+ scale 470:100 300:58
  start 640,430
  light -500,-300,.9,2600,ffe2a0
  fx rays,leaves
@@ -34,14 +34,14 @@ scene ford "Reedwater Ford"
  npc tobin 560,384 168 "Tobin" 500,410 if camp_tobin&!tobin_along
  npc tobin 560,384 168 "Tobin" 500,410 if tobin_along
  npc grask 700,392 158 "Old Grask" 640,420 if grask_told
- light 455,398,.9,240,ff9a40,1 if camp_fire
- hot cart 60,10,262,112 300,372 "Broken cart" use
- hot wheel 88,114,200,236 250,400 "Sunken wheel" use
- hot reeds 640,30,854,215 690,380 "Tall reeds" take
- hot branch 378,185,490,254 430,372 "Fallen branch" take ifnot got_branch
+ light 455,402,.9,240,ff9a40,1 if camp_fire
+ hot cart 0,184,156,272 170,330 "Broken cart" use
+ hot wheel 80,220,122,264 150,335 "Sunken wheel" use
+ hot reeds 620,165,854,284 690,340 "Tall reeds" take
+ hot branch 296,240,366,284 330,330 "Fallen branch" take ifnot got_branch
  exit hut 0,300,40,470 60,430 "Smoke among the trees" hut if ford_done
  bead 1 632,300
- npc campfire 455,412 84 "" 0,0 if camp_fire
+ npc campfire 455,412 66 "" 0,0 if camp_fire
  on enter
   ifnot met_orsha
    card "The Reedhand"
@@ -240,20 +240,20 @@ end
 
 scene hut "Charcoal Burner's Hut"
  bg hut
- walk 90,470 150,365 720,365 800,470
- scale 470:112 360:84
+ walk 90,470 150,320 740,320 800,470
+ scale 470:112 320:74
  start 200,440
- light 735,162,1,260,ffb050
- light 203,186,.7,220,ff5020,2
+ light 723,222,1,260,ffb050
+ light 205,240,.7,220,ff5020,2
  room 1
  amb .1 0 .6 0
  npc tobin 610,392 205 "Tobin" 500,410
- hot stove 160,55,292,280 230,400 "Iron stove" use
- hot wheelc 777,100,850,186 720,410 "Brass cipher wheel" use
- hot rug 320,286,720,322 480,400 "Rug" use
- hot shutter 383,40,580,193 480,390 "Shuttered window" use
- exit ford 0,30,130,305 120,440 "Back to the ford" ford
- bead 2 505,275
+ hot stove 160,178,262,296 230,345 "Iron stove" use
+ hot wheelc 756,188,804,248 720,365 "Brass cipher wheel" use
+ hot rug 314,294,702,328 480,365 "Rug" use
+ hot shutter 366,106,512,230 440,345 "Shuttered window" use
+ exit ford 14,70,116,316 140,360 "Back to the ford" ford
+ bead 2 560,304
  on enter
   ifnot met_tobin
    say tobin "Please! I am unarmed! I have ink. That is all I have. Ink and a very bad cough."
@@ -365,19 +365,19 @@ end
 
 scene kiln "Grask's Kiln Yard"
  bg kiln
- walk 30,470 90,350 760,345 830,470
- scale 470:104 345:74
+ walk 30,470 70,312 790,312 830,470
+ scale 470:104 312:62
  start 720,430
  light -400,-150,.9,2200,ffb070
- light 98,240,.8,200,ff7020,1
+ light 112,257,.8,200,ff7020,1
  fx dust,ember
  amb .5 0 .3 0
  npc grask 610,372 180 "Old Grask" 520,400
- hot kilndoor 10,60,245,285 190,395 "Kiln" use
- hot jars 300,138,560,244 430,390 "Five clay jars" use
- hot chimes 665,30,748,170 700,400 "Bone chimes" use
+ hot kilndoor 40,120,226,288 190,335 "Kiln" use
+ hot jars 344,216,542,288 430,340 "Five clay jars" use
+ hot chimes 628,116,698,226 660,340 "Bone chimes" use
  exit fence 780,230,854,470 800,430 "Tracks to the camp" fence if kiln_done
- bead 3 262,206
+ bead 3 256,276
  on enter
   ifnot met_grask
    card "The Man Who Listens to Clay"
@@ -465,16 +465,16 @@ end
 
 scene fence "The Fence of Greywater"
  bg fence
- walk 20,470 40,372 820,372 840,470
- scale 470:100 370:76
+ walk 20,470 30,306 830,306 840,470
+ scale 470:100 306:60
  start 80,430
- light 700,42,1,300,ffc060
+ light 698,45,1,300,ffc060
  light -300,-300,.5,1800,90b0e0
  fx fog
  amb .5 .5 0 .1
- hot tower 600,10,785,150 620,400 "Watchtower" use
- hot gap 452,105,512,318 482,392 "Gap in the fence" use
- hot hay 0,160,232,310 180,400 "Hay cart" use
+ hot tower 608,0,788,170 640,345 "Watchtower" use
+ hot gap 402,128,452,290 428,335 "Gap in the fence" use
+ hot hay 28,216,150,286 150,335 "Hay cart" use
  exit kiln 0,330,30,470 40,430 "Back to the kiln" kiln
  bead 4 806,348
  npc tobin 150,440 176 "Tobin" 230,440 if tobin_along
@@ -565,17 +565,17 @@ end
 
 scene hollow "Drummers' Hollow"
  bg hollow
- walk 30,470 90,365 770,365 830,470
- scale 470:100 362:74
+ walk 30,470 60,326 790,326 830,470
+ scale 470:100 326:64
  start 740,430
- light 38,190,.9,260,ff9a40,1
+ light 45,246,.9,260,ff9a40,1
  light 900,-300,.7,2400,c8d0ff
  fx snow
  amb .8 0 .1 0
- hot brazier 0,145,78,238 120,400 "Brazier" use
- hot mirrors 275,168,560,310 430,390 "Bronze mirrors" use
- hot drums 100,34,660,165 430,390 "Frozen drums" use
- exit shrine 735,40,810,318 768,400 "Crack in the ice" shrine if hollow_done
+ hot brazier 18,218,78,300 120,350 "Brazier" use
+ hot mirrors 304,236,518,316 410,350 "Bronze mirrors" use
+ hot drums 194,128,594,234 410,350 "Frozen drums" use
+ exit shrine 728,60,784,318 755,350 "Crack in the ice" shrine if hollow_done
  bead 5 690,330
  npc tobin 600,440 172 "Tobin" 520,440 if tobin_along
  on enter
@@ -724,7 +724,7 @@ end
 scene toll "The Abandoned Toll"
  bg toll
  walk 30,470 80,365 780,365 830,470
- scale 470:98 362:72
+ scale 470:112 362:86
  start 90,430
  light 430,110,.9,420,ffb060
  room 3
@@ -735,7 +735,7 @@ scene toll "The Abandoned Toll"
  hot gate 695,110,838,300 740,400 "Portcullis" use
  exit archive 700,304,854,470 790,430 "Through the gate" archive if toll_done
  bead 7 246,336
- npc tobin 640,440 172 "Tobin" 560,440 if tobin_along
+ npc tobin 640,440 196 "Tobin" 560,440 if tobin_along
  on enter
   ifnot toll_seen
    card "What the Dwarves Wrote Down"
@@ -1074,18 +1074,18 @@ end
 
 scene shore "The Black Shore"
  bg shore
- walk 40,470 110,368 700,368 800,470
- scale 470:100 366:74
+ walk 40,470 60,292 760,300 800,470
+ scale 470:100 296:58
  start 690,430
- light 525,222,.9,260,ff9040
+ light 450,238,.9,260,ff9040
  light -300,-100,.7,1800,ff6040
  fx ember
  amb .8 0 .4 .8
- water 568,194,854,194,854,290,800,286,700,280,600,256,568,236
+ water 330,196,854,196,854,278,780,272,660,262,560,248,480,232,380,208
  npc nizzle 330,384 128 "Nizzle" 440,410
- hot wreck 20,20,380,250 230,400 "Broken ship" use
- hot table 403,235,567,320 480,400 "Crate with a torn map" use
- hot sea 600,180,854,290 680,400 "Open sea" use
+ hot wreck 40,15,366,242 230,330 "Broken ship" use
+ hot table 402,226,470,270 440,320 "Crate with a torn map" use
+ hot sea 560,190,854,278 680,340 "Open sea" use
  bead 10 612,352
  npc tobin 560,440 172 "Tobin" 480,440 if tobin_along
  on enter
