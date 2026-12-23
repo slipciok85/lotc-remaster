@@ -11,6 +11,8 @@ int sceneGround(int lib); // what the hero walks on: 0 stone, 1 grass, 2 gravel,
 struct ScenePlace{float birds,crickets,rumble,camp;}; ScenePlace scenePlace(int lib);
 struct SceneLight{int lib,x,y;float power;int radius;float rgb[3];int fire;};
 int sceneLights(int lib,const SceneLight**out); // at most 4
+// The ground of a place, outlined by hand in world pixels: shadows lie only here. add 1 ground, 0 a thing standing on it.
+struct SceneFloor{int lib,add;std::vector<int> poly;}; const std::vector<SceneFloor>&sceneFloor(); bool sceneClimb(int lib); // whether shadows climb what rises behind the ground (a wall), or end there (a cliff, the sky)
 const std::vector<int>&sceneWall(int lib); bool sceneSteps(int lib,float*six);
 
 // Parts of a picture that lie in front (they pass by faster when the camera moves) or that the wind moves. Marked by hand, in world pixels.
