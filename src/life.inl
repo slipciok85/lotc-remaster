@@ -22,5 +22,5 @@ void life(){ const float dt=(float)std::clamp(T-lifeT,0.,.1);lifeT=T;if(!o.fx||!
   // moths: only by small warm lights, never over lava
   auto moth=[&](float lx,float ly,int seed){for(int i=0;i<3;i++){float p=seed*1.7f+i*2.1f,t=(float)T,r=16+8*sinf(t*.7f+p),X=lx+cosf(t*(1.9f+i*.4f)+p)*r+sinf(t*7+p)*3,Y=ly-10+sinf(t*(2.6f-i*.3f)+p*1.3f)*r*.6f+cosf(t*9+p)*2;if(person(X,Y))continue;int w=(int)fmodf(t*14+p,3);float sz=(5.5f+i*.7f)*k,x,y;toUi(X,Y,x,y);g.glow(x,y,sz*.9f,0xffd9a030);g.imageUV(150,x-sz/2,y-sz/2,sz,sz,(w*24+.5f)/192.f,.02f,(w*24+23.5f)/192.f,.98f,0xe8cfa0d0);}};
   if(plusOn){int i=0;for(auto l:pLights())if(l->rgb[0]>l->rgb[2]*1.5f&&l->radius<=420)moth((float)l->x,(float)l->y,++i);}
-  else if(!(curFx().flags&(FX_HEAT|FX_SNOW))){const SceneLight*L[4];int n=sceneLights(pg,L);for(int i=0;i<n;i++)if(L[i]->rgb[0]>L[i]->rgb[2]*1.5f&&L[i]->radius<=360&&L[i]->x>-100)moth((float)L[i]->x,(float)L[i]->y,i+1);}
+  else if(e->bright>70&&pg!=52&&pg!=56&&!(curFx().flags&(FX_HEAT|FX_SNOW))){ /* none over the gold of the dragon, none in the dark between two places */const SceneLight*L[4];int n=sceneLights(pg,L);for(int i=0;i<n;i++)if(L[i]->rgb[0]>L[i]->rgb[2]*1.5f&&L[i]->radius<=360&&L[i]->x>-100)moth((float)L[i]->x,(float)L[i]->y,i+1);}
 }
