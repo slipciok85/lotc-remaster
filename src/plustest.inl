@@ -1,6 +1,6 @@
 // Plays New Game+ by itself for the automatic test: walks to everything, talks to everybody, solves every puzzle with real clicks.
 void tRun(float s){for(float t=0;t<s;t+=.05f)step(.05);}
-void tAt(float x,float y){mxu=x;myu=y;}
+void tAt(float x,float y){if(puz.on)puzTo(x,y,mxu,myu);else{mxu=x;myu=y;}}
 void tDrag(int a,int b){auto C=[&](int i,float&X,float&Y){float x,y,w,h;if(puz.id=="jars")jarBox(i,x,y,w,h),Y=700;else if(puz.id=="tomes")bookBox(i,x,y,w,h),Y=y+h/2;else tileBox(i,x,y,w,h),Y=y+h/2;X=x+w/2;};float x,y;C(a,x,y);tAt(x,y);plusClick(1,true);C(b,x,y);tAt(x,y);plusClick(1,false);}
 bool puzSolve(){ S id=puz.id;float C=pcx();for(int g_=0;g_<4000&&puz.on&&!puz.won;g_++){ if(id=="cipher"){for(int i=0;i<3;i++)while(puz.v[i]!=i+1){float R,s;ringBox(i,R,s);tAt(C-R*.98f,570+R*.2f);plusClick(1,true);}tRun(.8f);}
     else if(id=="jars"||id=="tomes"||id=="map"){if(id=="map"&&puz.hd)for(int i=0;i<9;i++)if(puz.w[puz.v[i]])for(int k=0;k<2;k++)tDrag(i,i);for(int i=0;i<(int)puz.v.size();i++)for(int j=0;j<(int)puz.v.size();j++)if(puz.v[j]==i&&i!=j){tDrag(j,i);break;}tRun(.6f);}

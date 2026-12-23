@@ -11,3 +11,4 @@ std::vector<u8> paintPanels(const std::vector<u8>&px,int w,int h,const u8 pal[25
 u64 sceneKey(const std::vector<u8>&px,int w,int h);
 const PanelMap*storedPanel(u64 key,int side);
 void readPlans(const u8*p,u32 n,const std::function<void(int lib,int side,u64 key,PanelMap&)>&f);
+std::vector<u8> sheetSides(const std::vector<u8>&px,int w,int h,int margin); // the same layout: the plain ground beside a sheet goes on
