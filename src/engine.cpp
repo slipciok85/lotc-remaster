@@ -35,7 +35,7 @@ void Engine::unloadLib(int id){
   for(auto e=events.begin();e!=events.end();){auto&v=e->second;v.erase(std::remove_if(v.begin(),v.end(),[&](const EvDef&d){return d.lib==id;}),v.end()); if(v.empty())e=events.erase(e);else ++e;}
   for(auto&t:timers)if(t.script&&!res(T_SCRP,t.script))t.count=t.script=0;
   send(4,{id}); }
-void Engine::pumpQueue(){ int guard=0; while(!libQueue.empty()&&guard++<500){u32 v=libQueue.front();libQueue.pop_front(); if(v>>16)loadLib(v&0xffff);else unloadLib(v&0xffff);} }
+void Engine::pumpQueue(){ int guard=0; while(!libQueue.empty()&&guard++<500){u32 v=libQueue.front();libQueue.pop_front(); if(v>>16){int id=v&0xffff;if(hasLib(id))send(3,{id}); /* already there: whoever asked waits for the answer all the same */ else loadLib(id);}else unloadLib(v&0xffff);} }
 s32 Engine::dispatchEvent(int id,s32*a,int n,bool&h){ auto i=events.find(id); if(i==events.end()||i->second.empty())return 0; EvDef e=i->second.back(); int s=0; if(e.map.empty())return 0;
   if(e.flags.empty())s=e.map[0].first; else { int def=0;bool f=false; for(auto&m:e.map){ if(n>0&&m.second==a[0]){s=m.first;f=true;break;} if(m.second==0)def=m.first; } if(!f)s=def; }
   if(!s)return 0; std::vector<s32> v(a,a+n); v.resize(std::max<size_t>(n,e.flags.size())); for(size_t k=0;k<e.flags.size();k++)if((e.flags[k]&0x40)&&(u32)v[k]>=ABSP)v[k]-=ABSP; h=true; return callScript(s,v.data(),(int)v.size()); }
@@ -64,9 +64,9 @@ void Engine::setPalette(const u8*rgb,int f,int n,int b){ if(b==-1)b=bright; brig
 // A close-up whose opening animation never made it into the game files would wait for its end for ever: give the pointer back instead.
 // Others were left out as well, and the story waits for them. A stand-in without pictures says what they would have said:
 // 101 the hero is in the animation, 103 the thing is his now, 102 the hero stands there again.
-static const u8*standIn(int page,int id){ static const int L[][2]={{6,1537}};/* taking the poster off the tree */ static const u16 F[12]={101,0,0,103,0,0,0,102,0,0,0,0};static u8 d[24];for(int i=0;i<12;i++){d[i*2]=(u8)F[i];d[i*2+1]=(u8)(F[i]>>8);}
-  for(auto&q:L)if(q[0]==page&&q[1]==id)return d;return nullptr; }
-int Engine::startAnim(int id,int x,int y,int z,u32 o){ if(!id)return 1; u32 k=((id^o)&0xffff)^o; stopAnim(k); std::shared_ptr<Lib> l; Blob b=res(T_ANIM,id,&l); if(!b||b.n<12){if(!unknown[-id]++)L("missing animation %d",id);if(auto d=o?nullptr:standIn(pageLib(),id)){Anim a;a.id=k;a.alias=0;a.x=x;a.y=y;a.z=z;a.total=a.rem=12;a.tr.push_back({1,0,0,0,0,0,0});a.base=a.p=d;a.end=d+24;anims.push_back(std::move(a));send(1,{(s32)k,0});return 1;}if(pageLib()>=100){lost=id;if(!cursorShown)send(35008,{});}return 0;}
+// The scripts leave the number of the thing at 1472 before he reaches for it.
+static const u8*standIn(){ static const u16 F[12]={101,0,0,103,0,0,0,102,0,0,0,0};static u8 d[24];for(int i=0;i<12;i++){d[i*2]=(u8)F[i];d[i*2+1]=(u8)(F[i]>>8);}return d; }
+int Engine::startAnim(int id,int x,int y,int z,u32 o){ if(!id)return 1; u32 k=((id^o)&0xffff)^o; stopAnim(k); std::shared_ptr<Lib> l; Blob b=res(T_ANIM,id,&l); if(!b||b.n<12){if(!unknown[-id]++)L("missing animation %d",id);s32 thing=0;memcpy(&thing,&mem[1472],4);if(pageLib()<100)gap=id;if(!o&&pageLib()<100&&thing>0){const u8*d=standIn();Anim a;a.id=k;a.alias=0;a.x=x;a.y=y;a.z=z;a.total=a.rem=12;a.tr.push_back({1,0,0,0,0,0,0});a.base=a.p=d;a.end=d+24;anims.push_back(std::move(a));send(1,{(s32)k,0});return 1;}if(pageLib()>=100){lost=id;if(!cursorShown)send(35008,{});}return 0;}
   Anim a;a.lib=l;a.id=k;a.alias=o;a.x=x;a.y=y;a.z=z; u32 n=rd32(b.p); a.total=a.rem=(int)rd32(b.p+4)+1; if(n>64||12+n*6>b.n)return 0;
   for(u32 i=0;i<n;i++){const u8*q=b.p+12+i*6;a.tr.push_back({rd16(q),rd16(q+2),rd16(q+4),0,0,0,0});} a.p=b.p+12+n*6;a.base=b.p;a.end=b.p+b.n; anims.push_back(std::move(a)); send(1,{(s32)k,o!=0}); return 1; }
 bool Engine::stopAnim(u32 id){ bool r=false; for(auto&a:anims)if(!id||((id>>16)==(a.id>>16)&&(!(id&0xffff)||(id&0xffff)==(a.id&0xffff)||(id&0xffff)==(a.alias&0xffff)))){a.rem=0;r=true;for(auto&t:a.tr)if(t.type==2&&t.cur&&host.stopSound){host.stopSound(t.cur,0);}} return r; }
