@@ -31,10 +31,10 @@ scene ford "Reedwater Ford"
  fx rays,leaves
  amb .35 0 0 .5
  npc orsha 226,378 171 "Orsha" 318,396
- npc tobin 532,384 170 "Tobin" 476,410 if camp_tobin
+ npc tobin 532,384 170 "Tobin" 456,410 if camp_tobin
  npc grask 784,404 175 "Old Grask" 706,424 if grask_told
  light 455,402,.9,240,ff9a40,1 if camp_fire
- hot cart 0,184,156,272 170,330 "Broken cart" use
+ hot cart 0,184,156,272 156,330 "Broken cart" use
  hot wheel 80,220,122,264 150,335 "Sunken wheel" use
  hot reeds 620,165,790,284 676,340 "Tall reeds" take
  hot branch 296,240,366,284 330,330 "Fallen branch" take ifnot got_branch
@@ -373,7 +373,7 @@ scene kiln "Grask's Kiln Yard"
  npc grask 610,372 169 "Old Grask" 520,400
  hot kilndoor 40,120,226,288 190,335 "Kiln" use
  hot jars 344,216,542,288 430,340 "Five clay jars" use
- hot chimes 628,116,698,226 660,340 "Bone chimes" use
+ hot chimes 628,116,698,226 682,340 "Bone chimes" use
  exit fence 780,230,854,470 800,430 "Tracks to the camp" fence if kiln_done
  bead 3 256,276
  on enter
@@ -1101,14 +1101,14 @@ scene yard "Greywater, Before Dawn"
  bg yard
  walk 30,470 60,288 780,288 830,470
  scale 470:100 288:56
- start 110,430
+ start 70,440
  light 430,-150,.7,900,ffb0c0
  light 119,70,.8,240,ffb050
  light 795,130,.8,240,ffb050
  fx fog
  amb .4 .2 .1 0
- npc orsha 260,392 183 "Orsha" 350,410
- npc tobin 160,384 171 "Tobin" 240,420 if tobin_ally
+ npc orsha 300,392 183 "Orsha" 392,410
+ npc tobin 150,384 171 "Tobin" 226,420 if tobin_ally
  npc holt 640,380 180 "Warden Holt" 540,410 if holt_here
  hot platform 293,212,524,252 430,312 "Wooden platform" use
  hot barracks 595,70,854,255 700,312 "Barracks" use
@@ -1259,7 +1259,7 @@ scene cliff "The Western Cliff"
  npc orsha 470,382 176 "Orsha" 380,400
  npc tobin 620,372 163 "Tobin" 540,400 if tobin_ally
  hot fire 225,170,330,247 300,400 "Small fire" use
- hot sea 560,155,854,290 680,390 "The sea" use
+ hot sea 560,155,854,290 694,390 "The sea" use
  bead 12 214,338
  light 278,212,.8,220,ff9a40,1
  npc campfire 278,248 112 "" 0,0
@@ -1503,14 +1503,14 @@ trace 42 262,286 18 marsh_done "An old lamp" "It is not green, it does not dance
 trace 47 560,352 22 rock_given "The ugliest rock" "He has made a copy of it, out of tar. It is worse. I did not think that this was possible."
 trace 47 560,352 10 nizzle_well "Painted board" "It says: NIZZLE'S WELL. Below that, smaller: water not included, position not final."
 trace 49 330,430 10 shore_done "A piece of a chart" "It has been chewed on one side. On the other somebody has written: if found, please throw it at the seagull."
-trace 54 412,448 8 yard_done "The last list" "Three hundred and twelve, every number crossed out. At the bottom, in a child's letters: and one goat."
+trace 54 296,450 8 yard_done "The last list" "Three hundred and twelve, every number crossed out. At the bottom, in a child's letters: and one goat."
 trace 55 250,436 1 yard_done "A ring of reeds" "It is as big as a drum hoop, and it hangs on the chain of the gate. They came past here in the night. The guards must have heard them. The guards must have decided not to."
 
 # More people on the main road.
 visit 21 grask 462,448 238 kiln_done "Old Grask" "Do not mind me. I am here to complain about a jug. Three axes on the wall and nobody in this place owns a jug that stands up straight." "You breathe differently in here. As if the walls had ears. They do. I made them. Ha! No. But you looked."
 visit 34 brunna 196,456 180 archive_done "Brunna" "I am not here. I am at home with a cold. If my brother asks, you have seen a very short bookshelf." "I came to see whether you would keep your word about the door. You closed it. I have written it down."
-visit 42 keeper 160,438 179 marsh_done "The Ferrywoman" "I tried the road today. It does not float, but one gets used to it." "Somebody small has been telling me stories about you, dear. She says that you ask people for their names. Go on doing that."
-visit 54 tobin 372,440 195 tobin_ally "Tobin" "I counted the windows. Force of habit. Sixty-two. In one of them somebody is awake, and is walking up and down." "I used to be afraid of this place. I still am. But now I am afraid of it from the outside."
+visit 42 keeper 140,438 179 marsh_done "The Ferrywoman" "I tried the road today. It does not float, but one gets used to it." "Somebody small has been telling me stories about you, dear. She says that you ask people for their names. Go on doing that."
+visit 54 tobin 335,440 195 tobin_ally "Tobin" "I counted the windows. Force of habit. Sixty-two. In one of them somebody is awake, and is walking up and down." "I used to be afraid of this place. I still am. But now I am afraid of it from the outside."
 
 # Meetings on the road between two cairns.
 scene road "The Road"
