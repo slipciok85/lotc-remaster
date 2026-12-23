@@ -1,4 +1,8 @@
 // Message bus, stage, animation player and library management.
+#include <cstdlib>
+#ifdef __GLIBC__
+#include <malloc.h>
+#endif
 #include "engine.h"
 #include <cmath>
 #include <ctime>
@@ -13,13 +17,19 @@ bool Engine::init(const std::string&r,const std::string&saves,std::string&err){
   fps=std::clamp(num("fps",8),1,60); mem.assign(num("scriptmem",65536)+32768,0); sp=bp=(int)mem.size(); str.clear();str.push_back(nullptr); rng=getenv("SEED")?(u32)atoi(getenv("SEED")):(u32)time(nullptr);
   if(!loadLib(num("startup",99))){err="The start-up library (warcr099.rsc) could not be loaded.";return false;} return true; }
 Blob Engine::res(u32 t,int id,std::shared_ptr<Lib>*o){ if(!(id&0xffff))return {}; for(auto&l:libs){Blob b=l->get(t,id); if(b){if(o)*o=l;return b;}} return {}; }
-BitmapP Engine::bitmap(int id){ static std::map<const u8*,std::weak_ptr<Bitmap>> wc; static std::list<std::pair<const u8*,BitmapP>> lru; Blob b=res(T_BMAP,id); if(!b)return nullptr;
+static std::map<const u8*,std::weak_ptr<Bitmap>> wc; static std::list<std::pair<const u8*,BitmapP>> lru; // unpacked pictures, known by their place in the library
+BitmapP Engine::bitmap(int id){ Blob b=res(T_BMAP,id); if(!b)return nullptr;
   auto i=wc.find(b.p); if(i!=wc.end())if(auto s=i->second.lock())return s; auto r=decodeBitmap(b); if(r){wc[b.p]=r;lru.push_front({b.p,r}); if(lru.size()>400)lru.pop_back(); if(wc.size()>20000)wc.clear();} return r; }
 bool Engine::hasLib(int id)const{for(auto&l:libs)if(l->id==id)return true;return false;}
 int Engine::pageLib()const{ for(auto&l:libs) if(l->id!=99&&(l->id<200||l->id>=300)&&l->id!=92) return l->id; return 0; }
 bool Engine::loadLib(int id,bool quiet){
   if(hasLib(id))return true; std::shared_ptr<Lib> l; auto c=cache.find(id); if(c!=cache.end())l=c->second; else { auto&m=ini["libs"];auto i=m.find(std::to_string(id)); if(i==m.end()){L("library %d is not listed",id);return false;}
-    std::string p=findNoCase(root,i->second); l=std::make_shared<Lib>(); if(p.empty()||!l->load(p,id)){L("library %d is missing",id);return false;} cache[id]=l; size_t tot=0; for(auto&k:cache)tot+=k.second->data.size(); if(tot>(160u<<20))for(auto k=cache.begin();k!=cache.end();)if(!hasLib(k->first)&&k->first!=id)k=cache.erase(k);else ++k; }
+    std::string p=findNoCase(root,i->second); l=std::make_shared<Lib>(); if(p.empty()||!l->load(p,id)){L("library %d is missing",id);return false;} cache[id]=l; size_t tot=0; for(auto&k:cache)tot+=k.second->data.size(); if(tot>(96u<<20)){for(auto k=cache.begin();k!=cache.end();)if(!hasLib(k->first)&&k->first!=id)k=cache.erase(k);else ++k;
+      wc.clear();lru.clear(); /* the places are free for other libraries now: nothing may remember them */
+#ifdef __GLIBC__
+      malloc_trim(0);
+#endif
+    } }
   libs.push_front(l); L("+lib %d",id);
   for(auto&t:l->types)for(auto&r:t.second){ const u8*p=r.second.p;u32 n=r.second.n;
     if(t.first==T_VARI&&n>=12&&rd32(p+4)==8){ int k=rd32(p+8); for(int i=0;i<k&&12u+i*4+4<=n;i++){u32 a=rd32(p+12+i*4); if(a+4<=mem.size()){s32*h=(s32*)&mem[a]; if(!*h)*h=newStr();else if(*h>0&&*h<(int)str.size()&&str[*h])str[*h]->ref++;}} }

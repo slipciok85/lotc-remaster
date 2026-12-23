@@ -1441,7 +1441,7 @@ thought 57 "So many people in one room. And all of them waiting for somebody els
 # New friends who turn up on the main road, once their own story allows it.
 visit 15 orsha 388,344 174 ford_done "Orsha" "You did not see me. I am buying rope. If anybody asks, I am a very ugly horse." "Keep going. You are doing well. Do not let it make you proud."
 visit 33 tobin 530,436 237 tobin_ally "Tobin" "The dwarves let me copy a page. They charged me for the ink. My own ink." "I wrote down that I met you here. Then I crossed it out. Some things should not be in a book."
-visit 47 nizzle 560,300 106 shore_done "Nizzle" "Do not touch the ship. It is only holding on because it respects me." "If you see a seagull, tell it that I have a lawyer now."
+visit 47 nizzle 800,322 106 shore_done "Nizzle" "Do not touch the ship. It is only holding on because it respects me." "If you see a seagull, tell it that I have a lawyer now."
 visit 55 orsha 196,420 226 yard_done "Orsha" "The road west is clear. Go on. We can hear the drum from here."
 
 # Told between the chapters, over painted pictures (film_1 to film_7).
@@ -1490,7 +1490,7 @@ trace 12 400,418 10 ford_done "A bill" "Black ale, forty barrels, to be paid by 
 trace 15 338,348 1 ford_done "Reed rope" "The rope of the well was rotten. This one is new, and woven out of river reeds. She did buy rope, then. And she left some."
 trace 18 205,408 8 tobin_ally "Folded page" "Tobin's hand. It says: forty orcs, forty names, see other side. On the other side there are eleven names, and then: I am asking. It takes time."
 trace 18 205,408 8 hut_done "Folded page" "A page out of the ledger. Somebody has crossed out the numbers and has not known what to write instead."
-trace 19 560,396 3 ford_done "An empty cup" "Black at the bottom. The last drops ran into the grass, and there is no grass there any more. And they call it a present."
+trace 19 500,414 3 ford_done "An empty cup" "Black at the bottom. The last drops ran into the grass, and there is no grass there any more. And they call it a present."
 trace 21 470,455 3 kiln_done "Small clay bowl" "It is still warm. There is a thumbprint under the rim, where a blind man would hold it to find out whether it is round."
 trace 24 330,440 11 hollow_done "Drum beat in the ice" "When I put my hand on the ice I can feel it. One, two, three, four. It has been going on since I left."
 trace 29 470,398 6 promise "A strand of cord" "The same cord. It lies on the snow, and the snow does not cover it. I think that I am being reminded."
@@ -1500,8 +1500,8 @@ trace 34 262,448 8 archive_done "A receipt" "Received from an orc: one correct a
 trace 41 228,342 3 ford_done "Three cups" "Three cups, far away from the fire. Two were poured out on the ground. One was emptied, and it is black at the bottom. Nobody took him in a fight. He had a drink with two people whom he trusted."
 trace 42 262,286 18 linnet "A small lamp" "It hangs too low for a grown woman to have put it there. It is lit. I will leave it lit."
 trace 42 262,286 18 marsh_done "An old lamp" "It is not green, it does not dance, and it hangs low. I have learned to read lamps. My teachers would be surprised."
-trace 47 560,352 22 rock_given "The ugliest rock" "He has made a copy of it, out of tar. It is worse. I did not think that this was possible."
-trace 47 560,352 10 nizzle_well "Painted board" "It says: NIZZLE'S WELL. Below that, smaller: water not included, position not final."
+trace 47 632,378 22 rock_given "The ugliest rock" "He has made a copy of it, out of tar. It is worse. I did not think that this was possible."
+trace 47 632,378 10 nizzle_well "Painted board" "It says: NIZZLE'S WELL. Below that, smaller: water not included, position not final."
 trace 49 330,430 10 shore_done "A piece of a chart" "It has been chewed on one side. On the other somebody has written: if found, please throw it at the seagull."
 trace 54 296,450 8 yard_done "The last list" "Three hundred and twelve, every number crossed out. At the bottom, in a child's letters: and one goat."
 trace 55 250,436 1 yard_done "A ring of reeds" "It is as big as a drum hoop, and it hangs on the chain of the gate. They came past here in the night. The guards must have heard them. The guards must have decided not to."

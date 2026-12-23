@@ -16,6 +16,8 @@ struct Hd{
   void all(const std::string&root,const std::vector<std::string>&files);         // the rest of the game, in the background
   bool libReady(const Lib*l); float progress(); float sceneProgress();
   bool get(Bitmap&b,const u8 pal[256][3],std::vector<u8>&rgba,int&w,int&h);      // RGBA at HDS times the size
+  // The big pictures of a place are unpacked ahead of time on another thread, so that a large animation does not stutter when it first plays.
+  struct Warm{std::vector<u8> R;int w=0,h=0;u64 pal=0;}; std::map<u64,Warm> warm; std::vector<std::shared_ptr<Lib>> warmLibs; std::array<u8,768> warmPal{}; std::atomic<int> warmGen{0}; std::mutex wm; std::condition_variable wcv; void warmer(); bool takeWarm(u64 key,const u8 pal[256][3],std::vector<u8>&R,int&w,int&h);
   void pause(bool p){paused=p;} bool waiting(){std::lock_guard<std::mutex> g(m);return !hi.empty();}
   void show(const std::vector<BitmapP>&v,const u8 pal[256][3]); bool have(Bitmap&b){std::lock_guard<std::mutex> g(m);return idx.count(bmpKey(b))>0;}
   ~Hd(){close();}
@@ -25,6 +27,6 @@ struct Hd{
   struct Tile{JobP j;int ti=0,net=0,ax=0,ay=0,W=0,H=0,x0=0,y0=0,x1=0,y1=0;std::vector<u8> in;}; bool takeTile(Tile&t); void giveTile(Tile&t,const u8*rgba); std::deque<JobP> ready_; bool pop(std::pair<JobP,int>&t); struct Ent{u64 off;u32 n;int pal;s16 x0,y0,x1,y1;};
   void work(); void feed(); void run(Net&n,const float*in,int w,int h,std::vector<float>*buf); void tile(Job&j,int t,std::vector<float>*buf); void done(Job&j); void add(const std::shared_ptr<Lib>&l,bool front); JobP make(const BitmapP&b,int pal);
   std::unordered_map<u64,Ent> idx; std::vector<std::array<u8,768>> pals; std::string packPath,root; FILE*fw=nullptr,*fr=nullptr; std::mutex m,fm; std::condition_variable cv;
-  std::deque<std::pair<JobP,int>> hi,mid,lo; std::set<u64> queued; std::map<int,std::vector<u64>> libKeys; std::vector<int> nowLibs; std::vector<std::shared_ptr<Lib>> newLibs; std::array<u8,768> nowPal{}; std::map<int,size_t> libFirst; std::vector<std::string> files; std::vector<std::thread> th; std::atomic<bool> gpuOnly{false},quit{false},paused{false}; bool ready=false; size_t fileAt=0,known=0,finished=0; int refPal=-1; int basePal=-1;
+  std::deque<std::pair<JobP,int>> hi,mid,lo; std::set<u64> queued,remade; std::vector<u64> fresh; /* made anew in the right colours: the old texture goes */ std::vector<u64> takeFresh(){std::lock_guard<std::mutex> g(m);std::vector<u64> v;v.swap(fresh);return v;} std::map<int,std::vector<u64>> libKeys; std::vector<int> nowLibs; std::vector<std::shared_ptr<Lib>> newLibs; std::array<u8,768> nowPal{}; std::map<int,size_t> libFirst; std::vector<std::string> files; std::vector<std::thread> th; std::atomic<bool> gpuOnly{false},quit{false},paused{false}; bool ready=false; size_t fileAt=0,known=0,finished=0; int refPal=-1; int basePal=-1;
 };
 int softPatch(Bitmap&b,const u8*pal);
