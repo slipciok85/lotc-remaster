@@ -30,9 +30,9 @@ scene ford "Reedwater Ford"
  light -500,-300,.9,2600,ffe2a0
  fx rays,leaves
  amb .35 0 0 .5
- npc orsha 330,372 171 "Orsha" 420,390
+ npc orsha 226,378 171 "Orsha" 318,396
  npc tobin 560,384 170 "Tobin" 500,410 if camp_tobin
- npc grask 700,392 175 "Old Grask" 640,420 if grask_told
+ npc grask 806,404 175 "Old Grask" 724,424 if grask_told
  light 455,402,.9,240,ff9a40,1 if camp_fire
  hot cart 0,184,156,272 170,330 "Broken cart" use
  hot wheel 80,220,122,264 150,335 "Sunken wheel" use
