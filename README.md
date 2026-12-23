@@ -56,7 +56,7 @@ Command line: `lotc-remaster --game <folder>`. Settings and saves live in the us
 * changes in known places of the campaign: visitors, traces and thoughts
 * ten meetings on the road between places, each with its own painting and voice
 * twenty-four names to find and a *Book of Names* that tells who they were
-* Tobin, who can be asked along and helps with puzzles
+* characters who can be asked for help with a puzzle
 * a journal, hints, travel by cairn and twenty-one achievements
 
 ![Twelve new places of New Game+](docs/places.jpg)

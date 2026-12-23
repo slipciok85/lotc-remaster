@@ -31,8 +31,7 @@ scene ford "Reedwater Ford"
  fx rays,leaves
  amb .35 0 0 .5
  npc orsha 330,372 171 "Orsha" 420,390
- npc tobin 560,384 170 "Tobin" 500,410 if camp_tobin&!tobin_along
- npc tobin 560,384 170 "Tobin" 500,410 if tobin_along
+ npc tobin 560,384 170 "Tobin" 500,410 if camp_tobin
  npc grask 700,392 175 "Old Grask" 640,420 if grask_told
  light 455,402,.9,240,ff9a40,1 if camp_fire
  hot cart 0,184,156,272 170,330 "Broken cart" use
@@ -109,46 +108,17 @@ scene ford "Reedwater Ford"
   endmenu
  end
  on talk tobin
-  if tobin_along
-   call tobin_menu
-  else
-   call tobin_camp
-  endif
- end
- on call tobin_menu
-  menu
-   opt "What do you think of this place?" once
-    say tobin "It is the first camp that I have ever seen without a fence. I keep looking for it. I walked into a tent."
-   endopt
-   opt "Go back to the others for now."
-    say tobin "Gladly. I mean, sadly. I mean that I will be here."
-    clear tobin_along
-    set camp_tobin
-    set camp_fire
-    bye
-   endopt
-   opt "Come. We have a long way to go."
-    bye
-   endopt
-  endmenu
+  call tobin_camp
  end
  on call tobin_camp
   if yard_done
    say tobin "I am writing a new book. It has no numbers in it at all. Orsha says that it is very hard to find anything in it."
   else
-   say tobin "I came to give back what I counted. She handed me a bucket. I think that means yes."
-   ifnot tobin_along
-    menu
-     opt "Put down the bucket. Walk with me for a while."
-      say tobin "Oh, thank goodness. Do not tell her that I said that."
-      set tobin_along
-      set tobin_walked
-      bye
-     endopt
-     opt "Then carry it well."
-      bye
-     endopt
-    endmenu
+   ifnot camp_seen
+    say tobin "I came to give back what I counted. She handed me a bucket. I think that means yes."
+    set camp_seen
+   else
+    say tobin "It is the first camp that I have ever seen without a fence. I keep looking for it. I walked into a tent."
    endif
   endif
  end
@@ -292,12 +262,10 @@ scene hut "Charcoal Burner's Hut"
     say tobin "I can still walk into Greywater by the front gate. They think I am on leave. It is the most useful cowardly thing I have ever done."
     set tobin_ally
    endopt
-   opt "Walk with me for a while." if tobin_ally&!tobin_along
+   opt "Somebody has to go back in there and ask them their names." if tobin_ally&!tobin_inside
     say tobin "Me? Out there? On purpose?"
-    me "You know how they think. I know how to lift things."
     say tobin "I will bring the ink. If I scream, it is only to let you know where I am."
-    set tobin_along
-    set tobin_walked
+    set tobin_inside
    endopt
    opt "That cough is getting worse." ifnot tea_done
     say tobin "It is the smoke, or the damp, or my conscience. My grandmother boiled river reeds for it. It tasted like a wet fence. It worked."
@@ -477,18 +445,11 @@ scene fence "The Fence of Greywater"
  hot hay 28,216,150,286 150,335 "Hay cart" use
  exit kiln 0,330,30,470 40,430 "Back to the kiln" kiln
  bead 4 806,348
- npc tobin 150,440 200 "Tobin" 230,440 if tobin_along
  on enter
   ifnot fence_seen
    nar "Greywater. The rain had no reason to stop there, so it did not."
    set fence_seen
    quest "Reach the gap in the fence without being seen."
-  endif
-  if tobin_along
-   ifnot tw_fence
-    set tw_fence
-    say tobin "I drew this fence. I mean on paper. I was proud of how straight it was."
-   endif
   endif
  end
  on look tower
@@ -540,27 +501,6 @@ scene fence "The Fence of Greywater"
    endif
   endif
  end
- on talk tobin
-  menu
-   opt "How many of them do you remember?" once
-    say tobin "All of them, by number. That is the trouble. Two hundred and six used to hum. I never found out what."
-    me "Then ask her."
-    say tobin "How do you know that it is a her?"
-    me "I do not. That is why one asks."
-   endopt
-   opt "Are you afraid?" once
-    say tobin "I am always afraid. I have decided to be afraid over here, instead of over there."
-   endopt
-   opt "Go home, Tobin. You have done enough."
-    say tobin "I will be at the hut. Or on the way to it, shouting."
-    clear tobin_along
-    bye
-   endopt
-   opt "Stay close."
-    bye
-   endopt
-  endmenu
- end
 end
 
 scene hollow "Drummers' Hollow"
@@ -577,19 +517,12 @@ scene hollow "Drummers' Hollow"
  hot drums 194,128,594,234 410,350 "Frozen drums" use
  exit shrine 728,60,784,318 755,350 "Crack in the ice" shrine if hollow_done
  bead 5 690,330
- npc tobin 600,440 200 "Tobin" 520,440 if tobin_along
  on enter
   ifnot hollow_seen
    card "Four Frozen Voices"
    nar "Every clan of the mountain once sent one drum here, so that nobody could start a song alone. When the clans marched away, the drums stayed. They are still waiting for the second half of a beat."
    set hollow_seen
    quest "Wake the four drums in the ice."
-  endif
-  if tobin_along
-   ifnot tw_hollow
-    set tw_hollow
-    say tobin "There is no form for this. I have looked. There is simply no form for a room full of drums."
-   endif
   endif
  end
  on use brazier
@@ -632,25 +565,6 @@ scene hollow "Drummers' Hollow"
     quest "Follow the sound through the crack in the ice."
    endif
   endif
- end
- on talk tobin
-  menu
-   opt "You are shivering." once
-    say tobin "It is not the cold. Well. It is mostly the cold."
-    nar "He held his hands over the brazier, and then moved to one side, so that he would not stand in the light."
-   endopt
-   opt "Have you ever played one?" once
-    say tobin "A drum? I once dropped a crate of helmets down the stairs. It was the best day of the whole posting."
-   endopt
-   opt "Go home, Tobin. You have done enough."
-    say tobin "I will be at the hut. Or on the way to it, shouting."
-    clear tobin_along
-    bye
-   endopt
-   opt "Stay close."
-    bye
-   endopt
-  endmenu
  end
 end
 
@@ -723,31 +637,24 @@ end
 
 scene toll "The Abandoned Toll"
  bg toll
- walk 30,470 80,365 780,365 830,470
- scale 470:112 362:86
+ walk 30,470 50,345 800,345 830,470
+ scale 470:106 345:68
  start 90,430
- light 430,110,.9,420,ffb060
+ light 410,100,.9,420,ffb060
  room 3
  amb .2 .4 .2 0
- hot scale 240,40,560,330 430,390 "Toll scale" use
- hot weights 20,165,160,245 140,400 "Stone weights" use
- hot bell 630,40,682,205 655,390 "Brass bell" use
- hot gate 695,110,838,300 740,400 "Portcullis" use
- exit archive 700,304,854,470 790,430 "Through the gate" archive if toll_done
+ hot scale 296,84,508,329 400,370 "Toll scale" use
+ hot weights 48,246,180,329 120,370 "Stone weights" use
+ hot bell 600,148,656,246 625,370 "Brass bell" use
+ hot gate 656,114,814,328 730,370 "Portcullis" use
+ exit archive 690,330,854,470 780,390 "Through the gate" archive if toll_done
  bead 7 246,336
- npc tobin 640,440 227 "Tobin" 560,440 if tobin_along
  on enter
   ifnot toll_seen
    card "What the Dwarves Wrote Down"
    nar "Dwarves do not trust gates that can be opened by strength. Strength is common. They built one that opens for the honest."
    set toll_seen
    quest "Pay the toll and open the gate."
-  endif
-  if tobin_along
-   ifnot tw_toll
-    set tw_toll
-    say tobin "An honest scale. I have read about those."
-   endif
   endif
  end
  on look scale
@@ -794,43 +701,23 @@ scene toll "The Abandoned Toll"
    me "It does not even notice me."
   endif
  end
- on talk tobin
-  menu
-   opt "Did the camp have a scale?" once
-    say tobin "Two. One for buying and one for selling. I oiled both of them."
-    say tobin "I would like to weigh that against something. I do not think that there are enough stones."
-   endopt
-   opt "What would you pay with?" once
-    say tobin "Ink. It is all that I have ever had. It turned out to be heavier than I thought."
-   endopt
-   opt "Go home, Tobin. You have done enough."
-    say tobin "I will be at the hut. Or on the way to it, shouting."
-    clear tobin_along
-    bye
-   endopt
-   opt "Stay close."
-    bye
-   endopt
-  endmenu
- end
 end
 
 scene archive "Flintquill's Archive"
  bg archive
- walk 60,470 120,372 760,372 820,470
- scale 470:104 370:78
+ walk 50,470 40,318 810,318 820,470
+ scale 470:104 318:64
  start 120,430
- light 190,222,1,300,ffa040,2
- light 825,140,.8,220,a0ffb0
+ light 187,247,1,300,ffa040,2
+ light 764,230,.8,220,a0ffb0
  room 1
  amb 0 0 .5 0
- npc brunna 600,392 150 "Brunna" 500,410
- hot stand 400,168,560,300 470,400 "Book stand" use
- hot ladder 290,30,360,280 320,400 "Rolling ladder" use
- hot fire 105,70,280,285 210,410 "Fireplace" use
- exit toll 0,50,88,330 90,440 "Back to the toll" toll
- bead 8 548,150
- npc tobin 400,450 214 "Tobin" 320,450 if tobin_along
+ npc brunna 600,392 149 "Brunna" 500,410
+ hot stand 420,237,536,300 480,345 "Book stand" use
+ hot ladder 262,62,318,294 300,345 "Rolling ladder" use
+ hot fire 115,180,244,294 190,345 "Fireplace" use
+ exit toll 8,100,102,300 75,345 "Back to the toll" toll
+ bead 8 590,170
  on enter
   ifnot met_brunna
    say brunna "Shut the door, you are letting the weather read my books. Oh. You are green. Well, shut it anyway."
@@ -838,12 +725,6 @@ scene archive "Flintquill's Archive"
    say brunna "Aye, I heard the scale. First honest weight in eleven years. Brunna Flintquill, keeper of things that people would like to forget."
    set met_brunna
    quest "Ask Brunna about the hide."
-  endif
-  if tobin_along
-   ifnot tw_archive
-    set tw_archive
-    say tobin "Books. Hundreds of them. Would you mind very much if I cried a little?"
-   endif
   endif
  end
  on talk brunna
@@ -923,25 +804,6 @@ scene archive "Flintquill's Archive"
  on use fire
   me "Warm."
  end
- on talk tobin
-  menu
-   opt "Talk to her. You two have the same illness." once
-    say tobin "She asked me what I had written. I told her. She did not say anything. She gave me a chair."
-    say brunna "He uses too many commas. We will mend that."
-   endopt
-   opt "What would you write, if you could start again?" once
-    say tobin "I would begin every page with: excuse me, what is your name?"
-   endopt
-   opt "Go home, Tobin. You have done enough."
-    say tobin "I will be at the hut. Or on the way to it, shouting."
-    clear tobin_along
-    bye
-   endopt
-   opt "Stay close."
-    bye
-   endopt
-  endmenu
- end
 end
 
 scene marsh "Lantern Marsh"
@@ -959,19 +821,12 @@ scene marsh "Lantern Marsh"
  hot lanterns 95,20,300,215 250,400 "Lantern posts" use
  hot chapel 415,20,620,195 480,390 "Sunken chapel" use
  bead 9 128,350
- npc tobin 180,440 196 "Tobin" 260,440 if tobin_along
  on enter
   ifnot met_keeper
    card "The Slow Light"
    nar "The dead of that country were not evil. They had simply been told to wait, and nobody had come back to tell them that they could stop."
    set met_keeper
    quest "Speak to the ferrywoman."
-  endif
-  if tobin_along
-   ifnot tw_marsh
-    set tw_marsh
-    say tobin "I would like it to be recorded that I came this far. I would also like to go no further."
-   endif
   endif
  end
  on talk keeper
@@ -1054,22 +909,6 @@ scene marsh "Lantern Marsh"
    endif
   endif
  end
- on talk tobin
-  menu
-   opt "Do they frighten you?" once
-    say tobin "The dead? No. They stand in line so well. That is what frightens me."
-    say keeper "He may sit in the boat, dear. He looks as if he needs to sit in something."
-   endopt
-   opt "Go home, Tobin. You have done enough."
-    say tobin "I will be at the hut. Or on the way to it, shouting."
-    clear tobin_along
-    bye
-   endopt
-   opt "Stay close."
-    bye
-   endopt
-  endmenu
- end
 end
 
 scene shore "The Black Shore"
@@ -1087,19 +926,12 @@ scene shore "The Black Shore"
  hot table 402,226,470,270 440,320 "Crate with a torn map" use
  hot sea 560,190,854,278 680,340 "Open sea" use
  bead 10 612,352
- npc tobin 560,440 201 "Tobin" 480,440 if tobin_along
  on enter
   ifnot met_nizzle
    card "Past the Edge of the Map"
    say nizzle "Customer! Do not step on the gears. Do not step on the glue. In fact, float, if you can."
    set met_nizzle
    quest "See what the goblin is building."
-  endif
-  if tobin_along
-   ifnot tw_shore
-    set tw_shore
-    say tobin "I have never seen the sea. Nobody told me that it was loud."
-   endif
   endif
  end
  on talk nizzle
@@ -1181,43 +1013,24 @@ scene shore "The Black Shore"
  on use sea
   me "Not yet."
  end
- on talk tobin
-  menu
-   opt "Would you go west?" once
-    say tobin "Me? I get lost in a hut with one room. ... Yes. I think so. If somebody had to write down what everything is called."
-   endopt
-   opt "The goblin wants to hire you." once
-    say nizzle "I offered him one third of a seagull!"
-    say tobin "I do not know what I would do with the other two thirds. That is how they get you."
-   endopt
-   opt "Go home, Tobin. You have done enough."
-    say tobin "I will be at the hut. Or on the way to it, shouting."
-    clear tobin_along
-    bye
-   endopt
-   opt "Stay close."
-    bye
-   endopt
-  endmenu
- end
 end
 
 scene yard "Greywater, Before Dawn"
  bg yard
- walk 40,470 110,368 750,368 820,470
- scale 470:100 366:74
+ walk 30,470 60,288 780,288 830,470
+ scale 470:100 288:56
  start 110,430
  light 430,-150,.7,900,ffb0c0
  light 119,70,.8,240,ffb050
  light 795,130,.8,240,ffb050
  fx fog
  amb .4 .2 .1 0
- npc orsha 260,392 182 "Orsha" 350,410
- npc tobin 160,384 170 "Tobin" 240,420 if tobin_ally
- npc holt 640,380 178 "Warden Holt" 540,410 if holt_here
- hot platform 293,212,524,252 430,390 "Wooden platform" use
- hot barracks 595,70,854,255 700,400 "Barracks" use
- hot gate 303,50,495,208 400,380 "Camp gate" use
+ npc orsha 260,392 183 "Orsha" 350,410
+ npc tobin 160,384 171 "Tobin" 240,420 if tobin_ally
+ npc holt 640,380 180 "Warden Holt" 540,410 if holt_here
+ hot platform 293,212,524,252 430,312 "Wooden platform" use
+ hot barracks 595,70,854,255 700,312 "Barracks" use
+ hot gate 303,50,495,208 400,305 "Camp gate" use
  bead 11 790,360
  on enter
   ifnot yard_seen
@@ -1423,7 +1236,7 @@ scene cliff "The Western Cliff"
     if ogre_tucked
      nar "It is said that in the spring something large got up out of the snow, stretched, and looked for a long time for somebody to thank."
     endif
-    if tobin_walked
+    if tobin_inside
      nar "It is said that the scribe kept one page of the old ledger. It has a drawing of two pairs of feet on it, one of them very large, and no numbers."
     endif
     if allbeads
@@ -1553,17 +1366,8 @@ tale 22 "It was not a small thing, what his brother had done. Urzoth never said 
 tale 23 "At weddings. At oaths. At the burial of a chieftain, when the priest sneezed. Nim would press both hands over his mouth, and then it came out through his ears." "At his own burial it was very quiet, and everybody waited. In the end somebody laughed for him."
 tale 24 "The river brought him in spring. He had good boots and a flute, and there was nothing written on him anywhere. The clan sat up with him as one does." "They made a bead, because everybody gets one. There was a long talk about what to put on it. Then an old woman said: put down that we would have liked to know."
 
-# Tobin walks along for part of the way, if he is asked. What he says when a puzzle is open.
+# What Tobin says when a puzzle is open in a room where he stands.
 assist cipher "Moon, river, blade. I can hear my old sergeant saying it. He always spat on the word blade."
-assist jars "Write it down as you knock. Lowest here, highest there. I never trusted my ears. I trust a list."
-assist stealth "I timed that guard for a year. He slows down at each end, to scratch. Go the moment he has turned his back on you."
-assist echo "Say it under your breath while they knock. Low, high, low. It is only a very short word."
-assist mirrors "Follow the light with your finger from the brazier, and stop at the first drum that is dark. The mistake is always just before it."
-assist slide "I would start at the altar and walk backwards. In my head! Not on the ice. I have fallen on ice."
-assist scales "Take the heaviest and see how much is missing. That is how the quartermaster did it when he was stealing."
-assist tomes "Every book ends where the next one begins. The door is opened before it is broken. After that it is only grief, in order."
-assist marsh "I do not like any of them. But the honest one hangs low and does not try to be pretty."
-assist map "Corners first. Then the coast. The sea can wait. There is always too much of it."
 assist rhythm "Do not look at the ring. Breathe with them. Look, they are all breathing."
 
 # Small things on the main road that were not there before.
@@ -1625,9 +1429,6 @@ scene road "The Road"
     bye
    endopt
   endmenu
-  if tobin_along
-   say tobin "I once entered chair legs as weapons. Eleven of them. There was an inquiry."
-  endif
  end
  on meet soldier hut_done
   nar "Somebody was trying to hide behind a tree that was thinner than he was."
@@ -1670,9 +1471,6 @@ scene road "The Road"
     bye
    endopt
   endmenu
-  if tobin_along
-   say tobin "The goat has eaten page nine. I am not going to write it again. I think it was mostly my excuses."
-  endif
  end
  on meet priest fence_done
   nar "The chapel had lost its roof, and the priest was sweeping the inside of it anyway."
@@ -1751,9 +1549,6 @@ scene road "The Road"
     bye
    endopt
   endmenu
-  if tobin_along
-   say tobin "It is reeds, is it not? Everybody in this country is boiling reeds. We are a nation of wet fences."
-  endif
  end
  on meet singer archive_done
   nar "One could hear the ballad singer from a great distance, and wished that it were greater."

@@ -56,7 +56,7 @@ void main(){vec2 p=uv*sz,w=p+vec2(left,0);vec2 q=uv; vec4 s0=texture(c,uv);
   // light: characters are shaded as rounded bodies, scenery near a flame breathes with it
   vec3 nr=vec3(0,0,1);if(ch>0.){vec2 g=vec2(0);for(int i=0;i<2;i++){float r=i==0?5.:13.,l=i==0?1.6:3.;g+=vec2(body(p+vec2(r,0),l)-body(p-vec2(r,0),l),body(p+vec2(0,r),l)-body(p-vec2(0,r),l));}nr=normalize(vec3(-g*1.25,.8));}
   vec3 lit=vec3(0);float rimv=pow(1.-nr.z,1.5);vec3 rim=vec3(0);
-  for(int i=0;i<nl;i++){vec2 d=L[i].xy-p;float m=length(d);float att=L[i].z/(1.+pow(m/L[i].w,2.))*flick(i);vec3 l=normalize(vec3(d,70.+m*.35));float df=max(dot(nr,l),0.);lit+=K[i].rgb*att*df;rim+=K[i].rgb*att*max(dot(normalize(nr.xy+1e-4),normalize(d+1e-4)),0.)*rimv;{float w2=L[i].z/(1.+pow(m/(L[i].w*1.5),2.));glow+=K[i].rgb*w2*K[i].w*mix(1.,.45,amb)*(.26+(flick(i)-1.)*2.1);}}
+  for(int i=0;i<nl;i++){vec2 d=L[i].xy-p;float m=length(d);float att=L[i].z/(1.+pow(m/L[i].w,2.))*flick(i);vec3 l=normalize(vec3(d,70.+m*.35));float df=max(dot(nr,l),0.);lit+=K[i].rgb*att*df;rim+=K[i].rgb*att*max(dot(normalize(nr.xy+1e-4),normalize(d+1e-4)),0.)*rimv;{float w2=L[i].z/(1.+pow(m/(L[i].w*1.5),2.));glow+=K[i].rgb*w2*K[i].w*mix(1.,.45,amb)*(.26+(flick(i)-1.)*.8);}}
   vec3 a=T(uv,6.).rgb,b=T(uv,9.).rgb;vec3 tint=clamp((a+.08)/(b+.08),.6,1.5);
   vec3 full=(mix(vec3(1),tint,.3)*(.62+.18*amb)+lit*.75);col=mix(col,col*full+rim*(col+.12)*.8,ch);col+=col*glow*(1.-ch);
   float ob=smoothstep(.55,.62,s.a)*(1.-smoothstep(.66,.75,s.a));col*=mix(vec3(1),mix(vec3(1),tint,.15),ob);}
