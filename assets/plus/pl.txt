@@ -151,7 +151,7 @@ The Drum of Names	Bęben Imion
 The other story	Druga historia
 The other story goes on. Press C for the cairns.	Druga historia trwa dalej. Naciśnij C, aby otworzyć kopce.
 The great story had been told to its end. But another one had been walking in its shadow all the time, and that one was not finished.	Wielka historia dobiegła końca. Ale przez cały czas w jej cieniu szła inna i ta jeszcze się nie skończyła.
-The original campaign, with a second story beside it:	Oryginalna kampania, a obok niej druga historia:
+The original campaign, with a second story beside it.	Oryginalna kampania, a obok niej druga historia.
 Hard: things have no name until you look at them, no hints, no highlight, no quick saves.	Trudna: rzeczy nie mają nazw, dopóki ich nie obejrzysz, bez wskazówek, bez podświetlania, bez szybkich zapisów.
 Normal: names, action hints, highlight and quick saves.	Normalna: nazwy, podpowiedzi, podświetlanie i szybkie zapisy.
 No hint is needed now	Teraz wskazówka nie jest potrzebna
@@ -385,7 +385,7 @@ The campaign is in Polish now	Kampania jest teraz po polsku
 This is not a file with campaign texts	To nie jest plik z tekstami kampanii
 I or 1 - 9	I lub 1 - 9
 onto this window, or put this program inside it.	na to okno albo umieść ten program w środku.
-twelve new places, twelve puzzles, twenty-four lost names.	dwanaście nowych miejsc, dwanaście zagadek, dwadzieścia cztery zagubione imiona.
+Twelve new places, twelve puzzles, twenty-four lost names.	Dwanaście nowych miejsc, dwanaście zagadek, dwadzieścia cztery zagubione imiona.
 West	Zachód
 Campaign texts in Polish: campaign-pl.txt not found	Teksty kampanii: brak pliku campaign-pl.txt
 low	niski
@@ -465,6 +465,11 @@ Poured: #	Przelano: #
 Ask Tobin what his book says about the black ale, or look at the barrels at the fence of Greywater. Then ask Orsha at the ford what she would give them instead.	Zapytaj Tobina, co jego księga mówi o czarnym piwie, albo obejrzyj beczki przy płocie Szarej Wody. Potem zapytaj Orshę przy brodzie, co dałaby im zamiast tego.
 Left: take   Right: look	Lewy: weź   Prawy: obejrzyj
 HD sharpness	Ostrość HD
+Wide music	Szeroka muzyka
+Travel map	Mapa podróży
+The Castle	Zamek
+The Snowy Mountains	Śnieżne góry
+The Black Fortress	Czarna twierdza
 Stout branch	Mocna gałąź
 Thick as my arm. It would carry a wagon.	Gruba jak moje ramię. Uniosłaby wóz.
 Bundle of reeds	Wiązka trzcin

@@ -37,11 +37,16 @@ Command line: `lotc-remaster --game <folder>`. Settings and saves live in the us
 - **Smooth motion:** walking and camera follow the speed of the monitor; camera moves in the 12 fps videos are shown at 30. The drawings themselves are never altered.
 - **Contextual interface:** the pointer shows what a click will do (walk, use, take, talk, open, leave), with the object's name above it (button hints are optional). Hold for an action wheel. The original parchment menus are available as the Classic interface. Subtitles and messages are written on parchment (optional), and saved games hang in painted frames with the name of the place.
 - **Full gamepad support:** direct walking, automatic selection of nearby objects, vibration, Xbox and PlayStation symbols.
-- **Pointer:** animated and fitted to what it touches: an eye to look, a book to read, a hand to use or take, a horn to talk, a door to open, weapons for beasts, an arrow for a way out, boots for ground you can walk on. The name of the object stands above it.
+- **Pointer:** animated and fitted to what it touches: an eye to look, a book to read, a hand to use or take, a horn to talk, a door to open, weapons for beasts, an arrow for a way out, boots for ground you can walk on. A click always does what the sign shows, and the right button does the other thing (use what has an eye, look at the rest). The pointing hand bends its finger when a button is pressed. The name of the object stands above it.
+- **A map of the journey:** when the hero reaches a new part of the world for the first time, a painted map shows the way he has come. It can be skipped with a click or turned off (*Gameplay, Travel map*).
+
+  ![The map of the journey](docs/journey.webp)
+
+- **A menu that follows the story:** the camp lies in the night at first, later in falling snow, and at dawn near the end. The hero is lit by the fire as it flares and sinks.
 
   ![The moving pointers](docs/pointers.webp)
 
-- **Sound:** the voices, music, steps and effects of the game are its own, only cleaned and levelled. Behind them lies the sound of the place, recorded for this project (made with ElevenLabs and PixelLab): single drops in a cellar, wind, fire, a stream, birds, crickets, rain, lava, a distant camp; each comes from where its picture is. *Added sounds* in the options turns all of that off. Music flows from place to place; separate volume controls; in a pause a speaking voice waits and goes on where it stopped.
+- **Sound:** the voices, music, steps and effects of the game are its own, only cleaned and levelled. Behind them lies the sound of the place, recorded for this project (made with ElevenLabs and PixelLab): single drops in a cellar, wind, fire, a stream, birds, crickets, rain, lava, a distant camp; each comes from where its picture is. *Added sounds* in the options turns all of that off. The game's own tunes were recorded in one channel: *Wide music* gives them a room around the listener without changing a note. Music flows from place to place; separate volume controls; in a pause a speaking voice waits and goes on where it stopped.
 - **Normal and Hard difficulty.** In Hard things have no name until you have looked at them, and there are no hints, no highlight and no quick saves.
 - **No more jumps:** between two parts of the floor (doorways, steps) the hero of the original was simply on the other side at once, in almost every place; now he walks. The drawings of all figures are shown exactly as they were made.
 - **The original title** stands over the main menu. It is read from the opening film of your own copy and enlarged on your computer; it is not part of this program.
