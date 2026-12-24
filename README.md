@@ -55,7 +55,7 @@ Command line: `lotc-remaster --game <folder>`. Settings and saves live in the us
 
 *New Game* stays the original campaign. *New Game+* is the same campaign with a second story beside it, *The Drum of Names*: the search for the broken drum of a small, forgotten clan. All its places, characters, puzzles, texts, voices and music are new and made for this project.
 
-* twelve painted places and seven new characters with voices, a narrator, seven painted story scenes between the chapters, two long pieces of music and ten short tunes
+* twelve painted places and seven new characters with voices, a narrator, seven painted story scenes between the chapters, a theme for the main menu (a night camp before a journey), two long pieces of music and ten short tunes
 * twelve puzzles, each a close look at a painted place of its own (the cover of a locked book, a potter's bench at sunset, a frozen basin, a swamp by night), each with a harder variant in *Hard*
 * answers to questions that the campaign leaves open: what the black ale does and who pays for it, why the child was spared, why the old warchief sat alone in the woods, how one leader was caught without a fight, and what became of the dragons
 * choices that are remembered: helpers, second solutions, a camp that grows, different endings
