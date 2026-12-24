@@ -57,7 +57,7 @@ Command line: `lotc-remaster --game <folder>`. Settings and saves live in the us
 * answers to questions that the campaign leaves open: what the black ale does and who pays for it, why the child was spared, why the old warchief sat alone in the woods, how one leader was caught without a fight, and what became of the dragons
 * choices that are remembered: helpers, second solutions, a camp that grows, different endings
 * changes in known places of the campaign: visitors, traces and thoughts
-* ten meetings on the road between places, each with its own painting and voice
+* ten meetings on the road between places, each a moving painting with its own voice, sounds and tune; one of the ten even sings
 * twenty-four names to find and a *Book of Names* that tells who they were
 * characters who can be asked for help with a puzzle
 * a journal, hints, travel by cairn and twenty-two achievements
@@ -103,10 +103,11 @@ Packages for both: `tools/package.sh`.
 | `src/hd.*` `tools/hd-weights.py` `assets/hd.dat` | HD pictures: network, cache, weights |
 | `src/plus.inl` `src/puzzles.inl` `assets/plus/story.txt` `tools/pack-plus.py` | New Game+: engine, puzzles, story, packing |
 | `src/plustest.inl` | Automatic playthrough of New Game+ |
+| `src/road.inl` | The moving pictures of the meetings on the road |
 | `src/vnet.*` `src/vnet_data.cpp` `tools/video-net.py` | HD videos: small network and its weights |
 | `src/interp.h` | Smooth camera moves in videos |
 | `assets/menu.dat` | Menu animation (original artwork) |
 
 ## Credits
 
-SDL2 (zlib), stb (public domain), pl_mpeg (MIT), minimp3 (CC0), Real-ESRGAN compact models by Xintao Wang and contributors (BSD-3-Clause, half-precision copy in `assets/hd.dat`), fonts Metamorphous and Alegreya (SIL OFL). Menu and interface artwork and all pictures, voices and music of New Game+ were generated for this project with ElevenLabs and contain nothing from the game.
+SDL2 (zlib), stb (public domain), pl_mpeg (MIT), minimp3 (CC0), Real-ESRGAN compact models by Xintao Wang and contributors (BSD-3-Clause, half-precision copy in `assets/hd.dat`), fonts Metamorphous and Alegreya (SIL OFL). Menu and interface artwork and all pictures, voices and music of New Game+ were generated for this project with ElevenLabs and PixelLab and contain nothing from the game.

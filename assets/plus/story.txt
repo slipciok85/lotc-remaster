@@ -26,14 +26,14 @@ scene ford "Reedwater Ford"
  bg ford
  walk 250,474 190,415 140,365 110,320 130,300 300,295 350,285 600,290 680,312 685,335 640,375 590,400 555,474
  ground 255,480 190,430 140,385 100,350 60,300 150,288 330,280 480,268 600,285 690,310 725,325 700,390 630,415 585,480
- scale 470:116 290:88
+ scale 470:118 290:84
  start 480,430
  light 660,-170,.9,2600,ffe2a0
  fx rays,leaves
  amb .35 0 0 .5
- npc orsha 250,352 216 "Orsha" 345,385
- npc tobin 520,335 205 "Tobin" 440,395 if camp_tobin
- npc grask 630,342 201 "Old Grask" 555,400 if grask_told
+ npc orsha 250,352 212 "Orsha" 345,385
+ npc tobin 520,335 200 "Tobin" 440,395 if camp_tobin
+ npc grask 630,342 196 "Old Grask" 555,400 if grask_told
  light 400,325,.9,240,ff9a40,1 if camp_fire
  hot cart 60,85,320,200 200,318 "Broken cart" use
  hot wheel 45,200,190,290 200,318 "Sunken wheel" use
@@ -226,13 +226,13 @@ scene hut "Charcoal Burner's Hut"
  walk 330,474 285,430 235,395 170,352 70,332 110,296 175,285 200,272 320,272 330,262 540,262 545,300 560,350 770,372 770,474
  ground 285,480 235,440 170,400 100,355 60,345 60,300 165,285 195,264 320,257 560,250 600,330 790,365 800,480
  climb
- scale 470:118 285:92
+ scale 470:122 285:97
  start 340,430
  light 672,160,1,260,ffb050
  light 270,180,.7,220,ff5020,2
  room 1
  amb .1 0 .6 0
- npc tobin 505,378 227 "Tobin" 385,412
+ npc tobin 505,378 236 "Tobin" 385,412
  hot stove 195,60,305,262 250,290 "Iron stove" use
  hot wheelc 690,108,778,202 690,385 "Brass cipher wheel" use
  hot rug 205,262,565,350 400,380 "Rug" use
@@ -368,13 +368,13 @@ scene kiln "Grask's Kiln Yard"
  bg kiln
  walk 390,474 340,425 290,408 215,380 140,370 140,330 150,302 330,288 430,300 520,314 600,324 690,327 745,324 760,345 735,390 720,474
  ground 345,480 290,440 200,400 120,390 60,340 0,330 0,300 230,290 340,280 560,305 720,325 770,320 800,335 775,400 765,480
- scale 470:116 300:88
+ scale 470:114 300:82
  start 430,440
  light 560,-170,.9,2200,ffb070
  light 213,262,.8,200,ff7020,1
  fx dust,ember
  amb .5 0 .3 0
- npc grask 635,385 221 "Old Grask" 530,415
+ npc grask 635,385 212 "Old Grask" 530,415
  hot kilndoor 0,60,255,295 215,314 "Kiln" use
  hot jars 345,190,585,300 450,328 "Five clay jars" use
  hot chimes 565,45,725,225 650,348 "Bone chimes" use
@@ -470,7 +470,7 @@ scene fence "The Fence of Greywater"
  walk 130,474 150,420 150,360 60,342 30,332 40,314 160,307 200,284 380,264 460,264 700,277 745,302 745,345 690,365 640,400 590,440 580,474
  ground 110,480 110,400 60,370 0,395 0,300 160,300 270,275 380,252 700,262 780,290 770,350 700,385 620,430 590,480
  climb
- scale 470:116 270:82
+ scale 470:112 270:66
  start 100,335
  light 688,68,1,300,ffc060
  light 565,-280,.5,1800,90b0e0
@@ -589,7 +589,7 @@ scene hollow "Drummers' Hollow"
  walk 340,474 310,425 215,400 150,385 110,365 125,348 240,342 320,337 480,337 520,364 610,364 620,327 700,317 760,324 765,345 745,400 715,440 700,474
  ground 300,480 250,440 170,400 110,390 60,360 115,340 130,300 330,300 600,310 700,300 780,320 780,380 755,440 745,480
  climb
- scale 470:116 320:88
+ scale 470:114 320:86
  start 640,420
  light 45,200,.9,260,ff9a40,1
  light 720,-330,.7,2400,c8d0ff
@@ -656,7 +656,7 @@ scene shrine "The Winter Shrine"
  walk 330,474 320,415 240,395 195,370 120,330 95,302 110,270 230,264 300,282 440,290 540,294 600,302 690,304 745,320 740,350 690,385 660,474
  ground 290,480 285,430 170,395 90,340 40,280 100,250 200,250 290,275 550,280 700,310 790,310 775,360 730,400 705,480
  climb
- scale 470:114 280:80
+ scale 470:112 280:70
  start 300,385
  light 700,-260,.8,1100,a0d8ff
  light 700,100,.8,280,80d0ff
@@ -725,7 +725,7 @@ scene toll "The Abandoned Toll"
  walk 215,474 190,430 165,385 95,364 60,354 230,352 640,352 780,337 790,355 700,375 640,405 580,440 570,474
  ground 165,480 150,430 125,390 50,360 40,340 440,330 850,330 800,350 740,375 660,410 600,450 590,480
  climb
- scale 470:116 345:94
+ scale 470:116 345:92
  start 250,430
  light 230,10,.9,560,ffc880
  room 3
@@ -795,13 +795,13 @@ scene archive "Flintquill's Archive"
  walk 240,474 245,400 235,345 150,312 70,287 90,272 150,280 330,264 500,270 600,302 690,314 660,350 640,390 575,430 560,474
  ground 200,480 195,350 100,320 40,290 100,265 180,265 330,248 600,262 720,310 700,390 610,440 600,480
  climb
- scale 470:116 275:86
+ scale 470:116 275:80
  start 300,430
  light 240,190,1,300,ffa040,2
  light 710,145,.8,220,a0ffb0
  room 1
  amb 0 0 .5 0
- npc brunna 560,350 174 "Brunna" 450,395
+ npc brunna 560,350 168 "Brunna" 450,395
  hot stand 450,135,548,262 490,292 "Book stand" use
  hot ladder 330,0,405,245 370,288 "Rolling ladder" use
  hot fire 150,100,302,250 240,292 "Fireplace" use
@@ -906,14 +906,14 @@ scene marsh "Lantern Marsh"
  bg marsh
  walk 270,474 245,410 215,370 165,342 200,320 260,310 370,297 480,282 575,277 620,307 760,320 755,370 735,415 690,474
  ground 240,480 235,430 190,380 150,350 200,312 260,300 370,288 480,265 590,265 620,300 790,310 780,400 700,440 640,480
- scale 470:114 300:88
+ scale 470:114 300:82
  start 300,420
  light 173,90,.8,260,ffd070
  light 60,142,.7,240,70ffa0
  fx fog,flies
  amb .4 .4 0 .5
  water 0,196,600,196,603,232,622,292,560,312,470,318,330,300,270,272,230,250,180,232,0,225
- npc keeper 560,338 210 "The Ferrywoman" 455,388
+ npc keeper 560,338 200 "The Ferrywoman" 455,388
  hot boat 595,200,800,302 640,332 "Flat boat" use
  hot lanterns 40,15,200,160 215,337 "Lantern posts" use
  hot chapel 340,30,590,190 470,302 "Sunken chapel" use
@@ -1013,14 +1013,14 @@ scene shore "The Black Shore"
  walk 390,474 345,430 320,375 230,348 150,332 160,320 260,314 330,287 380,277 380,337 545,337 545,267 700,264 760,287 755,330 715,365 660,400 610,440 600,474
  ground 345,480 300,440 300,385 150,345 0,335 100,320 215,318 350,268 400,250 680,250 800,285 795,350 740,370 690,405 640,480
  hole 398,262 530,262 530,328 470,328 405,318
- scale 470:114 270:82
+ scale 470:114 270:76
  start 640,400
  light 485,240,.9,260,ff9040
  light 708,-140,.7,1800,ff6040
  fx ember
  amb .8 0 .4 .8
  water 330,196,854,196,854,278,780,272,660,262,560,248,480,232,380,208
- npc nizzle 325,360 150 "Nizzle" 430,392
+ npc nizzle 325,360 145 "Nizzle" 430,392
  hot wreck 0,0,395,290 300,332 "Broken ship" use
  hot table 395,215,532,332 470,352 "Crate with a torn map" use
  hot sea 535,110,854,250 640,287 "Open sea" use
@@ -1119,16 +1119,16 @@ scene yard "Greywater, Before Dawn"
  walk 260,474 265,410 225,375 140,350 130,302 160,287 450,285 620,287 690,322 700,345 640,372 605,400 600,474
  ground 160,480 215,410 100,390 100,320 80,290 200,280 620,275 690,305 800,335 740,350 660,380 650,480
  climb
- scale 470:106 290:76
+ scale 470:106 290:72
  start 330,430
  light 430,-170,.7,900,ffb0c0
  light 122,65,.8,240,ffb050
  light 690,150,.8,240,ffb050
  fx fog
  amb .4 .2 .1 0
- npc orsha 445,360 198 "Orsha" 345,398
- npc tobin 225,335 180 "Tobin" 300,378 if tobin_ally
- npc holt 612,345 196 "Warden Holt" 535,392 if holt_here
+ npc orsha 445,360 192 "Orsha" 345,398
+ npc tobin 225,335 174 "Tobin" 300,378 if tobin_ally
+ npc holt 612,345 190 "Warden Holt" 535,392 if holt_here
  hot platform 215,232,442,286 350,302 "Wooden platform" use
  hot barracks 580,0,854,330 680,335 "Barracks" use
  hot gate 212,20,400,232 320,302 "Camp gate" use
@@ -1272,13 +1272,13 @@ scene cliff "The Western Cliff"
  walk 320,474 290,405 215,372 150,337 110,317 130,307 330,310 350,247 480,240 600,252 640,290 680,330 690,365 600,385 565,430 555,474
  ground 230,480 230,420 130,370 90,320 0,290 100,240 380,225 600,225 690,290 740,370 640,395 600,480
  hole 120,250 200,240 310,245 320,290 215,300 130,285
- scale 470:110 240:74
+ scale 470:110 240:69
  start 345,415
  light 782,40,.9,1500,ffdca0
  fx leaves
  amb .5 0 .2 .5
- npc orsha 480,330 199 "Orsha" 390,372
- npc tobin 610,322 187 "Tobin" 530,366 if tobin_ally
+ npc orsha 480,330 192 "Orsha" 390,372
+ npc tobin 610,322 181 "Tobin" 530,366 if tobin_ally
  hot fire 115,235,320,297 345,322 "Small fire" use
  hot sea 600,140,854,380 640,322 "The sea" use
  bead 12 422,262
@@ -1690,6 +1690,7 @@ scene road "The Road"
  end
  on meet singer archive_done
   nar "One could hear the ballad singer from a great distance, and wished that it were greater."
+  say singer "Oh, the fearsome beast with eyes of flame came down the hill, and none knew its name! It ate the goat, the cart, the queen, and its terrible tail was a terrible green!"
   say singer "The fearsome beast with eyes of flame! Hm. Flame. Shame. Name. You, sir. What rhymes with green?"
   menu
    opt "Seen."
