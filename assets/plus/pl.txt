@@ -491,6 +491,16 @@ Revised gameplay	Poprawiona rozgrywka
 Travel	Podróż
 No other known place can be reached from here	Stąd nie da się dotrzeć do innego znanego miejsca
 The way is closed at the moment	Droga jest teraz zamknięta
+Pointer size	Wielkość kursora
+Painted detail in HD	Malowane detale w HD
+Yes? What is it?	Tak? O co chodzi?
+The road does not walk itself. Shall we go?	Droga sama się nie przejdzie. Ruszamy?
+Hrm. Mind where you put that claw.	Hrm. Uważaj, gdzie pchasz ten pazur.
+Quiet. I was listening to the wind.	Cicho. Słuchałem wiatru.
+There is a drum right beside me. Hit that.	Tuż obok stoi bęben. W niego sobie stukaj.
+My jailers had better manners. Almost.	Moi strażnicy mieli lepsze maniery. Prawie.
+Once more, and I keep the finger.	Jeszcze raz i zatrzymam ten palec.
+Fine. I can wait until dawn. Can you?	Dobrze. Mogę czekać do świtu. A ty?
 Stout branch	Mocna gałąź
 Thick as my arm. It would carry a wagon.	Gruba jak moje ramię. Uniosłaby wóz.
 Bundle of reeds	Wiązka trzcin
