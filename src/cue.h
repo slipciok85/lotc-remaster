@@ -35,6 +35,11 @@ static const Cue CUES[]={
  {29,2695,8,"beast",.5f,.95f,0},{29,2695,16,"beast",.6f,1.06f,0},{29,2695,38,"beast",.45f,1.f,0},{29,2695,50,"clash",.45f,1.05f,0},{29,2695,52,"beast",.65f,.94f,0},{29,2695,62,"thud",.6f,.85f,0},{29,2695,64,"clash",.5f,.9f,0},{29,2695,74,"beast",.55f,1.05f,0},{29,2695,78,"thud",.5f,.95f,0},{29,2695,92,"beast",.6f,.98f,0},{29,2695,102,"clash",.4f,1.f,0},
  {29,3040,8,"beast",.5f,.95f,0},{29,3040,16,"beast",.6f,1.06f,0},{29,3040,38,"beast",.45f,1.f,0},{29,3040,50,"clash",.45f,1.05f,0},{29,3040,52,"beast",.65f,.94f,0},{29,3040,62,"thud",.6f,.85f,0},{29,3040,64,"clash",.5f,.9f,0},{29,3040,74,"beast",.55f,1.05f,0},{29,3040,78,"thud",.5f,.95f,0},{29,3040,92,"beast",.6f,.98f,0},{29,3040,102,"clash",.4f,1.f,0},
  {29,2061,2,"beast",.45f,.95f,0},{29,2061,21,"beast",.7f,1,0},{29,2061,28,"thud",.5f,1,0},{29,2061,31,"thud",.6f,.85f,0},{29,2061,37,"beast",.5f,1.06f,0},{29,2061,38,"clash",.8f,.95f,0},{29,2061,40,"thud",.55f,.9f,0},
+ // The runaway flying chicken over the peak: the game has nine recordings of its cackle and plays two. Each flight now has the one
+ // that was made to its length (@: a recording of the game itself, by number).
+ {51,1572,0,"@1578",1,1,0},{51,1548,0,"@1579",1,1,0},{51,1549,0,"@1580",1,1,0},{51,1573,0,"@1581",1,1,0},{51,1550,0,"@1583",1,1,0},{51,1555,0,"@1584",1,1,0},{51,1553,0,"@1585",1,1,0},{51,1570,0,"@1584",1,1,0},{51,1571,0,"@1580",1,1,0},
+ // Thrall turns away for a private matter (one of the gestures that were left out)
+ {209,14629,18,"stream",.5f,1,0},{209,14630,18,"stream",.5f,1,0},{210,14629,18,"stream",.5f,1,0},{210,14630,18,"stream",.5f,1,0},
  {30,2194,1,"beast",.8f,.97f,4},
  // hot springs: the ice gives way
  {32,2347,0,"melt",.9f,1,0},{32,1345,5,"steam",.5f,1,7},{32,1415,5,"steam",.4f,1.1f,9},{32,1380,10,"steam",.5f,.9f,8},
@@ -46,3 +51,7 @@ static const Cue CUES[]={
  {105,28138,8,"spring",.8f,1,0},{105,28138,32,"thud",.25f,1.4f,0},{105,28138,40,"hatch",.85f,1,0},{105,28190,5,"snake",.5f,1.1f,0},{105,28190,23,"flame",.9f,1,0},
  {129,28149,13,"spear",.85f,1,0},{129,28184,12,"teeth",.8f,1,0},{129,28232,14,"shield",.85f,1,0},
 };
+// The same for the three short films of the last shot, which are partly silent: film, second.
+struct FilmCue{short film;float at;const char*snd;float vol,rate;};
+static const FilmCue FILMCUES[]={{251,.35f,"rope",.35f,1.25f},{251,5.45f,"search",.5f,1},{251,5.9f,"shield",.35f,.9f},{251,7.35f,"thud",.45f,1.2f},{251,7.38f,"glass",.12f,.8f},
+ {252,.35f,"rope",.35f,1.25f},{252,1.6f,"rope",.3f,1.4f},{252,3.9f,"stream",.35f,.8f},{252,5.4f,"stream",.25f,.7f},{253,.35f,"rope",.35f,1.25f}};

@@ -470,11 +470,9 @@ Travel map	Mapa podróży
 The Castle	Zamek
 The Snowy Mountains	Śnieżne góry
 The Black Fortress	Czarna twierdza
-Opening film	Film otwierający
-Final	Ostateczny
-First version	Pierwsza wersja
-Restored content	Przywrócone sceny
+Restored content	Przywrócona zawartość
 Film subtitles added	Dodano napisy do filmów
+Cleaned recordings	Oczyszczone nagrania
 Stout branch	Mocna gałąź
 Thick as my arm. It would carry a wagon.	Gruba jak moje ramię. Uniosłaby wóz.
 Bundle of reeds	Wiązka trzcin

@@ -1,7 +1,7 @@
 // Subtitles for the films, included inside struct App. The game's files hold the spoken lines of eleven films and the frames
 // at which each of them begins and ends, but the finished game never showed them. They are read from the player's own files.
 // Films without such a table take their lines from campaign-films.txt, a separate file of the player's, if it is there.
-struct FilmLine{float a,b;int who;S en,pl;}; std::vector<FilmLine> filmL; int filmN=-1,filmBase=0; bool openFirst=false,moreGest=true; // openFirst: the opening made from the first screenplay
+struct FilmLine{float a,b;int who;S en,pl;}; std::vector<FilmLine> filmL; int filmN=-1,filmBase=0; bool moreGest=true; // everything that was found in the files and brought back, the opening made from the first screenplay too
 static S filmText(const Blob&b){S s;for(u32 i=2;i<b.n&&b.p[i];i++)if(b.p[i]=='\r'||b.p[i]=='\n')s+=' ';else s+=(char)b.p[i];s=Engine::plain(s);S r;for(char c:s)if(c!=' '||(!r.empty()&&r.back()!=' '))r+=c;return r;}
 void filmExtra(int n){ std::vector<S> d={home,game};if(char*b=SDL_GetBasePath()){d.push_back(b);SDL_free(b);}for(auto&p:d){std::vector<u8> v;if(!readFile((p.empty()||p.back()=='/'||p.back()=='\\'?p:p+"/")+"campaign-films.txt",v)||v.size()>(1u<<20))continue;std::istringstream is(S(v.begin(),v.end()));S l;while(std::getline(is,l)){while(!l.empty()&&l.back()=='\r')l.pop_back();if(l.empty()||l[0]=='#')continue;std::vector<S> c;size_t k=0;for(;;){size_t t=l.find('\t',k);c.push_back(l.substr(k,t==S::npos?t:t-k));if(t==S::npos)break;k=t+1;}if(c.size()<4||atoi(c[0].c_str())!=n)continue;filmL.push_back({(float)atof(c[1].c_str()),(float)atof(c[2].c_str()),0,c[3],c.size()>4?c[4]:S()});}
     if(!filmL.empty())return;} }
