@@ -55,7 +55,7 @@ Command line: `lotc-remaster --game <folder>`. Settings and saves live in the us
 *New Game* stays the original campaign. *New Game+* is the same campaign with a second story beside it, *The Drum of Names*: the search for the broken drum of a small, forgotten clan. All its places, characters, puzzles, texts, voices and music are new and made for this project.
 
 * twelve painted places and seven new characters with voices, a narrator, seven painted story scenes between the chapters, two long pieces of music and ten short tunes
-* twelve puzzles, each with a harder variant in *Hard*
+* twelve puzzles, each a close look at a painted place of its own (the cover of a locked book, a potter's bench at sunset, a frozen basin, a swamp by night), each with a harder variant in *Hard*
 * answers to questions that the campaign leaves open: what the black ale does and who pays for it, why the child was spared, why the old warchief sat alone in the woods, how one leader was caught without a fight, and what became of the dragons
 * choices that are remembered: helpers, second solutions, a camp that grows, different endings
 * changes in known places of the campaign: visitors, traces and thoughts
@@ -70,7 +70,7 @@ The people met on the road, all drawn and animated for this project:
 
 ![The ten meetings on the road, moving](docs/meetings.webp)
 
-![Four of the puzzles](docs/puzzles.jpg)
+![Eight of the twelve puzzles, each in its own painted place](docs/puzzles.jpg)
 
 In the new story the hero has an orc voice of his own, made for this project; it is not the voice of the original game and can be switched off (Options, Gameplay). His lines are listed in `assets/plus/me.txt`: line *n* is the recording `me<n>.mp3`, so your own recordings can take their place before `tools/pack-plus.py` is run. Open it from the glowing cairns in the campaign. After the last video of the campaign the story comes to its own end.
 
