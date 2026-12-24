@@ -1,0 +1,142 @@
+# Revised gameplay: what the hero says when he does not get on, what people say later in the story, and remarks in one hard place.
+# Original text, written for this project. Conditions: +N carries the thing, -N does not, *N had it once, !N never had it,
+# @P was in place P, ^P was not, &name sees it here, ~name does not, %word heard it here. The first tip that fits is used.
+tip 1,2|&Dagger !6 *9|He dropped his dagger. He will not miss it for a while.
+tip 1|+5 &Lock|A rock in a sock. Let us see what the lock says to that.
+tip 1|^2 !5|That lock is older than I am. One good blow would finish it.|The rock is too small to swing, and the sock is too soft. Together they might be something.
+tip 1,2|+8|This mop drips on everything it touches. The stairs, for instance.
+tip 1,2|+7|The guards come running down those stairs. They should slip.|This mop is much too dry. The hole in the floor of my cell has never been dry.
+tip 1,2|+9 !6|The stairs are ready. Now somebody has to come running.|The guards hate noise from my cell. Good.
+tip 1,2|@2 !7|A mop. I have scrubbed this floor for years. For once it can help me.
+tip 1,3|+6 ^4|There is a door in the guardroom, and light under it. Somebody forgot to lock it.
+tip 4|+6 !12|The key is stuck. A thin blade could move it.
+tip 4|+12|A small key for a small lock. The drawer, perhaps.
+tip 4|!11|With the robe of the chaplain nobody would look at me twice.
+tip 1,3,4|*11 *13 ^5|I have what I came for. The storeroom has a window.
+tip 2|+10|If the crate stood on the platform, I could reach the window.
+tip 2|*12 !10|The window is open, and too high for me. That crate would bear my weight.
+tip 5|+11|An orc on this wall is a target. A cleric with a mop is nobody.|The robe, the gloves and the mop. I should put on all of them.
+tip 5|+13|An orc on this wall is a target. A cleric with a mop is nobody.|The robe, the gloves and the mop. I should put on all of them.
+tip 5|+15|The gargoyle belongs in the catapult. The wall will do the rest.
+tip 5|+5|The guards need something else to look at.|That window would break beautifully, and loudly.
+tip 5|!15|A catapult, and nothing to throw. That gargoyle looks heavy enough.
+tip 7,8|!16|That goblin will only listen to somebody who helps him.|He forgets his work when somebody mentions the gnomes.
+tip 7,8,9,11,129|*16 !18 !17|The gnomes guard their door with light. A mirror would send it back, but not from my hand.|There is a dead orc at the broken bridge. He carried a spear.
+tip 7,8,9,11,129|+17 +14|The mirror from the robe, on the end of the spear. That would keep my hands whole.
+tip 11|+18|Three lamps, and one mirror on a stick. One lamp at a time.
+tip 7,8,9,129|+18 !78|Now to the door of the gnomes, and their lamps.
+tip 6,7|*15 ^8|Somebody is cursing up on the mountain path. I like him already.
+tip 12|&Glass_Powder !79|The orb is powder now. Powder can be useful.
+tip 12|+79|Some machine in there runs on oil. A little glass in the oil, and it runs no more.
+tip 12|+78 +80|That plate hides a hole, and the goblin's rotating thing would fit it.|Whatever comes down on that doormat could crush stone. Or glass.
+tip 12|+78|Whatever comes down on that doormat could crush stone. Or glass.
+tip 12|!80|The gnomes lock everything with machines. The goblin leaves his tools lying around.
+tip 13|&Snagglebag +6|I am not going to hang in a bag. I still have the dagger.
+tip 13|!29|The gnomes must look somewhere else while I take the plans.|If the pigs were in the air, nobody would watch the table.
+tip 7,8,11,12|+29|I have the plans. The goblin owes me a flight.
+tip 6,7,8,9,11,12|*29 -29 ^14|The zeppelin flies again, and the goblin has a debt to pay. I should tell him where I want to go.
+tip 13|+29|I came in through a hole. Something that flies could take me out again.|Start the pigs once more, and hold on to one.
+tip 15,16,18,19|+19|Somebody who sells things would give me something for this necklace.|There is a trader in the village. He lives behind the smithy.
+tip 15,16,19|+37 !30|That bucket hangs on a rusty chain, and I have a saw.
+tip 7,8,11,12,13,15,16,18,19|+30|An empty bucket. I know a cask that is not empty.|The gnomes keep black ale in their workshop. It would please a thirsty orc.
+tip 7,8,11,12,13,15,16,17,18,19|+31|They will let me sit at their fire if I bring what is in this bucket.
+tip 17|+33 !32|The ogres forget everything when there is meat on the fire.
+tip 15,16,17,18,19|+32|The cards. The orcs at the campfire wanted a game, and one of them has something to trade.
+tip 16,19|*31 !32|They have meat and drink, and nothing to do. The ogres have a deck of cards.
+tip 17|*33 -33 !32|Now they only look at the meat. The cards, quickly.
+tip 16,17|*31 !33 !32|The ogres are hungry. The orcs at the campfire have more meat than they can eat.
+tip 19|!31|No stranger sits at that fire for free. They look thirsty.|The well has a bucket, and the gnomes have a cask.
+tip 15,16,17,18,19,20|+36|A claw made for fighting. I know a troll who collects such things.
+tip 15,16,17,18,20|+35|This book is full of ogre spells. Its owner will want it back.
+tip 16,17,19|*35 -35 !34|The ogres forget everything when there is meat on the fire.|Another leg of meat for the fire, and that bone is mine.
+tip 7,8,11,12,22,23,24,25,26,27|+27|It would burn if the rag were soaked in something better than water.|The gnomes spill oil all over their doorstep.
+tip 22|+20|I will not walk down that slope. I will ride.|My shield is round and smooth.
+tip 22,23,24,25,26|+26 +24|A branch and a damp rag. That is half of a torch.
+tip 22,23,25,26|+28 +40|A torch, and something that makes sparks. I know what to do with those.
+tip 22,23,25,26|+82|That beast is afraid of one thing only, and I am holding it.
+tip 22,23,24,25,26,27|!26 !28|That beast does not fear me. It may fear fire.|There is a broken branch by the waterfall, and a rag in a saddle bag.
+tip 23,25,26,29|+55|This horn is long and hard. It could touch that trap for me.
+tip 22,23,24,25,26,27|*82 ^28|That hunter did not thank me. His people live behind the white door.
+tip 23,24,25,26,27,28|*28 !55 @28 !42|That trap bites whatever touches it, and I like my hand.|Something long and hard. The snow beasts lose their horns when they fight.
+tip 23,24,25,26|+41 !38|That big wolf guards the carcass. He would rather have fresh meat.
+tip 23,24,25,29,30|+38|A bladder holds water. It is an ugly bottle, but it is a bottle.
+tip 23,29,30|+39|They stand on that smooth stone all day. They should slip.|In this cold, water does not stay water for long.
+tip 30|*39 -39 ^31|The way is free. I should not wait until they are on their feet again.
+tip 29,30|!38 @28|I cannot beat them all. They would have to slip.|Water on that stone would turn to ice at once.
+tip 31,32|+42 !58 !57|The ax is locked in ice. Cold will not give it to me, but heat might.|Something steams under the ice next door. The trap would bring that heavy stalactite down.
+tip 32|*57 -57 !58|The water is only warm now. I can put my arm into it.
+tip 31,32|+57|The ax lies in hot water. I need something cold in there.
+tip 31,32|!58|The ax is locked in ice. The water next door could free it.
+tip 31|+58 !43|I have the ax of my father. Nobody stands in my way now.
+tip 28|*58 !43|The shaman left something here, and he looked at me when he did.
+tip 28,27,23,8,22|+43 +34|The scroll asks for a bone. I have carried one all this time.
+tip 28,27,23,8,16,17|+43|The scroll asks for a bone. The ogres left one by their fire.
+tip 7,8,9,27,28|+44|Bridge of Bone. I know a chasm that has lost its bridge.
+tip 7,8,9,10,33|+45 +21|The scroll wants something of the one I am to become. I have a scalp.
+tip 7,8,9,10,33|+45|The scroll wants something of the one I am to become. The old orc keeps dwarf scalps.
+tip 8,9,10,33|+46|The dwarves would shoot an orc. They would not shoot a dwarf.
+tip 37|+59 +68|First the iron into the pot, and the keg into the mold. Then the handle.
+tip 33,34,35|+59|I have the shaft. Now back to the forge.
+tip 37|+59|The metal is soft. The shaft has to go in before it cools.
+tip 34,35,37|+60|The hammer is ready, and the Captain is not a patient dwarf.
+tip 33,34,35,37,39|@35 !60 +68 !59|A hammer needs a handle, and no broomstick will do.|That bolt outside is as thick as a tree. My ax could cut it.
+tip 37|@35 !60 +68|Molten iron needs a shape to fill.|An empty powder keg would do. Then the handle, and the pot pours.
+tip 35,37,39|@35 !60 !68|The Captain wants a hammer as heavy as a cannon. So I need iron.|The balls beside the cannons would melt.
+tip 27,29,30,31,33|+49 +2|The scroll and my picture belong together.
+tip 27,29,30,31,33|+49|The scroll wants my picture. I have never sat for one.|My face hangs on a poster in the forest, and the stone in the ice tomb has pictures cut into it.
+tip 23,27,29,30,31,33,34,35|+50|Now I can stand in two places at once. The gryphon should see the other one.
+tip 38|+50|The gryphon looks at me all the time. It should look at me somewhere else.
+tip 34,35,38|!50 !64 *60|She will not let me near the egg. I would have to stand in two places at once.|There were two hand prints in the stone where I found the ax.
+tip *|+64 ^41|I have the egg. They are waiting for it behind the white door.
+tip 47|+81 !72|Something is buried here, and I have the shovel.
+tip 47|!81 !72|Something is buried here. My hands are not enough.|The dwarves keep a shovel beside their coal.
+tip 33,34,35,36,47|+72|I will never wear this. Somebody in the dwarves' tailor shop might.
+tip 33,34,35,36,47|+61|Dragon scales. A shield of these would laugh at fire.|The tailors of the dwarves work with harder things than cloth.
+tip 47|+62|Her fire would burn me to the bone. The shield should be in front of me, not on my back.
+tip 27,33,34,35,36,40,41,42,46|@41 ^47|I promised dragons. There is an island on the goblin's map, and nobody wants to fly there.
+tip 27,33,34,35,36,40,41,42,46|+62 !70|The shield is ready. She is waiting on the shore, and she is not patient.
+tip 27,33,40,41,42,43,44,46,47|+70|Something in the swamp glows in the dark, and I have an empty lantern.
+tip 42,43|!71|Torches die down there. I need a light that lives.
+tip 43|+71|The eels give light enough. Down we go.
+tip 40,42,43,44,45,46|+47 +69|The scroll wants a part of the dead one. I have his hand.
+tip 40,42,43,44,45|+47|The scroll wants a part of the dead one. He would not miss a hand.
+tip 40,42,44,45,46|+48|I should read this where the ground is soft and the dead have far to walk. The swamp.
+tip 40,42,44,45,46|+51 +22|This scroll wants something rotten. I have been carrying it for much too long.
+tip 40,42,44,45,46|+51|This scroll wants something rotten. The gnomes had a carcass at their door.
+tip 40,42,43,44,46|*48 -48 !51|The Death Knight is gone. His crypt had more than one scroll.
+tip 27,33,40,41,42,43,44,45,46,47,48|+52|Those gates are iron. Even iron decays.
+tip 50|&Dead_Cow|The master swallows his cows whole. There is room in a cow.|My ax first. Then I hold my breath.
+tip 51,52||He wakes up for food, and only for food. The cows are in the hall.
+tip 53|!73|His dinner is still floating here. I should reach into it more than once.
+tip 53|%self73 +42|That organ makes the sparks. The trap would hold it shut.
+tip 53|%self73|Up, and out. Before he feels better.
+tip 53|+73|This kept the pigs in the air. I should put it on.
+tip 54|+58 !75|The guard on the tower has seen me. I need to stop him from here.|My ax flies as far as his voice.
+tip 55|+76|It will fly, and then it will explode. The tower is a good place for both.
+tip 55|+73 +75|The keg and the jet pack. What a terrible idea. I like it.
+tip 55|+73|The jet pack is nearly empty, and this yard is full of powder.
+tip 57|+74|There are two of them. I need something bigger than a bolt.|The casks first. Then the candles above them.
+tip 57|+54|Eternal damnation. They have earned it, both of them.
+tip 57|+53|The scroll wants blood. That bowl is full of it.
+tip *||Maybe the answer is not here. I should look somewhere else, or look at what I carry.
+note 53|!73|Everything that he swallowed lies in these juices. Some of it must still be good for something.
+note 53|!73 %Ogden|There is more down here. I can feel it against my legs.
+note 53|+73|This is what kept the pigs in the air. It might carry an orc. Once.
+note 53|%self73 +42|That organ lights his fire. With something tight around it, he would choke on his own gas.
+use 53/2|!73|me:Too steep, and much too wet. I would have to fly.
+talk 34/1|*60 -60|dwa:The Captain slept with that hammer last night. In his arms.|me:I am happy for them both.
+talk 34/1|*64|dwa:Somebody has been at the eggs. We think that it was a fox.|me:Up here?|dwa:A very brave fox.
+talk 34/2|@47|dwb:Ye smell o' dragon, laddie.|me:It is a new soap.
+talk 34/3|*60 -60|dwc:Never trust a dwarf with a clean beard. And yours is very clean.|me:I will drop some breakfast into it.
+talk 36/2|*62|sea:How is the shield holding, handsome?|me:It is warm. I am not.|sea:Bring it back when ye want it polished.
+talk 36/3|*62|sti:And a saddle for ye? What is it that ye ride?|me:Mostly a zeppelin.|sti:Then ye need a strap, not a saddle.
+talk 18/1|@23|ora:You are still walking around? They all sit down sooner or later.|me:I have been sitting for twenty years.
+talk 18/1|@41|ora:They say that the clans are gathering. There is always somebody who says that.|me:This time somebody came.|ora:Then keep a place for me at the fire.
+talk 18/2|*58|orb:That ax. I knew an ax like that once, and the orc who carried it.|me:Then stand up, and look at who carries it now.|orb:Tomorrow. Ask me again tomorrow.
+talk 20/1|+58|zul:That ax is Frostwolf work. Name your price.|me:My father paid it.|zul:Then I cannot afford it.
+talk 20/1|+62|zul:Dragon scales! Real ones! And you hang them on your arm.|me:You did not stand where I stood.
+talk 28/1|@34|bae:You smell of iron and beer. So it is true. You walked among the dwarves.|me:They gave me work to do.|bae:They never gave me anything but holes in my shield.
+talk 28/2|+64|zar:An egg. We asked for one, and nobody thought about what comes after.|me:Keep it warm. I think that is how it begins.
+talk 41/2|+62|kil:That is no orcish shield.|me:The dwarf who made it braids her armpits.|kil:I have one eye, boy. Today I am glad that it is only one.
+talk 41/3|@42|kar:Every time you come back there is less fear in your eyes.|me:I leave it in the zeppelin.|kar:Then the goblin must have plenty of it by now.
+talk 41/3|*69|kar:You smell of graves.|me:I shook hands with a dead man.|kar:And?|me:I kept the hand.

@@ -13,8 +13,6 @@ An unofficial, from-scratch engine for *Warcraft Adventures: Lord of the Clans* 
 | Windows 10 / 11 | [LotC-Remaster-Windows.zip](https://github.com/slipciok85/lotc-remaster/raw/downloads/LotC-Remaster-Windows.zip) |
 | Linux (64-bit) | [LotC-Remaster-Linux.tar.gz](https://github.com/slipciok85/lotc-remaster/raw/downloads/LotC-Remaster-Linux.tar.gz) |
 
-While this repository is private, the links work only for people who have access to it and are signed in to GitHub.
-
 ## Install
 
 1. Unpack the program anywhere.
@@ -52,8 +50,14 @@ Command line: `lotc-remaster --game <folder>`. Settings and saves live in the us
 - **The original title** stands over the main menu. It is read from the opening film of your own copy and enlarged on your computer; it is not part of this program.
 - **The hero waits in the camp of the main menu.** He stands beside the drum, scaled to it and lit by the fire, and every now and then he stretches, scratches his head, looks out over the valley or kneels down. These are his own movements from the game: they are read from your copy, enlarged on your computer (once, in the background) and are not part of this program.
 - **Subtitles** with size control, and a log of everything said so far. The films have them as well: the lines and their times lie in the files of the game, but it never showed them. A few films have no lines there; they are read from a file `campaign-films.txt`, if you have one (`film <tab> from <tab> to <tab> English <tab> Polish`, times in seconds).
-- **Found in the files and brought back:** the first opening film, made from the first screenplay with its own voices, and now told as a memory inside the later one: a new game begins with one opening made of both, at one pace from beginning to end; more than thirty gestures of the waiting hero in two files that nothing opens (the game uses four); a pile of garbage in the first cell that can be searched; flies about the orc who drinks; one more round of the snow beasts on the pass, in which they leap and crack their heads together; seven recordings of the runaway mechanical chicken, one for each flight that was silent; five lines that nobody could hear or read (three of them were never recorded and have new voices, which imitate no actor). Some eighty scenes that were drawn but never got a sound have one now, set to the frame at which something happens: a rope ladder, beasts that wrestle, hounds, lightning, a fall in deep snow. All of it is on from the start and has one switch: *Gameplay, Restored content*. With the switch off a new game begins with the later opening film alone.
+- **Found in the files and brought back:** the first opening film, made from the first screenplay with its own voices, and now told as a memory inside the later one: a new game begins with one opening made of both, at one pace from beginning to end; more than thirty gestures of the waiting hero in two files that nothing opens (the game uses four); a pile of garbage in the first cell that can be searched; flies about the orc who drinks; one more round of the snow beasts on the pass, in which they leap and crack their heads together; seven recordings of the runaway mechanical chicken, one for each flight that was silent; five lines that nobody could hear or read (three of them were never recorded and have new voices, which imitate no actor). More than eighty scenes that were drawn but never got a sound have one now, set to the frame at which something happens: a rope ladder, beasts that wrestle, hounds, lightning, a fall in deep snow. All of it is on from the start and has one switch: *Gameplay, Restored content*. With the switch off a new game begins with the later opening film alone.
 - **Finished where the game was not:** closing titles over the sign of the clan and with drums, as the screenplay asks (the picture is taken from the last film of your own copy); quiet music written for six films that had none, each tune made for what its film shows and kept under the voices.
+- **Revised gameplay**, on from the start, with one switch (*Gameplay, Revised gameplay*); the puzzles and their solutions stay as they were.
+  - *The hero helps himself.* After three vain attempts, or at once with H, he says a thought about what is still to be done; first a hint, then a plainer one. Not in Hard.
+  - *Less travelling back and forth.* T (or a press of the right stick, or *Travel* in the pause menu) opens a list of the known places that can be reached; the hero goes there at once, by the game's own roads. Films on the way that you have not seen are still shown.
+  - *The stomach of the dragon* explains itself: he says what he sees there, what the acid does, and why a thing did not work.
+  - *People notice what has happened.* On a later visit they have new words for him: 26 lines in new voices, which imitate no actor.
+- **Slips mended:** misspellings in the English subtitles of the campaign (seventeen of them), five sounds that the scripts call for but the files do not contain, and a way to lose the pointer for good by taking a thing from the bag while the hero walks out of the picture.
 - **Text in English or Polish** (Options, Language): menus, interface, hints, puzzles and all of New Game+; voices stay English. The names of things and people in the original campaign are in Polish as well. Its conversations belong to the game, so they are not included: with a file `campaign-pl.txt` in the game folder (lines of `16 hex digits <tab> text`, see `src/lang.h`) they are shown in Polish too; the file is kept beside the settings, so it is needed only once.
   - *Po polsku:* menu, interfejs, New Game+ i nazwy przedmiotów są w grze od razu (Options, Language). Rozmowy z kampanii gra bierze z pliku `campaign-pl.txt`, jeśli go masz: wystarczy wkleić go do folderu programu albo do folderu gry; można go też przeciągnąć na okno gry.
 - Quick save, autosave, ten save slots with pictures, skippable videos, fast-forward, finish-walking, highlight of everything you can interact with.
@@ -97,6 +101,8 @@ In the new story the hero has an orc voice of his own, made for this project; it
 | Finish walking | Double click | RT |
 | Speed up | Hold F | LT |
 | Quick save / load | F5 / F9 | L3 / menu |
+| A thought of the hero (hint) | H | |
+| Travel to a known place | T | R3 |
 | Conversation log | L | Back |
 | Menu, skip a video | Esc | Start |
 | Art style / 16:9 / fullscreen / screenshot | F2 / F3 / F11 / F12 | |
@@ -123,6 +129,8 @@ Packages for both: `tools/package.sh`.
 | `src/interp.h` | Smooth camera moves in videos |
 | `src/montage.inl` `src/tween.h` | The opening made of two films, and the pictures between its drawings |
 | `src/credits.inl` | Closing titles |
+| `src/revise.inl` `assets/plus/revised.txt` | Revised gameplay: thoughts of the hero, travel, later words |
+| `src/cue.h` | Sounds for scenes that have none |
 | `assets/menu.dat` | Menu animation (original artwork) |
 
 ## Credits

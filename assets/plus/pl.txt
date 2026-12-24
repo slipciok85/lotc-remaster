@@ -487,6 +487,10 @@ New voices, sounds and music made with	Nowe głosy, dźwięki i muzyka powstały
 Restoration of the films, in copies that have it	Odnowienie filmów, w kopiach, które je mają
 Unofficial fan remaster. Not affiliated with or endorsed by Blizzard Entertainment.	Nieoficjalny remaster fanowski. Bez związku z Blizzard Entertainment i bez jego poparcia.
 Thank you for playing	Dziękujemy za grę
+Revised gameplay	Poprawiona rozgrywka
+Travel	Podróż
+No other known place can be reached from here	Stąd nie da się dotrzeć do innego znanego miejsca
+The way is closed at the moment	Droga jest teraz zamknięta
 Stout branch	Mocna gałąź
 Thick as my arm. It would carry a wagon.	Gruba jak moje ramię. Uniosłaby wóz.
 Bundle of reeds	Wiązka trzcin
@@ -1247,6 +1251,200 @@ Ha! You see? ... Wait. Which one of us was he agreeing with?	Ha! Widzisz? ... Za
 They were still arguing when they passed out of hearing. But the boat was moving, and it was moving west.	Kłócili się jeszcze, gdy przestało ich być słychać. Ale łódź się ruszała, i to na zachód.
 You are both right. Cut the boat in half.	Obaj macie rację. Przetnijcie łódź na pół.
 ... He is worse than you are. Pick up your end.	... On jest gorszy od ciebie. Bierz swój koniec.
+He dropped his dagger. He will not miss it for a while.	Upuścił sztylet. Przez jakiś czas nie zauważy braku.
+A rock in a sock. Let us see what the lock says to that.	Kamień w skarpecie. Zobaczmy, co na to kłódka.
+That lock is older than I am. One good blow would finish it.	Ta kłódka jest starsza ode mnie. Jeden porządny cios by ją dobił.
+The rock is too small to swing, and the sock is too soft. Together they might be something.	Kamień jest za mały, żeby się nim zamachnąć, a skarpeta za miękka. Razem mogłyby się na coś przydać.
+This mop drips on everything it touches. The stairs, for instance.	Ten mop kapie na wszystko, czego dotknie. Na przykład na schody.
+The guards come running down those stairs. They should slip.	Strażnicy zbiegają po tych schodach. Powinni się poślizgnąć.
+This mop is much too dry. The hole in the floor of my cell has never been dry.	Ten mop jest o wiele za suchy. Dziura w podłodze mojej celi nigdy nie była sucha.
+The stairs are ready. Now somebody has to come running.	Schody są gotowe. Teraz ktoś musi po nich przybiec.
+The guards hate noise from my cell. Good.	Strażnicy nie znoszą hałasu z mojej celi. I dobrze.
+A mop. I have scrubbed this floor for years. For once it can help me.	Mop. Latami szorowałem tę podłogę. Raz może mi pomóc.
+There is a door in the guardroom, and light under it. Somebody forgot to lock it.	W wartowni są drzwi, a pod nimi światło. Ktoś zapomniał je zamknąć.
+The key is stuck. A thin blade could move it.	Klucz się zaciął. Cienkie ostrze mogłoby go ruszyć.
+A small key for a small lock. The drawer, perhaps.	Mały klucz do małego zamka. Może szuflada.
+With the robe of the chaplain nobody would look at me twice.	W szacie kapelana nikt nie spojrzałby na mnie dwa razy.
+I have what I came for. The storeroom has a window.	Mam to, po co przyszedłem. W składziku jest okno.
+If the crate stood on the platform, I could reach the window.	Gdyby skrzynia stała na podeście, sięgnąłbym okna.
+The window is open, and too high for me. That crate would bear my weight.	Okno jest otwarte, ale za wysoko. Ta skrzynia by mnie utrzymała.
+An orc on this wall is a target. A cleric with a mop is nobody.	Ork na tym murze to cel. Kleryk z mopem to nikt.
+The robe, the gloves and the mop. I should put on all of them.	Szata, rękawice i mop. Powinienem włożyć wszystko.
+The gargoyle belongs in the catapult. The wall will do the rest.	Miejsce gargulca jest w katapulcie. Resztę załatwi mur.
+The guards need something else to look at.	Strażnicy muszą popatrzeć na coś innego.
+That window would break beautifully, and loudly.	To okno rozbiłoby się pięknie i głośno.
+A catapult, and nothing to throw. That gargoyle looks heavy enough.	Katapulta i nic do rzucania. Ten gargulec wygląda na dość ciężki.
+That goblin will only listen to somebody who helps him.	Ten goblin wysłucha tylko kogoś, kto mu pomoże.
+He forgets his work when somebody mentions the gnomes.	Zapomina o pracy, gdy ktoś wspomni o gnomach.
+The gnomes guard their door with light. A mirror would send it back, but not from my hand.	Gnomy pilnują drzwi światłem. Lustro by je odbiło, ale nie z mojej ręki.
+There is a dead orc at the broken bridge. He carried a spear.	Przy zawalonym moście leży martwy ork. Miał włócznię.
+The mirror from the robe, on the end of the spear. That would keep my hands whole.	Lustro z szaty na końcu włóczni. Wtedy ocalę ręce.
+Three lamps, and one mirror on a stick. One lamp at a time.	Trzy lampy i jedno lustro na kiju. Po jednej lampie naraz.
+Now to the door of the gnomes, and their lamps.	A teraz do drzwi gnomów i ich lamp.
+Somebody is cursing up on the mountain path. I like him already.	Ktoś przeklina na górskiej ścieżce. Już go lubię.
+The orb is powder now. Powder can be useful.	Z kuli został proszek. Proszek może się przydać.
+Some machine in there runs on oil. A little glass in the oil, and it runs no more.	Jakaś maszyna tam w środku chodzi na oleju. Trochę szkła w oleju i przestanie.
+That plate hides a hole, and the goblin's rotating thing would fit it.	Ta pokrywa zasłania otwór, a obrotowe coś goblina by do niego pasowało.
+Whatever comes down on that doormat could crush stone. Or glass.	Cokolwiek spada na tę wycieraczkę, zmiażdżyłoby kamień. Albo szkło.
+The gnomes lock everything with machines. The goblin leaves his tools lying around.	Gnomy zamykają wszystko maszynami. Goblin zostawia narzędzia byle gdzie.
+I am not going to hang in a bag. I still have the dagger.	Nie będę wisiał w worku. Wciąż mam sztylet.
+The gnomes must look somewhere else while I take the plans.	Gnomy muszą patrzeć gdzie indziej, kiedy będę brał plany.
+If the pigs were in the air, nobody would watch the table.	Gdyby świnie były w powietrzu, nikt nie pilnowałby stołu.
+I have the plans. The goblin owes me a flight.	Mam plany. Goblin jest mi winien lot.
+The zeppelin flies again, and the goblin has a debt to pay. I should tell him where I want to go.	Sterowiec znów lata, a goblin ma dług do spłacenia. Powinienem mu powiedzieć, dokąd chcę lecieć.
+I came in through a hole. Something that flies could take me out again.	Wszedłem przez dziurę. Coś, co lata, mogłoby mnie stąd wynieść.
+Start the pigs once more, and hold on to one.	Uruchomić świnie jeszcze raz i jednej się przytrzymać.
+Somebody who sells things would give me something for this necklace.	Ktoś, kto handluje, dałby mi coś za ten naszyjnik.
+There is a trader in the village. He lives behind the smithy.	W wiosce jest handlarz. Mieszka za kuźnią.
+That bucket hangs on a rusty chain, and I have a saw.	To wiadro wisi na zardzewiałym łańcuchu, a ja mam piłę.
+An empty bucket. I know a cask that is not empty.	Puste wiadro. Znam beczkę, która nie jest pusta.
+The gnomes keep black ale in their workshop. It would please a thirsty orc.	Gnomy trzymają w warsztacie czarne piwo. Ucieszyłoby spragnionego orka.
+They will let me sit at their fire if I bring what is in this bucket.	Pozwolą mi usiąść przy ogniu, jeśli przyniosę to, co jest w tym wiadrze.
+The ogres forget everything when there is meat on the fire.	Ogry zapominają o wszystkim, gdy mięso jest nad ogniem.
+The cards. The orcs at the campfire wanted a game, and one of them has something to trade.	Karty. Orkowie przy ognisku chcieli w coś zagrać, a jeden ma coś na wymianę.
+They have meat and drink, and nothing to do. The ogres have a deck of cards.	Mają mięso i picie, a nie mają co robić. Ogry mają talię kart.
+Now they only look at the meat. The cards, quickly.	Teraz patrzą tylko na mięso. Karty, szybko.
+The ogres are hungry. The orcs at the campfire have more meat than they can eat.	Ogry są głodne. Orkowie przy ognisku mają więcej mięsa, niż zdołają zjeść.
+No stranger sits at that fire for free. They look thirsty.	Obcy nie siada przy tym ogniu za darmo. Wyglądają na spragnionych.
+The well has a bucket, and the gnomes have a cask.	W studni jest wiadro, a gnomy mają beczkę.
+A claw made for fighting. I know a troll who collects such things.	Szpon stworzony do walki. Znam trolla, który zbiera takie rzeczy.
+This book is full of ogre spells. Its owner will want it back.	Ta księga jest pełna zaklęć ogrów. Właściciel będzie chciał ją odzyskać.
+Another leg of meat for the fire, and that bone is mine.	Jeszcze jeden udziec nad ogień i ta kość jest moja.
+It would burn if the rag were soaked in something better than water.	Paliłaby się, gdyby szmatę nasączyć czymś lepszym niż woda.
+The gnomes spill oil all over their doorstep.	Gnomy rozlewają olej po całym progu.
+I will not walk down that slope. I will ride.	Nie zejdę z tego zbocza. Zjadę.
+My shield is round and smooth.	Moja tarcza jest okrągła i gładka.
+A branch and a damp rag. That is half of a torch.	Gałąź i wilgotna szmata. To już pół pochodni.
+A torch, and something that makes sparks. I know what to do with those.	Pochodnia i coś, co krzesze iskry. Wiem, co z tym zrobić.
+That beast is afraid of one thing only, and I am holding it.	Ta bestia boi się tylko jednej rzeczy, a ja ją trzymam.
+That beast does not fear me. It may fear fire.	Ta bestia się mnie nie boi. Może przestraszy się ognia.
+There is a broken branch by the waterfall, and a rag in a saddle bag.	Przy wodospadzie leży złamana gałąź, a w torbie przy siodle jest szmata.
+This horn is long and hard. It could touch that trap for me.	Ten róg jest długi i twardy. Mógłby dotknąć pułapki za mnie.
+That hunter did not thank me. His people live behind the white door.	Ten łowca mi nie podziękował. Jego lud mieszka za białymi drzwiami.
+That trap bites whatever touches it, and I like my hand.	Ta pułapka gryzie wszystko, co jej dotknie, a ja lubię swoją rękę.
+Something long and hard. The snow beasts lose their horns when they fight.	Coś długiego i twardego. Śnieżne bestie gubią rogi, gdy walczą.
+That big wolf guards the carcass. He would rather have fresh meat.	Ten wielki wilk pilnuje padliny. Wolałby świeże mięso.
+A bladder holds water. It is an ugly bottle, but it is a bottle.	Pęcherz trzyma wodę. Brzydka butelka, ale butelka.
+They stand on that smooth stone all day. They should slip.	Cały dzień stoją na tym gładkim kamieniu. Powinny się poślizgnąć.
+In this cold, water does not stay water for long.	W tym mrozie woda długo nie zostaje wodą.
+The way is free. I should not wait until they are on their feet again.	Droga wolna. Nie powinienem czekać, aż znów staną na nogi.
+I cannot beat them all. They would have to slip.	Nie pokonam ich wszystkich. Musiałyby się poślizgnąć.
+Water on that stone would turn to ice at once.	Woda na tym kamieniu od razu zmieniłaby się w lód.
+The ax is locked in ice. Cold will not give it to me, but heat might.	Topór jest uwięziony w lodzie. Zimno mi go nie odda, ale ciepło może.
+Something steams under the ice next door. The trap would bring that heavy stalactite down.	Obok coś paruje pod lodem. Pułapka strąciłaby ten ciężki stalaktyt.
+The water is only warm now. I can put my arm into it.	Woda jest już tylko ciepła. Mogę włożyć w nią rękę.
+The ax lies in hot water. I need something cold in there.	Topór leży w gorącej wodzie. Muszę tam wrzucić coś zimnego.
+The ax is locked in ice. The water next door could free it.	Topór jest uwięziony w lodzie. Woda obok mogłaby go uwolnić.
+I have the ax of my father. Nobody stands in my way now.	Mam topór mojego ojca. Teraz nikt nie stanie mi na drodze.
+The shaman left something here, and he looked at me when he did.	Szaman coś tu zostawił i spojrzał przy tym na mnie.
+The scroll asks for a bone. I have carried one all this time.	Zwój żąda kości. Cały czas jedną noszę.
+The scroll asks for a bone. The ogres left one by their fire.	Zwój żąda kości. Ogry zostawiły jedną przy ogniu.
+Bridge of Bone. I know a chasm that has lost its bridge.	Most z Kości. Znam przepaść, która straciła most.
+The scroll wants something of the one I am to become. I have a scalp.	Zwój chce czegoś od tego, kim mam się stać. Mam skalp.
+The scroll wants something of the one I am to become. The old orc keeps dwarf scalps.	Zwój chce czegoś od tego, kim mam się stać. Stary ork trzyma skalpy krasnoludów.
+The dwarves would shoot an orc. They would not shoot a dwarf.	Krasnoludy zastrzeliłyby orka. Krasnoluda by nie zastrzeliły.
+First the iron into the pot, and the keg into the mold. Then the handle.	Najpierw żelazo do kotła, a beczułka do formy. Potem dźwignia.
+I have the shaft. Now back to the forge.	Mam trzonek. Teraz z powrotem do kuźni.
+The metal is soft. The shaft has to go in before it cools.	Metal jest miękki. Trzonek musi wejść, zanim ostygnie.
+The hammer is ready, and the Captain is not a patient dwarf.	Młot gotowy, a Kapitan nie jest cierpliwym krasnoludem.
+A hammer needs a handle, and no broomstick will do.	Młot potrzebuje trzonka, a kij od miotły nie wystarczy.
+That bolt outside is as thick as a tree. My ax could cut it.	Tamten bełt na zewnątrz jest gruby jak drzewo. Mój topór by go przeciął.
+Molten iron needs a shape to fill.	Stopione żelazo potrzebuje formy.
+An empty powder keg would do. Then the handle, and the pot pours.	Pusta beczułka po prochu wystarczy. Potem dźwignia i kocioł się przechyli.
+The Captain wants a hammer as heavy as a cannon. So I need iron.	Kapitan chce młota ciężkiego jak armata. Potrzebuję więc żelaza.
+The balls beside the cannons would melt.	Kule przy armatach dałoby się stopić.
+The scroll and my picture belong together.	Zwój i mój wizerunek należą do siebie.
+The scroll wants my picture. I have never sat for one.	Zwój chce mojego wizerunku. Nigdy do żadnego nie pozowałem.
+My face hangs on a poster in the forest, and the stone in the ice tomb has pictures cut into it.	Moja twarz wisi na plakacie w lesie, a w kamieniu w lodowym grobowcu wyryto obrazy.
+Now I can stand in two places at once. The gryphon should see the other one.	Teraz mogę stać w dwóch miejscach naraz. Gryf powinien zobaczyć tego drugiego.
+The gryphon looks at me all the time. It should look at me somewhere else.	Gryf cały czas na mnie patrzy. Powinien patrzeć na mnie gdzie indziej.
+She will not let me near the egg. I would have to stand in two places at once.	Nie dopuści mnie do jaja. Musiałbym stać w dwóch miejscach naraz.
+There were two hand prints in the stone where I found the ax.	Tam, gdzie znalazłem topór, były w kamieniu odciski dwóch dłoni.
+I have the egg. They are waiting for it behind the white door.	Mam jajo. Czekają na nie za białymi drzwiami.
+Something is buried here, and I have the shovel.	Coś tu jest zakopane, a ja mam łopatę.
+Something is buried here. My hands are not enough.	Coś tu jest zakopane. Same ręce nie wystarczą.
+The dwarves keep a shovel beside their coal.	Krasnoludy trzymają łopatę przy węglu.
+I will never wear this. Somebody in the dwarves' tailor shop might.	Nigdy tego nie włożę. Ktoś z pracowni krawieckiej krasnoludów może tak.
+Dragon scales. A shield of these would laugh at fire.	Smocze łuski. Tarcza z nich śmiałaby się z ognia.
+The tailors of the dwarves work with harder things than cloth.	Krawcowe krasnoludów pracują z twardszymi rzeczami niż płótno.
+Her fire would burn me to the bone. The shield should be in front of me, not on my back.	Jej ogień spaliłby mnie do kości. Tarcza powinna być przede mną, nie na plecach.
+I promised dragons. There is an island on the goblin's map, and nobody wants to fly there.	Obiecałem smoki. Na mapie goblina jest wyspa, na którą nikt nie chce lecieć.
+The shield is ready. She is waiting on the shore, and she is not patient.	Tarcza gotowa. Ona czeka na brzegu i nie jest cierpliwa.
+Something in the swamp glows in the dark, and I have an empty lantern.	Coś na bagnach świeci w ciemności, a ja mam pustą latarnię.
+Torches die down there. I need a light that lives.	Pochodnie tam gasną. Potrzebuję światła, które żyje.
+The eels give light enough. Down we go.	Węgorze dają dość światła. No to w dół.
+The scroll wants a part of the dead one. I have his hand.	Zwój chce części zmarłego. Mam jego dłoń.
+The scroll wants a part of the dead one. He would not miss a hand.	Zwój chce części zmarłego. Dłoni by mu nie brakowało.
+I should read this where the ground is soft and the dead have far to walk. The swamp.	Powinienem to przeczytać tam, gdzie ziemia jest miękka, a umarli mają daleko. Na bagnach.
+This scroll wants something rotten. I have been carrying it for much too long.	Ten zwój chce czegoś zgniłego. Noszę to o wiele za długo.
+This scroll wants something rotten. The gnomes had a carcass at their door.	Ten zwój chce czegoś zgniłego. Gnomy miały padlinę przy drzwiach.
+The Death Knight is gone. His crypt had more than one scroll.	Rycerza Śmierci już nie ma. W jego krypcie był niejeden zwój.
+Those gates are iron. Even iron decays.	Ta brama jest z żelaza. Nawet żelazo niszczeje.
+The master swallows his cows whole. There is room in a cow.	Pan połyka krowy w całości. W krowie jest miejsce.
+My ax first. Then I hold my breath.	Najpierw topór. Potem wstrzymam oddech.
+He wakes up for food, and only for food. The cows are in the hall.	Budzi się na jedzenie i tylko na jedzenie. Krowy są w sali.
+His dinner is still floating here. I should reach into it more than once.	Jego obiad wciąż tu pływa. Powinienem sięgnąć tam więcej niż raz.
+That organ makes the sparks. The trap would hold it shut.	Ten organ daje iskry. Pułapka by go zacisnęła.
+Up, and out. Before he feels better.	W górę i na zewnątrz. Zanim poczuje się lepiej.
+This kept the pigs in the air. I should put it on.	To utrzymywało świnie w powietrzu. Powinienem to założyć.
+The guard on the tower has seen me. I need to stop him from here.	Strażnik na wieży mnie zobaczył. Muszę go powstrzymać stąd.
+My ax flies as far as his voice.	Mój topór leci równie daleko jak jego głos.
+It will fly, and then it will explode. The tower is a good place for both.	Poleci, a potem wybuchnie. Wieża nadaje się do obu.
+The keg and the jet pack. What a terrible idea. I like it.	Beczułka i plecak odrzutowy. Co za okropny pomysł. Podoba mi się.
+The jet pack is nearly empty, and this yard is full of powder.	Plecak odrzutowy jest prawie pusty, a na tym dziedzińcu jest pełno prochu.
+There are two of them. I need something bigger than a bolt.	Jest ich dwóch. Potrzebuję czegoś większego niż bełt.
+The casks first. Then the candles above them.	Najpierw beczki. Potem świece nad nimi.
+Eternal damnation. They have earned it, both of them.	Wieczne potępienie. Zasłużyli na nie obaj.
+The scroll wants blood. That bowl is full of it.	Zwój chce krwi. Tamta misa jest jej pełna.
+Maybe the answer is not here. I should look somewhere else, or look at what I carry.	Może odpowiedzi tu nie ma. Powinienem poszukać gdzie indziej albo obejrzeć to, co niosę.
+Everything that he swallowed lies in these juices. Some of it must still be good for something.	Wszystko, co połknął, leży w tych sokach. Coś z tego musi się jeszcze do czegoś nadawać.
+There is more down here. I can feel it against my legs.	Jest tu tego więcej. Czuję to przy nogach.
+This is what kept the pigs in the air. It might carry an orc. Once.	To utrzymywało świnie w powietrzu. Może uniesie orka. Raz.
+That organ lights his fire. With something tight around it, he would choke on his own gas.	Ten organ zapala jego ogień. Gdyby coś go mocno ścisnęło, udusiłby się własnym gazem.
+Too steep, and much too wet. I would have to fly.	Za stromo i o wiele za mokro. Musiałbym polecieć.
+I am happy for them both.	Cieszę się ich szczęściem.
+Up here?	Tutaj, na górze?
+It is a new soap.	To nowe mydło.
+I will drop some breakfast into it.	Upuszczę w nią trochę śniadania.
+It is warm. I am not.	Ona jest ciepła. Ja nie.
+Mostly a zeppelin.	Głównie sterowcem.
+I have been sitting for twenty years.	Siedziałem dwadzieścia lat.
+This time somebody came.	Tym razem ktoś przyszedł.
+Then stand up, and look at who carries it now.	Więc wstań i zobacz, kto go teraz nosi.
+My father paid it.	Zapłacił mój ojciec.
+You did not stand where I stood.	Nie stałeś tam, gdzie ja stałem.
+They gave me work to do.	Dali mi pracę.
+Keep it warm. I think that is how it begins.	Trzymajcie je w cieple. Chyba tak to się zaczyna.
+The dwarf who made it braids her armpits.	Krasnoludka, która ją zrobiła, zaplata sobie włosy pod pachami.
+I leave it in the zeppelin.	Zostawiam go w sterowcu.
+I shook hands with a dead man.	Podałem rękę umarłemu.
+I kept the hand.	Rękę zatrzymałem.
+The Captain slept with that hammer last night. In his arms.	Kapitan spał dziś w nocy z tym młotem. W objęciach.
+Somebody has been at the eggs. We think that it was a fox.	Ktoś dobierał się do jaj. Myślimy, że to był lis.
+A very brave fox.	Bardzo odważny lis.
+Ye smell o' dragon, laddie.	Śmierdzisz smokiem, chłopcze.
+Never trust a dwarf with a clean beard. And yours is very clean.	Nigdy nie ufaj krasnoludowi z czystą brodą. A twoja jest bardzo czysta.
+How is the shield holding, handsome?	Jak się sprawuje tarcza, przystojniaku?
+Bring it back when ye want it polished.	Przynieś ją, jak zechcesz ją wypolerować.
+And a saddle for ye? What is it that ye ride?	A siodło dla ciebie? Na czym jeździsz?
+Then ye need a strap, not a saddle.	To potrzebujesz pasa, nie siodła.
+You are still walking around? They all sit down sooner or later.	Ty jeszcze chodzisz? Prędzej czy później każdy siada.
+They say that the clans are gathering. There is always somebody who says that.	Mówią, że klany się zbierają. Zawsze ktoś tak mówi.
+Then keep a place for me at the fire.	To zajmij mi miejsce przy ogniu.
+That ax. I knew an ax like that once, and the orc who carried it.	Ten topór. Znałem kiedyś taki topór i orka, który go nosił.
+Tomorrow. Ask me again tomorrow.	Jutro. Zapytaj mnie znowu jutro.
+That ax is Frostwolf work. Name your price.	Ten topór to robota klanu Mroźnego Wilka. Podaj cenę.
+Then I cannot afford it.	W takim razie mnie nie stać.
+Dragon scales! Real ones! And you hang them on your arm.	Smocze łuski! Prawdziwe! A ty je nosisz na ręce.
+You smell of iron and beer. So it is true. You walked among the dwarves.	Pachniesz żelazem i piwem. Więc to prawda. Chodziłeś między krasnoludami.
+They never gave me anything but holes in my shield.	Mnie dali tylko dziury w tarczy.
+An egg. We asked for one, and nobody thought about what comes after.	Jajo. Poprosiliśmy o nie, a nikt nie pomyślał, co dalej.
+That is no orcish shield.	To nie jest orkowa tarcza.
+I have one eye, boy. Today I am glad that it is only one.	Mam jedno oko, chłopcze. Dziś się cieszę, że tylko jedno.
+Every time you come back there is less fear in your eyes.	Za każdym powrotem masz w oczach mniej strachu.
+Then the goblin must have plenty of it by now.	To goblin musi już mieć go pod dostatkiem.
+You smell of graves.	Pachniesz grobem.
+And?	I?
 # Names of things and people in the campaign, known by a number made from the English word.
 9b647000c61e2e28	Nie
 9b614f00c61bc03e	Wł.

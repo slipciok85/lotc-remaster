@@ -23,6 +23,8 @@ static const Cue CUES[]={
  {27,2369,8,"rope",.7f,1,0},{27,2369,17,"swish",.5f,.8f,0},{27,2183,8,"rope",.7f,1,0},{27,2183,11,"thud",.4f,1.1f,0},{27,2183,15,"rope",.5f,1.1f,0},
  {22,3000,9,"rope",.7f,1,0},{22,3000,13,"swish",.45f,.8f,0},{22,2940,4,"rope",.7f,1,0},{22,2940,21,"thud",.3f,1.2f,0},
  // the ogres
+ // five sounds that the scripts ask for and the files do not have: the spell of the ogre, and the beast that lies senseless in the ice tomb
+ {17,3624,35,"zap",.75f,.9f,0},{17,3624,43,"slide",.45f,1.1f,0},{31,2972,2,"snore",.40f,1.f,0},{31,2936,2,"snore",.42f,.88f,0},{31,2923,2,"snore",.40f,1.07f,0},{31,2959,2,"snore",.42f,.94f,0},
  {17,2072,9,"thud",.5f,1,0},{17,3782,22,"flame",1.f,.72f,0},{17,3782,23,"clash",.5f,.7f,0},{17,3660,1,"eye",.8f,1,0},{17,3298,24,"bone",.3f,.85f,20},
  // snow
  {22,2698,12,"slide",.8f,1,0},{23,1124,1,"snow",.8f,1,0},{23,1124,14,"snow",.35f,1.2f,0},{23,1172,3,"snow",.4f,1.15f,0},

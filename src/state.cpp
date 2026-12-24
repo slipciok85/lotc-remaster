@@ -22,4 +22,4 @@ static bool sync(Engine&e,Ar&a){ u32 mg=0x33525441;a.pod(mg);if(mg!=0x33525441)r
   Walk&w=e.wk;a.pod(w.cell);a.pod(w.gw);a.pod(w.gh);a.pod(w.mapId);a.vec(w.grid);a.vec(w.ly);a.vec(w.lz);a.vec(w.ls);a.vec(w.links);a.pod(w.animId);a.pod(w.hx);a.pod(w.hy);a.pod(w.nf);a.pod(w.stepA);a.pod(w.stepB);a.pod(w.stepC);std::vector<WalkStep> pt(w.path.begin(),w.path.end());a.vec(pt);if(a.rd())w.path.assign(pt.begin(),pt.end());
   for(int*v:{&w.x,&w.y,&w.ax,&w.ay,&w.dir,&w.cur,&w.wait,&w.zone,&w.code,&w.lx,&w.ly_,&w.lzv})a.pod(*v);a.pod(w.moving);a.pod(w.paused);a.pod(w.zoneChg); return a.ok&&!w.ly.empty()&&w.ly.size()==w.lz.size()&&w.ly.size()==w.ls.size()&&w.cell>0; }
 bool Engine::save(std::vector<u8>&o){ if(depth||!libQueue.empty())return false; o.clear();Ar a;a.o=&o;return sync(*this,a); }
-bool Engine::restore(const std::vector<u8>&v){ Ar a;a.i=&v; bool r=sync(*this,a); depth=0;palRev++;bgRev++; return r; }
+bool Engine::restore(const std::vector<u8>&v){ Ar a;a.i=&v; bool r=sync(*this,a); depth=0;gap=lost=0;muteAnim=mutePage=0;sayInstead={0,0};flyAt=0;aimT=0;hover=0;palRev++;bgRev++; return r; }
