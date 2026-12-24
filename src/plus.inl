@@ -239,7 +239,7 @@ int plusGround(){static const std::map<S,int> G={{"ford",1},{"hut",3},{"kiln",2}
 ScenePlace plusPlaceSound(){static const std::map<S,ScenePlace> G={{"ford",{.8f,0,0,0}},{"hut",{0,.3f,0,0}},{"kiln",{0,.2f,.1f,0}},{"fence",{0,.2f,0,.3f}},{"marsh",{0,.9f,0,0}},{"yard",{0,.4f,0,.5f}},{"cliff",{.5f,0,0,.4f}}};auto s=ps();auto i=s?G.find(s->id):G.end();return i==G.end()?ScenePlace{0,0,0,0}:i->second;}
 // The campaign ends on location 57: its last video is screen 127, and after it the game shows its title screen (100).
 bool finalSeen=false; static const char*chapFlag(int i){static const char*D[]={"ford_done","kiln_done","shrine_done","archive_done","marsh_done","shore_done","yard_done"};return D[std::clamp(i,0,6)];}
-void plusEnding(){ if(plusOn||!e||state!=1)return;int pg=e->pageLib();if(pg==127)finalSeen=true;if(!finalSeen||pg!=100||!vids.empty())return;finalSeen=false;if(!ngp||pHas("ngp_complete")){au.stopAll();delete e;e=nullptr;state=0;stack={"main"};sel=0;animT=0;return;}pF.insert("campaign_done");pReach=(int)pCh.size();
+void plusEnding(){ if(plusOn||!e||state!=1)return;int pg=e->pageLib();if(pg==127)finalSeen=true;if(!finalSeen||pg!=100||!vids.empty())return;if(!credDone){credStart();return;}credDone=false;finalSeen=false;if(!ngp||pHas("ngp_complete")){au.stopAll();delete e;e=nullptr;state=0;stack={"main"};sel=0;animT=0;return;}pF.insert("campaign_done");pReach=(int)pCh.size();
   if(pHas("yard_done")){plusEnter(pScene("cliff"));return;}int k=0;while(k<(int)pCh.size()-1&&pHas(chapFlag(k)))k++;plusEnter(pScene(pCh[k].scene));say("The other story goes on. Press C for the cairns.");pLate=true; }
 bool pLate=false; float pWait=0;
 const SceneFx&curFx(){static const SceneFx z{};if(!plusOn)return sceneFx(e->pageLib());auto s=ps();return s?s->fx:z;}

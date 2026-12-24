@@ -473,6 +473,20 @@ The Black Fortress	Czarna twierdza
 Restored content	Przywrócona zawartość
 Film subtitles added	Dodano napisy do filmów
 Cleaned recordings	Oczyszczone nagrania
+A game by	Twórcy gry
+Design	Projekt gry
+Design revision	Poprawki projektu
+Voices	Głosy
+and everyone who drew, painted, wrote, played and spoke for this game,	oraz wszyscy, którzy dla tej gry rysowali, malowali, pisali, grali i mówili,
+and whose names its files do not tell.	a których nazwisk nie ma w jej plikach.
+The game was cancelled on 22 May 1998, when it was nearly finished.	Grę skasowano 22 maja 1998 roku, gdy była prawie gotowa.
+It was never released.	Nigdy nie trafiła do sprzedaży.
+Remaster	Remaster
+The second story	Druga opowieść
+New voices, sounds and music made with	Nowe głosy, dźwięki i muzyka powstały w
+Restoration of the films, in copies that have it	Odnowienie filmów, w kopiach, które je mają
+Unofficial fan remaster. Not affiliated with or endorsed by Blizzard Entertainment.	Nieoficjalny remaster fanowski. Bez związku z Blizzard Entertainment i bez jego poparcia.
+Thank you for playing	Dziękujemy za grę
 Stout branch	Mocna gałąź
 Thick as my arm. It would carry a wagon.	Gruba jak moje ramię. Uniosłaby wóz.
 Bundle of reeds	Wiązka trzcin

@@ -95,7 +95,7 @@ static const u8*standIn(){ static const u16 F[12]={101,0,0,103,0,0,0,102,0,0,0,0
 // The snow beasts on the pass fight in rounds that begin and end alike. One of them, in which they leap and crack their heads together in the air,
 // is complete in the files but was left out of the list the game chooses from: now it takes its turn.
 // Lines that the game holds but never says. Each takes turns with the line that is heard at the same spot; the usual one always comes first.
-// Two of them were recorded and have a scene of their own (other), three are written only: they are read on the screen while he moves his lips.
+// Two of them were recorded and have a scene of their own (other), three were written only: they have a voice recorded for this project.
 static const struct{short lib,anim,other,text,with;}kSpare[]={{12,2193,2160,0,0},{12,1612,2219,0,0},{47,1280,0,1183,1184},{54,1709,0,1610,1611},{57,1289,0,1022,1021}};
 int Engine::spare(int id){ const int p=pageLib();if(id==muteAnim||p!=mutePage){muteAnim=0;sayInstead={0,0};} if(!gestures)return id;for(auto&q:kSpare)if(q.lib==p&&q.anim==id){if(++spareTurn[p<<16|id]%2)return id;
     if(q.other){if(!res(T_ANIM,q.other))return id;if((int)rd32(&mem[136])==id)*(mem32*)&mem[136]=q.other;return q.other;}
@@ -122,7 +122,7 @@ void Engine::tick(){
     ++i; }
   for(auto i=anims.begin();i!=anims.end();){ if(i->rem==0){Anim a=std::move(*i);i=anims.erase(i);dropAnim(a,true);continue;} if(i->paused){++i;continue;} Anim&a=*i; a.rem--; std::set<int> old,nw; const int tk=a.total-1-a.rem;
     for(auto&t:a.tr){ if(t.delay){t.delay--;continue;} if(a.p+2>a.end)continue; u16 v=rd16(a.p);a.p+=2; if(v==0xffff){ if(a.p+2>a.end)continue; t.delay=(s16)(rd16(a.p)-1);a.p+=2;continue; }
-      if(t.type==2){ if(v&&host.playSound&&(!muteAnim||(int)(a.id&0xffff)!=muteAnim)){soundX=-1;for(auto&s:sprites)if(s.owner==a.id&&s.w>4&&s.w<400){soundX=s.x+s.w/2-scrollX;break;}host.playSound(res(T_WAVE,v),v,t.z);} }
+      if(t.type==2){ if(v&&muteAnim&&(int)(a.id&0xffff)==muteAnim){if(host.spareLine)host.spareLine(mutePage);}else if(v&&host.playSound){soundX=-1;for(auto&s:sprites)if(s.owner==a.id&&s.w>4&&s.w<400){soundX=s.x+s.w/2-scrollX;break;}host.playSound(res(T_WAVE,v),v,t.z);} }
       else if(t.type==4){ if(!v){if(t.cur)old.insert(t.cur);} else { if(a.p+4>a.end)continue; t.ox=rs16(a.p);t.oy=rs16(a.p+2);a.p+=4; if(t.cur&&t.cur!=v)old.insert(t.cur); nw.insert(v); u32 o=a.id; if((int)t.end==a.rem)o&=0xffff0000u; if(!showSprite(v,o,t.z+a.z,a.cx-t.ox,a.cy-t.oy,t.ox+a.x,t.oy+a.y,a.scale))for(auto&q:a.tr)if(q.type==4&&q.cur==v)q.cur=1; } }
       t.cur=v; }
     for(int v:old)if(!nw.count(v))hideSprite(v,a.id);

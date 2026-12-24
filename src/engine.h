@@ -26,7 +26,7 @@ struct Walk{
 struct Host{ // implemented by the application
   std::function<void(Blob,int id,int ch)> playSound; std::function<void(int id,int ch)> stopSound; std::function<void(int ch,int vol)> soundVolume;
   std::function<bool(int handle,const std::string&file,int x,int y,int flags)> videoStart; std::function<void(int)> videoStop; std::function<void(int,int)> videoPause; std::function<void(int,int,int)> videoVolume;
-  std::function<void()> quit; std::function<void(const std::string&)> log; std::function<void(int lib)> libLoaded; std::function<void(int lib,int id,int tick)> animTick;
+  std::function<void()> quit; std::function<void(int page)> spareLine; std::function<void(const std::string&)> log; std::function<void(int lib)> libLoaded; std::function<void(int lib,int id,int tick)> animTick;
 };
 bool gesturing(const Sprite&s);
 struct Engine{
