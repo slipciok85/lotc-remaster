@@ -24,23 +24,24 @@ chapter yard 54 "Greywater"
 
 scene ford "Reedwater Ford"
  bg ford
- walk 20,470 40,306 330,296 700,300 840,318 840,470
- scale 470:100 300:58
- start 640,430
- light -500,-300,.9,2600,ffe2a0
+ walk 250,474 190,415 140,365 110,320 130,300 300,295 350,285 600,290 680,312 685,335 640,375 590,400 555,474
+ ground 255,480 190,430 140,385 100,350 60,300 150,288 330,280 480,268 600,285 690,310 725,325 700,390 630,415 585,480
+ scale 470:116 290:88
+ start 480,430
+ light 660,-170,.9,2600,ffe2a0
  fx rays,leaves
  amb .35 0 0 .5
- npc orsha 226,378 171 "Orsha" 318,396
- npc tobin 532,384 170 "Tobin" 456,410 if camp_tobin
- npc grask 784,404 175 "Old Grask" 706,424 if grask_told
- light 455,402,.9,240,ff9a40,1 if camp_fire
- hot cart 0,184,156,272 156,330 "Broken cart" use
- hot wheel 80,220,122,264 150,335 "Sunken wheel" use
- hot reeds 620,165,790,284 676,340 "Tall reeds" take
- hot branch 296,240,366,284 330,330 "Fallen branch" take ifnot got_branch
- exit hut 0,300,40,470 60,430 "Smoke among the trees" hut if ford_done
- bead 1 632,300
- npc campfire 455,412 66 "" 0,0 if camp_fire
+ npc orsha 250,352 216 "Orsha" 345,385
+ npc tobin 520,335 205 "Tobin" 440,395 if camp_tobin
+ npc grask 630,342 201 "Old Grask" 555,400 if grask_told
+ light 400,325,.9,240,ff9a40,1 if camp_fire
+ hot cart 60,85,320,200 200,318 "Broken cart" use
+ hot wheel 45,200,190,290 200,318 "Sunken wheel" use
+ hot reeds 690,75,854,310 655,318 "Tall reeds" take
+ hot branch 345,198,462,262 400,300 "Fallen branch" take ifnot got_branch
+ exit hut 470,60,650,255 560,300 "Smoke among the trees" hut if ford_done
+ bead 1 612,302
+ npc campfire 400,345 74 "" 0,0 if camp_fire
  on enter
   ifnot met_orsha
    card "The Reedhand"
@@ -222,20 +223,22 @@ end
 
 scene hut "Charcoal Burner's Hut"
  bg hut
- walk 90,470 150,320 740,320 800,470
- scale 470:112 320:74
- start 200,440
- light 723,222,1,260,ffb050
- light 205,240,.7,220,ff5020,2
+ walk 330,474 285,430 235,395 170,352 70,332 110,296 175,285 200,272 320,272 330,262 540,262 545,300 560,350 770,372 770,474
+ ground 285,480 235,440 170,400 100,355 60,345 60,300 165,285 195,264 320,257 560,250 600,330 790,365 800,480
+ climb
+ scale 470:118 285:92
+ start 340,430
+ light 672,160,1,260,ffb050
+ light 270,180,.7,220,ff5020,2
  room 1
  amb .1 0 .6 0
- npc tobin 610,392 199 "Tobin" 500,410
- hot stove 160,178,262,296 230,345 "Iron stove" use
- hot wheelc 756,188,804,248 720,365 "Brass cipher wheel" use
- hot rug 253,312,676,374 480,365 "Rug" use
- hot shutter 366,106,512,230 440,345 "Shuttered window" use
- exit ford 14,70,116,316 140,360 "Back to the ford" ford
- bead 2 560,304
+ npc tobin 505,378 227 "Tobin" 385,412
+ hot stove 195,60,305,262 250,290 "Iron stove" use
+ hot wheelc 690,108,778,202 690,385 "Brass cipher wheel" use
+ hot rug 205,262,565,350 400,380 "Rug" use
+ hot shutter 402,38,540,152 470,285 "Shuttered window" use
+ exit ford 20,0,165,290 115,315 "Back to the ford" ford
+ bead 2 438,250
  on enter
   ifnot met_tobin
    say tobin "Please! I am unarmed! I have ink. That is all I have. Ink and a very bad cough."
@@ -363,19 +366,20 @@ end
 
 scene kiln "Grask's Kiln Yard"
  bg kiln
- walk 30,470 70,312 790,312 830,470
- scale 470:104 312:62
- start 720,430
- light -400,-150,.9,2200,ffb070
- light 112,257,.8,200,ff7020,1
+ walk 390,474 340,425 290,408 215,380 140,370 140,330 150,302 330,288 430,300 520,314 600,324 690,327 745,324 760,345 735,390 720,474
+ ground 345,480 290,440 200,400 120,390 60,340 0,330 0,300 230,290 340,280 560,305 720,325 770,320 800,335 775,400 765,480
+ scale 470:116 300:88
+ start 430,440
+ light 560,-170,.9,2200,ffb070
+ light 213,262,.8,200,ff7020,1
  fx dust,ember
  amb .5 0 .3 0
- npc grask 610,372 169 "Old Grask" 520,400
- hot kilndoor 40,120,226,288 190,335 "Kiln" use
- hot jars 344,216,542,288 430,340 "Five clay jars" use
- hot chimes 628,116,698,226 682,340 "Bone chimes" use
- exit fence 780,230,854,470 800,430 "Tracks to the camp" fence if kiln_done
- bead 3 256,276
+ npc grask 635,385 221 "Old Grask" 530,415
+ hot kilndoor 0,60,255,295 215,314 "Kiln" use
+ hot jars 345,190,585,300 450,328 "Five clay jars" use
+ hot chimes 565,45,725,225 650,348 "Bone chimes" use
+ exit fence 740,235,830,340 742,332 "Tracks to the camp" fence if kiln_done
+ bead 3 292,288
  on enter
   ifnot met_grask
    card "The Man Who Listens to Clay"
@@ -463,19 +467,21 @@ end
 
 scene fence "The Fence of Greywater"
  bg fence
- walk 20,470 30,306 830,306 840,470
- scale 470:100 306:60
- start 80,430
- light 698,45,1,300,ffc060
- light -300,-300,.5,1800,90b0e0
+ walk 130,474 150,420 150,360 60,342 30,332 40,314 160,307 200,284 380,264 460,264 700,277 745,302 745,345 690,365 640,400 590,440 580,474
+ ground 110,480 110,400 60,370 0,395 0,300 160,300 270,275 380,252 700,262 780,290 770,350 700,385 620,430 590,480
+ climb
+ scale 470:116 270:82
+ start 100,335
+ light 688,68,1,300,ffc060
+ light 565,-280,.5,1800,90b0e0
  fx fog
  amb .5 .5 0 .1
- hot tower 608,0,788,170 640,345 "Watchtower" use
- hot gap 402,128,452,290 428,335 "Gap in the fence" use
- hot hay 28,216,150,286 150,335 "Hay cart" use
- hot casks 172,238,250,284 212,335 "Black barrels" use
- exit kiln 0,330,30,470 40,430 "Back to the kiln" kiln
- bead 4 806,348
+ hot tower 610,30,732,165 640,302 "Watchtower" use
+ hot gap 400,60,458,252 430,276 "Gap in the fence" use
+ hot hay 0,135,160,225 172,320 "Hay cart" use
+ hot casks 150,200,268,276 230,294 "Black barrels" use
+ exit kiln 0,300,42,375 55,335 "Back to the kiln" kiln
+ bead 4 602,258
  on enter
   ifnot fence_seen
    nar "Greywater. The rain had no reason to stop there, so it did not."
@@ -580,18 +586,20 @@ end
 
 scene hollow "Drummers' Hollow"
  bg hollow
- walk 30,470 60,326 790,326 830,470
- scale 470:100 326:64
- start 740,430
- light 45,246,.9,260,ff9a40,1
- light 900,-300,.7,2400,c8d0ff
+ walk 340,474 310,425 215,400 150,385 110,365 125,348 240,342 320,337 480,337 520,364 610,364 620,327 700,317 760,324 765,345 745,400 715,440 700,474
+ ground 300,480 250,440 170,400 110,390 60,360 115,340 130,300 330,300 600,310 700,300 780,320 780,380 755,440 745,480
+ climb
+ scale 470:116 320:88
+ start 640,420
+ light 45,200,.9,260,ff9a40,1
+ light 720,-330,.7,2400,c8d0ff
  fx snow
  amb .8 0 .1 0
- hot brazier 18,218,78,300 120,350 "Brazier" use
- hot mirrors 304,236,518,316 410,350 "Bronze mirrors" use
- hot drums 194,128,594,234 410,350 "Frozen drums" use
- exit shrine 728,60,784,318 755,350 "Crack in the ice" shrine if hollow_done
- bead 5 690,330
+ hot brazier 0,150,90,262 140,362 "Brazier" use
+ hot mirrors 225,212,600,345 430,368 "Bronze mirrors" use
+ hot drums 75,15,615,240 430,368 "Frozen drums" use
+ exit shrine 695,60,762,320 725,332 "Crack in the ice" shrine if hollow_done
+ bead 5 655,314
  on enter
   ifnot hollow_seen
    card "Four Frozen Voices"
@@ -645,20 +653,22 @@ end
 
 scene shrine "The Winter Shrine"
  bg shrine
- walk 30,470 90,385 560,385 800,440 820,470
- scale 470:100 385:80
- start 90,440
- light 420,-200,.8,900,a0d8ff
- light 700,150,.8,280,80d0ff
+ walk 330,474 320,415 240,395 195,370 120,330 95,302 110,270 230,264 300,282 440,290 540,294 600,302 690,304 745,320 740,350 690,385 660,474
+ ground 290,480 285,430 170,395 90,340 40,280 100,250 200,250 290,275 550,280 700,310 790,310 775,360 730,400 705,480
+ climb
+ scale 470:114 280:80
+ start 300,385
+ light 700,-260,.8,1100,a0d8ff
+ light 700,100,.8,280,80d0ff
  fx dust
  room 4
  amb .2 .8 0 0
  ice 0,252,553,252,500,310,480,352,400,360,300,346,220,338,120,318,0,312
- hot altar 598,40,810,300 620,420 "Altar" use
- hot lake 60,254,480,345 330,410 "Frozen lake" use
- hot blocks 208,110,490,240 340,400 "Blocks of ice" use
- exit hollow 0,70,122,240 100,405 "Back to the hollow" hollow
- bead 6 118,352
+ hot altar 545,35,812,300 620,322 "Altar" use
+ hot lake 295,205,570,275 430,302 "Frozen lake" use
+ hot blocks 285,10,580,205 430,302 "Blocks of ice" use
+ exit hollow 10,60,200,255 130,284 "Back to the hollow" hollow
+ bead 6 220,284
  on enter
   ifnot shrine_seen
    nar "It was not a god. It was only very old, and very cold, and it liked company."
@@ -712,18 +722,20 @@ end
 
 scene toll "The Abandoned Toll"
  bg toll
- walk 30,470 50,345 800,345 830,470
- scale 470:106 345:68
- start 90,430
- light 410,100,.9,420,ffb060
+ walk 215,474 190,430 165,385 95,364 60,354 230,352 640,352 780,337 790,355 700,375 640,405 580,440 570,474
+ ground 165,480 150,430 125,390 50,360 40,340 440,330 850,330 800,350 740,375 660,410 600,450 590,480
+ climb
+ scale 470:116 345:94
+ start 250,430
+ light 230,10,.9,560,ffc880
  room 3
  amb .2 .4 .2 0
- hot scale 296,84,508,329 400,370 "Toll scale" use
- hot weights 48,246,180,329 120,370 "Stone weights" use
- hot bell 600,148,656,246 625,370 "Brass bell" use
- hot gate 656,114,814,328 730,370 "Portcullis" use
- exit archive 690,330,854,470 780,390 "Through the gate" archive if toll_done
- bead 7 246,336
+ hot scale 215,25,430,335 400,368 "Toll scale" use
+ hot weights 40,215,212,300 140,364 "Stone weights" use
+ hot bell 548,38,642,142 600,372 "Brass bell" use
+ hot gate 650,50,854,262 710,362 "Portcullis" use
+ exit archive 685,262,830,342 735,352 "Through the gate" archive if toll_done
+ bead 7 465,347
  on enter
   ifnot toll_seen
    card "What the Dwarves Wrote Down"
@@ -780,19 +792,21 @@ end
 
 scene archive "Flintquill's Archive"
  bg archive
- walk 50,470 40,318 810,318 820,470
- scale 470:104 318:64
- start 120,430
- light 187,247,1,300,ffa040,2
- light 764,230,.8,220,a0ffb0
+ walk 240,474 245,400 235,345 150,312 70,287 90,272 150,280 330,264 500,270 600,302 690,314 660,350 640,390 575,430 560,474
+ ground 200,480 195,350 100,320 40,290 100,265 180,265 330,248 600,262 720,310 700,390 610,440 600,480
+ climb
+ scale 470:116 275:86
+ start 300,430
+ light 240,190,1,300,ffa040,2
+ light 710,145,.8,220,a0ffb0
  room 1
  amb 0 0 .5 0
- npc brunna 600,392 149 "Brunna" 500,410
- hot stand 420,237,536,300 480,345 "Book stand" use
- hot ladder 262,62,318,294 300,345 "Rolling ladder" use
- hot fire 115,180,244,294 190,345 "Fireplace" use
- exit toll 8,100,102,300 75,345 "Back to the toll" toll
- bead 8 590,170
+ npc brunna 560,350 174 "Brunna" 450,395
+ hot stand 450,135,548,262 490,292 "Book stand" use
+ hot ladder 330,0,405,245 370,288 "Rolling ladder" use
+ hot fire 150,100,302,250 240,292 "Fireplace" use
+ exit toll 0,45,130,270 105,287 "Back to the toll" toll
+ bead 8 612,166
  on enter
   ifnot met_brunna
    say brunna "Shut the door, you are letting the weather read my books. Oh. You are green. Well, shut it anyway."
@@ -890,19 +904,20 @@ end
 
 scene marsh "Lantern Marsh"
  bg marsh
- walk 20,470 60,372 640,372 760,420 780,470
- scale 470:98 370:74
- start 80,430
- light 152,112,.8,260,ffd070
- light 237,145,.7,240,70ffa0
+ walk 270,474 245,410 215,370 165,342 200,320 260,310 370,297 480,282 575,277 620,307 760,320 755,370 735,415 690,474
+ ground 240,480 235,430 190,380 150,350 200,312 260,300 370,288 480,265 590,265 620,300 790,310 780,400 700,440 640,480
+ scale 470:114 300:88
+ start 300,420
+ light 173,90,.8,260,ffd070
+ light 60,142,.7,240,70ffa0
  fx fog,flies
  amb .4 .4 0 .5
  water 0,196,600,196,603,232,622,292,560,312,470,318,330,300,270,272,230,250,180,232,0,225
- npc keeper 762,408 186 "The Ferrywoman" 680,425
- hot boat 603,232,716,312 660,420 "Flat boat" use
- hot lanterns 95,20,300,215 250,400 "Lantern posts" use
- hot chapel 415,20,620,195 480,390 "Sunken chapel" use
- bead 9 128,350
+ npc keeper 560,338 210 "The Ferrywoman" 455,388
+ hot boat 595,200,800,302 640,332 "Flat boat" use
+ hot lanterns 40,15,200,160 215,337 "Lantern posts" use
+ hot chapel 340,30,590,190 470,302 "Sunken chapel" use
+ bead 9 335,307
  on enter
   ifnot met_keeper
    card "The Slow Light"
@@ -995,19 +1010,21 @@ end
 
 scene shore "The Black Shore"
  bg shore
- walk 40,470 60,292 760,300 800,470
- scale 470:100 296:58
- start 690,430
- light 450,238,.9,260,ff9040
- light -300,-100,.7,1800,ff6040
+ walk 390,474 345,430 320,375 230,348 150,332 160,320 260,314 330,287 380,277 380,337 545,337 545,267 700,264 760,287 755,330 715,365 660,400 610,440 600,474
+ ground 345,480 300,440 300,385 150,345 0,335 100,320 215,318 350,268 400,250 680,250 800,285 795,350 740,370 690,405 640,480
+ hole 398,262 530,262 530,328 470,328 405,318
+ scale 470:114 270:82
+ start 640,400
+ light 485,240,.9,260,ff9040
+ light 708,-140,.7,1800,ff6040
  fx ember
  amb .8 0 .4 .8
  water 330,196,854,196,854,278,780,272,660,262,560,248,480,232,380,208
- npc nizzle 330,384 123 "Nizzle" 440,410
- hot wreck 40,15,366,242 230,330 "Broken ship" use
- hot table 402,226,470,270 440,320 "Crate with a torn map" use
- hot sea 560,190,854,278 680,340 "Open sea" use
- bead 10 612,352
+ npc nizzle 325,360 150 "Nizzle" 430,392
+ hot wreck 0,0,395,290 300,332 "Broken ship" use
+ hot table 395,215,532,332 470,352 "Crate with a torn map" use
+ hot sea 535,110,854,250 640,287 "Open sea" use
+ bead 10 716,277
  on enter
   ifnot met_nizzle
    card "Past the Edge of the Map"
@@ -1099,21 +1116,23 @@ end
 
 scene yard "Greywater, Before Dawn"
  bg yard
- walk 30,470 60,288 780,288 830,470
- scale 470:100 288:56
- start 70,440
- light 430,-150,.7,900,ffb0c0
- light 119,70,.8,240,ffb050
- light 795,130,.8,240,ffb050
+ walk 260,474 265,410 225,375 140,350 130,302 160,287 450,285 620,287 690,322 700,345 640,372 605,400 600,474
+ ground 160,480 215,410 100,390 100,320 80,290 200,280 620,275 690,305 800,335 740,350 660,380 650,480
+ climb
+ scale 470:106 290:76
+ start 330,430
+ light 430,-170,.7,900,ffb0c0
+ light 122,65,.8,240,ffb050
+ light 690,150,.8,240,ffb050
  fx fog
  amb .4 .2 .1 0
- npc orsha 300,392 183 "Orsha" 392,410
- npc tobin 150,384 171 "Tobin" 226,420 if tobin_ally
- npc holt 640,380 180 "Warden Holt" 540,410 if holt_here
- hot platform 293,212,524,252 430,312 "Wooden platform" use
- hot barracks 595,70,854,255 700,312 "Barracks" use
- hot gate 303,50,495,208 400,305 "Camp gate" use
- bead 11 790,360
+ npc orsha 445,360 198 "Orsha" 345,398
+ npc tobin 225,335 180 "Tobin" 300,378 if tobin_ally
+ npc holt 612,345 196 "Warden Holt" 535,392 if holt_here
+ hot platform 215,232,442,286 350,302 "Wooden platform" use
+ hot barracks 580,0,854,330 680,335 "Barracks" use
+ hot gate 212,20,400,232 320,302 "Camp gate" use
+ bead 11 655,302
  on enter
   ifnot yard_seen
    card "Greywater"
@@ -1250,19 +1269,21 @@ end
 
 scene cliff "The Western Cliff"
  bg cliff
- walk 40,470 110,360 770,360 820,470
- scale 470:100 358:72
- start 120,430
- light 690,147,.9,1500,ffdca0
+ walk 320,474 290,405 215,372 150,337 110,317 130,307 330,310 350,247 480,240 600,252 640,290 680,330 690,365 600,385 565,430 555,474
+ ground 230,480 230,420 130,370 90,320 0,290 100,240 380,225 600,225 690,290 740,370 640,395 600,480
+ hole 120,250 200,240 310,245 320,290 215,300 130,285
+ scale 470:110 240:74
+ start 345,415
+ light 782,40,.9,1500,ffdca0
  fx leaves
  amb .5 0 .2 .5
- npc orsha 470,382 176 "Orsha" 380,400
- npc tobin 620,372 163 "Tobin" 540,400 if tobin_ally
- hot fire 225,170,330,247 300,400 "Small fire" use
- hot sea 560,155,854,290 694,390 "The sea" use
- bead 12 214,338
- light 278,212,.8,220,ff9a40,1
- npc campfire 278,248 112 "" 0,0
+ npc orsha 480,330 199 "Orsha" 390,372
+ npc tobin 610,322 187 "Tobin" 530,366 if tobin_ally
+ hot fire 115,235,320,297 345,322 "Small fire" use
+ hot sea 600,140,854,380 640,322 "The sea" use
+ bead 12 422,262
+ light 215,238,.8,220,ff9a40,1
+ npc campfire 217,290 128 "" 0,0
  on enter
   ifnot cliff_seen
    card "After"
