@@ -11,7 +11,7 @@
 constexpr int HDS=3;
 u64 bmpKey(Bitmap&b); int bmpCut(Bitmap&b);
 struct Hd{
-  bool open(const std::string&weights,const std::string&pack); void close(); bool ok()const{return ready;} static bool cpuOk();
+  bool open(const std::string&weights,const std::string&pack); bool nets(const std::string&weights); static bool enlarge(const std::string&weights,const std::vector<u8>&rgb,int w,int h,std::vector<u8>&out,const std::atomic<bool>&stop); void close(); bool ok()const{return ready;} static bool cpuOk();
   void want(const std::vector<std::shared_ptr<Lib>>&now,const u8 pal[256][3]);                        // libraries on stage, first priority
   void all(const std::string&root,const std::vector<std::string>&files);         // the rest of the game, in the background
   bool libReady(const Lib*l); float progress(); float sceneProgress();
