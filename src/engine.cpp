@@ -16,7 +16,7 @@ bool Engine::init(const std::string&r,const std::string&saves,std::string&err){
   auto num=[&](const char*k,int def){auto&m=ini["common"];auto i=m.find(k);return i==m.end()?def:atoi(i->second.c_str());};
   fps=std::clamp(num("fps",8),1,60); mem.assign(num("scriptmem",65536)+32768,0); sp=bp=(int)mem.size(); str.clear();str.push_back(nullptr); rng=getenv("SEED")?(u32)atoi(getenv("SEED")):(u32)time(nullptr);
   if(!loadLib(num("startup",99))){err="The start-up library (warcr099.rsc) could not be loaded.";return false;} return true; }
-Blob Engine::res(u32 t,int id,std::shared_ptr<Lib>*o){ if(!(id&0xffff))return {}; for(auto&l:libs){Blob b=l->get(t,id); if(b){if(o)*o=l;return b;}} return {}; }
+Blob Engine::res(u32 t,int id,std::shared_ptr<Lib>*o){ if(!(id&0xffff))return {}; for(auto&l:libs){Blob b=l->get(t,id); if(b){if(o)*o=l;static const bool note=getenv("ANIMLOG")!=nullptr;if(note){static std::set<u64> S;if(S.insert((u64)t<<32^(u64)l->id<<17^(u64)(id&0xffff)).second)printf("USE %c%c%c%c %d %d\n",t&255,t>>8&255,t>>16&255,t>>24,l->id,id&0xffff);}return b;}} return {}; }
 static std::map<const u8*,std::weak_ptr<Bitmap>> wc; static std::list<std::pair<const u8*,BitmapP>> lru; // unpacked pictures, known by their place in the library
 BitmapP Engine::bitmap(int id){ Blob b=res(T_BMAP,id); if(!b)return nullptr;
   auto i=wc.find(b.p); if(i!=wc.end())if(auto s=i->second.lock())return s; auto r=decodeBitmap(b); if(r){wc[b.p]=r;lru.push_front({b.p,r}); if(lru.size()>400)lru.pop_back(); if(wc.size()>20000)wc.clear();} return r; }
@@ -81,7 +81,7 @@ void Engine::setPalette(const u8*rgb,int f,int n,int b){ if(b==-1)b=bright; brig
 static const u8*standIn(){ static const u16 F[12]={101,0,0,103,0,0,0,102,0,0,0,0};static u8 d[24];for(int i=0;i<12;i++){d[i*2]=(u8)F[i];d[i*2+1]=(u8)(F[i]>>8);}return d; }
 int Engine::startAnim(int id,int x,int y,int z,u32 o){ if(!id)return 1; u32 k=((id^o)&0xffff)^o; stopAnim(k); std::shared_ptr<Lib> l; Blob b=res(T_ANIM,id,&l); if(!b||b.n<12){if(!unknown[-id]++)L("missing animation %d",id);s32 thing=0;memcpy(&thing,&mem[1472],4);if(pageLib()<100)gap=id;if(!o&&pageLib()<100&&(thing>0||id==1537)){const u8*d=standIn();Anim a;a.id=k;a.alias=0;a.x=x;a.y=y;a.z=z;a.total=a.rem=12;a.tr.push_back({1,0,0,0,0,0,0});a.base=a.p=d;a.end=d+24;anims.push_back(std::move(a));send(1,{(s32)k,0});return 1;}if(pageLib()>=100){lost=id;if(!cursorShown)send(35008,{});}return 0;}
   Anim a;a.lib=l;a.id=k;a.alias=o;a.x=x;a.y=y;a.z=z; u32 n=rd32(b.p); a.total=a.rem=(int)rd32(b.p+4)+1; if(n>64||12+n*6>b.n)return 0;
-  for(u32 i=0;i<n;i++){const u8*q=b.p+12+i*6;a.tr.push_back({rd16(q),rd16(q+2),rd16(q+4),0,0,0,0});} a.p=b.p+12+n*6;a.base=b.p;a.end=b.p+b.n; anims.push_back(std::move(a)); send(1,{(s32)k,o!=0}); return 1; }
+  for(u32 i=0;i<n;i++){const u8*q=b.p+12+i*6;a.tr.push_back({rd16(q),rd16(q+2),rd16(q+4),0,0,0,0});} if(getenv("ANIMLOG")){int w=0,sp=0,sb=0;for(auto&t:a.tr){w+=t.type==2;sp+=t.type==4;sb+=t.type==3;}printf("ANIM lib %d id %d page %d ticks %d sound %d sprites %d sub %d parent %d at %u\n",l?l->id:0,id,pageLib(),a.total,w,sp,sb,(int)(o&0xffff),now);} a.p=b.p+12+n*6;a.base=b.p;a.end=b.p+b.n; anims.push_back(std::move(a)); send(1,{(s32)k,o!=0}); return 1; }
 bool Engine::stopAnim(u32 id){ bool r=false; for(auto&a:anims)if(!id||((id>>16)==(a.id>>16)&&(!(id&0xffff)||(id&0xffff)==(a.id&0xffff)||(id&0xffff)==(a.alias&0xffff)))){a.rem=0;r=true;for(auto&t:a.tr)if(t.type==2&&t.cur&&host.stopSound){host.stopSound(t.cur,0);}} return r; }
 void Engine::dropAnim(Anim&a,bool hide){ for(auto&t:a.tr)if(t.type==2&&t.cur){if(host.stopSound)host.stopSound(t.cur,0);}else if(t.type==4&&hide&&t.cur)hideSprite(t.cur,a.id); }
 // How many ticks ago the sound that is now on a track began: the animation is read again from its start, without doing anything. -1: not found.
@@ -93,12 +93,13 @@ void Engine::tick(){
     if(i->rem==1){ Anim a=std::move(*i); auto pv=i==anims.begin()?anims.end():std::prev(i); i=anims.erase(i); bool tail=i==anims.end(); dropAnim(a,false); s32 v[2]={(s32)a.id,a.alias!=0}; bool h=false; if(wk.wait&&wk.wait==(int)a.id){wk.wait=0;wkTick();} dispatchEvent(2,v,2,h); if(tail)i=pv==anims.end()?anims.begin():std::next(pv); continue; }
     const u8*p=i->p; for(auto&t:i->tr){ if(t.delay)continue; if(p+2>i->end)break; u16 v=rd16(p);p+=2; if(v==0xffff){p+=2;continue;} if(t.type==1){send(v,{(s32)i->id,i->total-i->rem+1});} else if(t.type==3)startAnim(v,i->x,i->y,i->z,i->id); else if(t.type==4&&v)p+=4; }
     ++i; }
-  for(auto i=anims.begin();i!=anims.end();){ if(i->rem==0){Anim a=std::move(*i);i=anims.erase(i);dropAnim(a,true);continue;} if(i->paused){++i;continue;} Anim&a=*i; a.rem--; std::set<int> old,nw;
+  for(auto i=anims.begin();i!=anims.end();){ if(i->rem==0){Anim a=std::move(*i);i=anims.erase(i);dropAnim(a,true);continue;} if(i->paused){++i;continue;} Anim&a=*i; a.rem--; std::set<int> old,nw; const int tk=a.total-1-a.rem;
     for(auto&t:a.tr){ if(t.delay){t.delay--;continue;} if(a.p+2>a.end)continue; u16 v=rd16(a.p);a.p+=2; if(v==0xffff){ if(a.p+2>a.end)continue; t.delay=(s16)(rd16(a.p)-1);a.p+=2;continue; }
       if(t.type==2){ if(v&&host.playSound){soundX=-1;for(auto&s:sprites)if(s.owner==a.id&&s.w>4&&s.w<400){soundX=s.x+s.w/2-scrollX;break;}host.playSound(res(T_WAVE,v),v,t.z);} }
       else if(t.type==4){ if(!v){if(t.cur)old.insert(t.cur);} else { if(a.p+4>a.end)continue; t.ox=rs16(a.p);t.oy=rs16(a.p+2);a.p+=4; if(t.cur&&t.cur!=v)old.insert(t.cur); nw.insert(v); u32 o=a.id; if((int)t.end==a.rem)o&=0xffff0000u; if(!showSprite(v,o,t.z+a.z,a.cx-t.ox,a.cy-t.oy,t.ox+a.x,t.oy+a.y,a.scale))for(auto&q:a.tr)if(q.type==4&&q.cur==v)q.cur=1; } }
       t.cur=v; }
-    for(int v:old)if(!nw.count(v))hideSprite(v,a.id); ++i; }
+    for(int v:old)if(!nw.count(v))hideSprite(v,a.id);
+    if(host.animTick&&a.lib){soundX=-1;for(auto&s:sprites)if(s.owner==a.id&&s.w>4&&s.w<400){soundX=s.x+s.w/2-scrollX;break;}host.animTick(a.lib->id,(int)(a.id&0xffff),tk);} ++i; }
   hoverAt(mx,my); }
 void Engine::frame(u32 ms){ now=ms; for(int i=0;i<16;i++){Timer&t=timers[i]; if(!t.count||now<t.start+t.interval)continue; if(t.count!=-1)t.count--; t.start=now; if(t.script){s32 v=i;callScript(t.script,&v,1);} else send(17,{i});} }
 // ---------------------------------------------------------------- text

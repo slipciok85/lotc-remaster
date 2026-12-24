@@ -11,6 +11,8 @@
 #include "hdgpu.h"
 #include "interp.h"
 #include "morph.h"
+#include "cue.h"
+#include <unordered_map>
 #include <SDL.h>
 #include <cmath>
 #include <ctime>
@@ -73,6 +75,9 @@ struct App{
   bool findGame(){ std::vector<S> c;if(!game.empty())c.push_back(game);char*b=SDL_GetBasePath();if(b){c.push_back(b);c.push_back(S(b)+"..");c.push_back(S(b)+"lotc");c.push_back(S(b)+"../lotc");SDL_free(b);}c.push_back(".");for(auto&p:c)for(auto&q:{p,p+"/lotc"})if(!findNoCase(q,"BOOK.INI").empty()&&!findNoCase(q,"W4").empty()){game=q;return true;}return false; }
   // Every sound comes from where its picture is; a step also sounds like the ground under it.
   float panAt(float x){float w=fr.w>0?(float)fr.w:640;return std::clamp((x-w*.5f)/(w*.5f),-1.f,1.f);}
+  // Sounds for the scenes the game left silent (cue.h): looked up by file, animation and frame.
+  std::map<std::string,u32> cueT; void cue(int l,int id,int t){ static const auto M=[]{std::unordered_map<u64,std::vector<const Cue*>> m;for(auto&c:CUES)m[(u64)c.lib<<16|(u16)c.id].push_back(&c);return m;}();auto i=M.find((u64)l<<16|(u16)id);if(i==M.end())return;
+    for(auto c:i->second)if(c->at==t){u32 now=e->now;if(c->rest>0){auto k=cueT.find(c->snd);if(k!=cueT.end()&&now>=k->second&&now-k->second<c->rest*1000)continue;cueT[c->snd]=now;}if(testing)printf("cue %s %d/%d frame %d at %u\n",c->snd,l,id,t,now);if(!au.extra)continue;float p=e->soundX>=0?panAt((float)e->soundX+e->scrollX-fr.left)*.8f:0;au.fx(std::string("an_")+c->snd,c->vol,p,c->rate);} }
   void heard(Blob b,int id,int c){float p=e&&e->soundX>=0?panAt((float)e->soundX+e->scrollX-fr.left)*.8f:0;au.play(b,id,c,p);}
   // The title screen has a tune of its own; a game that begins stops it.
   bool menuSong=false; void menuMusic(){ if(state==1){menuSong=false;return;}if(menuSong||!pLoaded||loading)return;menuSong=true;au.stopAll();auto d=pGet("m_menu.mp3");if(!d)d=pGet("m_theme.mp3");if(d){au.chanVol(3,0);au.mp3(990002,3,*d,1,true);} }
@@ -83,7 +88,7 @@ struct App{
   // ------------------------------------------------------------- game control
   // The scripts leave a small file behind once a game has been played; with it they stop at their own title screen, which has no menu here.
   void freshStart(){std::error_code ec;fs::remove(home+"saves/script_save0000",ec);}
-  bool boot(){ mapOn=false;mapLast=-1;plusAbort();talk.clear();seen.clear();lastTalk.clear();radial=false;pend=itemPend=0;invPin=false;invCount=-1;itemSlot.clear();lblA=0;lbl.clear();vids.clear();au.stopAll();au.videoClear();delete e;e=new Engine;e->now=ems;Host&h=e->host;h.playSound=[this](Blob b,int id,int c){if(testing)printf("play %d ch %d bytes %u\n",id,c,b.n);heard(b,id,c);};h.stopSound=[this](int id,int){au.stopId(id);};h.soundVolume=[this](int c,int v){if(testing)printf("vol ch %d = %d\n",c,v);au.chanVol(c,v);};h.quit=[this]{stack={"main"};state=0;sel=0;};if(testing)h.log=[](const S&s){printf("%s\n",s.c_str());};
+  bool boot(){ mapOn=false;mapLast=-1;plusAbort();talk.clear();seen.clear();lastTalk.clear();radial=false;pend=itemPend=0;invPin=false;invCount=-1;itemSlot.clear();lblA=0;lbl.clear();vids.clear();au.stopAll();au.videoClear();delete e;e=new Engine;e->now=ems;Host&h=e->host;h.playSound=[this](Blob b,int id,int c){if(testing)printf("play %d ch %d bytes %u at %u\n",id,c,b.n,e?e->now:0);heard(b,id,c);};h.stopSound=[this](int id,int){au.stopId(id);};h.soundVolume=[this](int c,int v){if(testing)printf("vol ch %d = %d\n",c,v);au.chanVol(c,v);};h.animTick=[this](int l,int id,int t){cue(l,id,t);};h.quit=[this]{stack={"main"};state=0;sel=0;};if(testing)h.log=[](const S&s){printf("%s\n",s.c_str());};
     h.videoStart=[this](int hd,const S&f,int x,int y,int fl){Vid v;v.s=std::make_unique<Smk>();if(!v.s->open(f))return false;v.h=hd;v.x=x;v.y=y;v.fl=fl;vids.push_back(std::move(v));ip.reset();return true;};h.videoStop=[this](int hd){for(auto i=vids.begin();i!=vids.end();)if(!hd||i->h==hd){i=vids.erase(i);au.videoClear();}else ++i;};h.videoPause=[this](int hd,int p){for(auto&v:vids)if(!hd||v.h==hd)v.pause=p!=0;};h.videoVolume=[this](int,int,int v){au.videoVol(std::clamp(v,0,100)*.01f);};
     freshStart();if(!e->init(game,home+"saves",err)){delete e;e=nullptr;return false;} tickMs=1000/std::max(1,e->fps);acc=0;autoPage=0;state=1;stack.clear();fade=0;playT=0;plusReset();return true; }
   S slotFile(int i,const char*x){return home+"saves/slot"+std::to_string(i)+x;}

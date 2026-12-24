@@ -27,7 +27,7 @@ bool Lib::load(const std::string&pa,int i){
   std::vector<std::pair<u32,u32>> t; for(u32 k=0;k<n;k++) t.push_back({rd32(d+32+k*8),rd32(d+36+k*8)+32});
   for(u32 k=0;k<n;k++){ u32 o=t[k].second,e=k+1<n?t[k+1].second:hs+16; auto&L=types[t[k].first];
     for(;o+20<=e&&o+20<=N;o+=20){ u32 off=rd32(d+o),sz=rd32(d+o+4),id=rd32(d+o+12)&0xffff; if(!off&&!sz) continue; off+=16;
-      if(rd32(d+o+16)||off<hs||off>N||sz>N-off) continue;
+      if(rd32(d+o+16)||off<hs||off>=N) continue; if(sz>N-off){if(sz-(N-off)>16)continue;sz=N-off;} /* a spoken animation counts its own head of 16 bytes too: the last one of a file seems to go beyond the end */
       Blob b{d+off,sz}; if(t[k].first==T_ANIM&&sz>24&&rd32(b.p)==T_ANIM){b=unbundle(b);if(!b)continue;} L.push_back({(u16)id,b}); index.emplace((u64)t[k].first<<32|id,b);} }
   return true;}
 int lzUnpack(const u8*s,u32 n,u8*o,u32 cap){
