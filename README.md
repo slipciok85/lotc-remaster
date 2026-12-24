@@ -29,6 +29,7 @@ Command line: `lotc-remaster --game <folder>`. Settings and saves live in the us
 - **Three art styles**, switchable at any time (F2). *Original*: the painted pictures scaled up cleanly. *HD*: your own game pictures enlarged three times by a small neural network that runs on your computer; each picture is made once and kept (up to about 1 GB for the whole game; needs a processor with AVX2). The work begins in the main menu, as soon as the program starts: the place of your last save and the eight that follow it in the campaign; with every new place the next ones are added, so that some are always ready ahead of you. A place that is not ready yet is shown in the Original style. *Pixel Art*: every scene redrawn live as chunky pixels with its own small palette.
 - **Light and shadow:** light sources are marked by hand in every location. Characters are shaded by them and cast their own outline on the ground; flames flicker on everything around them.
 - **Painted detail in HD:** the enlarged pictures of all places get the fine surface that 640 dots could not hold: grain of stone on walls and floors, fibres along the boards, light strokes of a brush elsewhere. It lies in the picture itself, follows its light and leaves figures, flames and faces alone (*Picture, Painted detail in HD*). Things that stand or lie on the ground get a soft shade of contact along their own lower edge, and torn threads of cobweb are drawn whole, along the dots of the original.
+- **Film grain**, if you like it: soft specks as on old film stock, in four strengths, off from the start (*Picture, Film grain*).
 - **Water, ice and weather:** rippling reflections on water, still ones on ice, light shafts, snow, embers, fog, dust, fireflies.
 - **Made for modest computers too:** glow and particles are computed sparingly, and HD lowers the cost of its light and shadow by itself when the graphics card cannot keep up.
 - **HD videos while they play:** a very small neural network, trained to imitate the large one, enlarges every video frame three times on the graphics card. Nothing is prepared or stored.
@@ -132,6 +133,7 @@ Packages for both: `tools/package.sh`.
 | `src/credits.inl` | Closing titles |
 | `src/revise.inl` `assets/plus/revised.txt` | Revised gameplay: thoughts of the hero, travel, later words |
 | `src/cue.h` | Sounds for scenes that have none |
+| `src/patches.h` | Which drawings of moving mist, steam and glows have soft edges |
 | `src/detail.inl` `tools/detail-tex.py` | Painted detail in HD, shade of contact, whole cobwebs |
 | `assets/menu.dat` | Menu animation (original artwork) |
 

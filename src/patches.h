@@ -1,0 +1,35 @@
+// Moving mist, steam, glows and fur: whether a drawing has soft or clean edges is judged from the drawing itself, and now and then one of a row was judged
+// unlike its neighbours, so that the edge changed for one moment. These take the judgement of the rest of their row. Found with the test word :softs;
+// the numbers are made from the size and dots of a drawing and hold nothing of it.
+#pragma once
+static const struct{unsigned long long k;int v;} PATCHES[]={
+ {0x003f143cae468695ull,1},{0x0486341e462cfd15ull,0},{0x050495a33de8ad28ull,1},{0x0703ac478cea4b59ull,0},{0x08b29448401d14b8ull,0},{0x08cf0b3fa4587f35ull,1},
+ {0x08d0e3364988f238ull,0},{0x0aa86669b376e6edull,0},{0x0d3ea57152a9b5f8ull,0},{0x105df95ab5be1648ull,0},{0x10cc5a58e7ffff18ull,2},{0x13b75d6d1056e3a8ull,2},
+ {0x16883c88e06975fcull,2},{0x17f3b5173299d0a6ull,4},{0x19910741b5fd51b2ull,0},{0x19aae146b6e81947ull,0},{0x19ec56a396641189ull,0},{0x1a4a5d50ddedaabfull,0},
+ {0x1aa8891f3d1e1dbbull,2},{0x1ae6fdce966f9b46ull,0},{0x1b0eb649562f769bull,0},{0x1b3ff2efec4e3d3dull,0},{0x1c829217aca5c5e5ull,0},{0x1c9228f33340efbeull,0},
+ {0x1d9306205ae5a55cull,2},{0x21f6286b1833f70full,1},{0x223f6ac646ea4cd5ull,0},{0x2406f84bff0952e8ull,0},{0x242410bbb0d31525ull,0},{0x24ccd01326240c17ull,0},
+ {0x26d800b4575aa319ull,0},{0x276f25a896b540a4ull,0},{0x2796a2b918d251e2ull,2},{0x2c618d60c4c2ce40ull,0},{0x2cf3f3072959e958ull,4},{0x2d8b0b698f386666ull,0},
+ {0x2e22e4ce0256c9aaull,2},{0x307966b3870a2f85ull,0},{0x31837e5dd8b0982aull,2},{0x324840c8adc08fe8ull,0},{0x34e74f959c5e6d37ull,2},{0x365f4b815fd9e60full,0},
+ {0x384152277ddec483ull,2},{0x3900c3059b8e1655ull,2},{0x3915e1e888023f29ull,0},{0x3ae03aae879afd6dull,0},{0x3ba2345c45e6bea4ull,0},{0x3ddfe8d6e42728f8ull,1},
+ {0x3eb47c2761cd1af6ull,0},{0x3f7648574fe9cf6bull,0},{0x3fae45e84dbb354bull,4},{0x408cdfe0e32a4df2ull,2},{0x42c5eb3d9bad6b65ull,0},{0x437598af72029589ull,2},
+ {0x4707eb9d8eb60722ull,4},{0x47d85e88a93356a5ull,0},{0x48f5bd36008e6897ull,1},{0x4b8d561a3c5f51cdull,0},{0x4f1325c7ef360d7bull,6},{0x4f5f194cc20e2085ull,0},
+ {0x5079308e542b96a8ull,1},{0x510c2672cd1d1e74ull,2},{0x52df9d3b8e501b93ull,0},{0x545f164ee56837f3ull,2},{0x558da1e2b2b027e6ull,0},{0x55beb6c9d92dc9ebull,0},
+ {0x580aa1f26cf8e614ull,0},{0x59c0a2faed40ea62ull,0},{0x5d104b20c121f37cull,0},{0x5d24fb016c137b09ull,0},{0x5e3018db9e692839ull,0},{0x6237462ebdc34a9cull,0},
+ {0x639610ee651686aaull,1},{0x641653df49a60f06ull,0},{0x6581852f7a6eadbcull,1},{0x659781b7f50f75a5ull,0},{0x676863bfb147745aull,2},{0x67c96dabf4d5b895ull,4},
+ {0x682fdafbd51fb887ull,1},{0x687341a67770afe4ull,0},{0x695b0f5863581f11ull,0},{0x6a4e0a7ec7f0d837ull,0},{0x6a98a5fb52d179c1ull,0},{0x6aa716227c70541eull,1},
+ {0x6bc60159504751f9ull,0},{0x6e3721b24a456b01ull,0},{0x73684fe99bfaa56dull,1},{0x753ca554ee69592bull,0},{0x75e3367afcc1f388ull,0},{0x7715807a7d32f14full,0},
+ {0x795bdda03a27eb71ull,1},{0x796724e5b4bd8dccull,1},{0x7a664cf813e6ae6full,1},{0x7bc52d32799d7ba9ull,0},{0x7c8b634fa534a393ull,0},{0x834d8286459b443aull,0},
+ {0x8601643186c53813ull,0},{0x88a4b696338c2d01ull,2},{0x8bf2fb3f2108fa5cull,0},{0x90e03017faa4b843ull,0},{0x9353eb11ca678c3bull,0},{0x93792784a3b70318ull,2},
+ {0x95b9cfd95c06ff90ull,2},{0x96478e611709c6b9ull,0},{0x991b336704665506ull,1},{0x9986d2db9981283eull,0},{0x99ed09556c83ffd2ull,0},{0x9abb11b1b5be3c9dull,0},
+ {0x9bfb829317d08cf9ull,2},{0x9c84834851cb2e69ull,1},{0x9d111b69a44e2b09ull,6},{0x9f560fc75c7023aeull,1},{0x9f888412f9c5b8e7ull,0},{0x9ffbf2e0894a2baaull,0},
+ {0xa6f97e2990eec6ddull,0},{0xa795260d3060b249ull,0},{0xa8160e57a55e52bfull,0},{0xa9785de0e81abfb4ull,4},{0xaad85d7b19b12626ull,0},{0xaea42cc896056216ull,0},
+ {0xb062dbabbb84721dull,1},{0xb2c7a165619e26a9ull,0},{0xb562283fb69e139full,0},{0xb57937c2c1f5647bull,0},{0xbb91fd4cc4330aeaull,6},{0xbe09fbfce5306bb5ull,0},
+ {0xbe482ce24f501e8bull,0},{0xbf32bae9fa4c77caull,0},{0xc0ab1332a2a918d5ull,0},{0xc18438d2350b086eull,2},{0xc2e5635132cd9235ull,1},{0xc49d42d0d302e52cull,2},
+ {0xc4a2efa789f2eecdull,0},{0xc6080976c0d621a5ull,0},{0xc9863fbbf1f37442ull,0},{0xca24c4792a7ab163ull,0},{0xcb2be60f06a08aabull,0},{0xcbf885dfa237494bull,0},
+ {0xcd6895bb024586e4ull,1},{0xce24745bc1cd336eull,0},{0xcf0e8f9377a4e56aull,1},{0xcf329b2b8cd3983eull,0},{0xd2b1785184867bdeull,2},{0xd3164239f4419846ull,0},
+ {0xd730501a11a73ffdull,0},{0xd7884940d215baacull,0},{0xd7c71e0cd2e91850ull,0},{0xd862ebe8f4d27557ull,0},{0xdab5a80edcfd1ae7ull,0},{0xdd3efc2c03119424ull,0},
+ {0xdf9b7a4507327a29ull,0},{0xe277e6a9f1e37fdcull,0},{0xe35b247d9bd565ecull,0},{0xe46c9ce683a95a17ull,0},{0xe485ab91e5b8372dull,0},{0xe4ea470cce65c9fbull,0},
+ {0xe731a05954d855a3ull,2},{0xe7c8de8ec173bd1eull,0},{0xe844eb84f29a870eull,1},{0xeb28389f57a3d427ull,0},{0xeb6deaf2ce52bcf1ull,0},{0xedf61b4a7cc4d118ull,0},
+ {0xef6e5f647451f648ull,0},{0xefbcd3f83071d0a7ull,1},{0xf09051f0be1e1b6dull,0},{0xf19e919ae0782779ull,0},{0xf1cd75beae315735ull,4},{0xf514453b88e46b28ull,0},
+ {0xfbce09919b8e4448ull,2},{0xfc1ce7a4552d99c2ull,0},{0xfc2e871765eda185ull,0},{0xfe0d271e38fcf883ull,4},
+};
