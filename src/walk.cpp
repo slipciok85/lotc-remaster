@@ -23,6 +23,7 @@ void Engine::walkMap(int id){ wk.mapId=id;wk.grid.clear();wk.links.clear();wk.gw
   wk.grid.assign((size_t)wk.gw*wk.gh,0); for(int y=0;y<wk.gh;y++){int x=0;while(x<wk.gw&&o+2<=b.n){u8 v=b.p[o],c=b.p[o+1];o+=2;for(int i=0;i<c&&x<wk.gw;i++)wk.grid[(size_t)y*wk.gw+x++]=v; if(!c&&!v&&o>=b.n)break;}}
   if(ver<10001){u8 m=0;for(u8 v:wk.grid)m|=v;if(!m)m=1;for(u8&v:wk.grid){u8 q=v^m;int k=1;for(;k<9&&!(q&1);k++)q>>=1;v=k==9?0:k;}}
   for(auto&l:wk.links){l.za=wkCell(CX(l.v[0]),CY(l.v[1]));l.zb=wkCell(CX(l.v[2]),CY(l.v[3]));} wk.zone=wkZone(wk.x,wk.y); }
+int Engine::walkLib(){std::shared_ptr<Lib> l;for(int c:{13,11,15,9}){int i=slot(c);if(i>=0&&wk.nf[i]&&wk.animId[i]&&res(T_ANIM,wk.animId[i],&l))return l->id;}return 0;} // the file that draws his steps
 void Engine::walkMsg(int,s32*a){int i=slot(a[0]);if(i>=0){wk.animId[i]=a[1];wk.hx[i]=a[2];wk.hy[i]=a[3];wk.nf[i]=a[4];}}
 void Engine::wkAdd(int x,int y,int code,int fr){int i=slot(code);WalkStep s{};s.x=x;s.y=y;s.ax=x-(i<0?0:wk.hx[i]);s.ay=y-(i<0?0:wk.hy[i]);s.code=code;s.anim=i<0||!wk.nf[i]?0:wk.animId[i];s.frame=fr;s.scale=wkS(y);s.z=wkZ(y);wk.path.push_back(s);}
 void Engine::wkTurn1(int x,int y,int f,int t){ if(f==t)return; int sg=f<0?-1:1,c=(sg*f*(t<16?16:256)+t)*sg,i=slot(c),n=i<0?0:wk.nf[i]; if(n<1)wkAdd(x,y,c,1);else for(int k=1;k<=n;k++)wkAdd(x,y,c,k); }
