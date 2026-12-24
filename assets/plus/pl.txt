@@ -250,11 +250,6 @@ Drag the folder that contains BOOK.INI and W4	Przeciągnij tu folder, w którym 
 That folder has no BOOK.INI.	W tym folderze nie ma BOOK.INI.
 Game folder set	Folder gry ustawiony
 The hero could not be prepared	Nie udało się przygotować bohatera
-All pictures of the game are ready in HD.	Wszystkie obrazy gry są gotowe w HD.
-Every picture is redrawn once, in the background. The place you are in comes first, and the result is kept.	Każdy obraz jest rysowany na nowo tylko raz, w tle. Najpierw miejsce, w którym jesteś, a wynik zostaje zachowany.
-Getting the rest of the game ready in HD: #.#%. You can play meanwhile.	Przygotowuję resztę gry w HD: #,#%. Możesz w tym czasie grać.
-Preparing HD pictures  #%	Przygotowuję obrazy HD  #%
-Preparing HD pictures #%	Przygotowuję obrazy HD: #%
 Unofficial fan remaster. Uses your own copy of the game files. Not affiliated with or endorsed by Blizzard Entertainment.	Nieoficjalny fanowski remaster. Korzysta z twojej własnej kopii plików gry. Niezwiązany z Blizzard Entertainment i przez tę firmę niezatwierdzony.
 All actions: look, talk, use	Wszystkie czynności: obejrzyj, rozmawiaj, użyj
 Choose an item, then A takes it in hand	Wybierz przedmiot, A bierze go do ręki
@@ -385,6 +380,9 @@ The White Door	Białe drzwi
 The White Pass	Biała przełęcz
 The Winter Forest	Zimowy las
 The Workshop	Warsztat
+Added sounds	Dodane dźwięki
+The campaign is in Polish now	Kampania jest teraz po polsku
+This is not a file with campaign texts	To nie jest plik z tekstami kampanii
 I or 1 - 9	I lub 1 - 9
 onto this window, or put this program inside it.	na to okno albo umieść ten program w środku.
 twelve new places, twelve puzzles, twenty-four lost names.	dwanaście nowych miejsc, dwanaście zagadek, dwadzieścia cztery zagubione imiona.
@@ -395,7 +393,6 @@ high	wysoki
 OX	WÓŁ
 Dead Wolf	Martwy wilk
 Feathered Quill	Gęsie pióro
-Smooth characters	Płynne ruchy postaci
 Light	Lekko
 Full	W pełni
 They are given something black to drink.	Dają im coś czarnego do picia.
@@ -1228,3 +1225,345 @@ Ha! You see? ... Wait. Which one of us was he agreeing with?	Ha! Widzisz? ... Za
 They were still arguing when they passed out of hearing. But the boat was moving, and it was moving west.	Kłócili się jeszcze, gdy przestało ich być słychać. Ale łódź się ruszała, i to na zachód.
 You are both right. Cut the boat in half.	Obaj macie rację. Przetnijcie łódź na pół.
 ... He is worse than you are. Pick up your end.	... On jest gorszy od ciebie. Bierz swój koniec.
+# Names of things and people in the campaign, known by a number made from the English word.
+9b647000c61e2e28	Nie
+9b614f00c61bc03e	Wł.
+ec638150823d9dd8	Jajo
+177c5b509a971828	Chata
+fe96e1508ccc5eba	Klucz
+3420e050ab91361d	Mop
+29d19550a5427ede	Nie
+21fe6650a110bc40	Wył.
+22239250a1302341	Olej
+5f628650c40d5d25	Świnia
+998cb150e44c22a6	Tak
+ffcba4a3bdf49711	Kość
+bc20969cbd74a1f7	Krowy
+f0a97fd822a740a3	Drzwi
+89b796cd174a3153	Wyjście
+37caa6c731d8e6af	Ogień
+e83985f6ea5cc9ba	Dłoń
+65369f1a853f586c	Zamek
+57a76f13a3fff0bf	Maim
+2546941387ead16a	Fosa
+2dcac008bb5bda31	Gniazdo
+dbb94901b388a41c	Ogr
+66d2ce3d49bea324	Ścieżka
+1dbc9a2b75c1c350	Rend
+534c952b948aff95	Szata
+53507f2b948ec30a	Kamień
+17cc6720a1d35ebe	Zapisz
+928a9720e7c430d3	Skarpeta
+e33e6b5bcb2c4619	Rura
+cb36b0445c3b5d5b	Studnia
+bede34533ca11a9d	Krew
+a625653bcd197137	Księgi
+b64233e3ab472266	Beczki
+42261c1ab91956cf	Przepaść
+8479746e195960c2	Skrzynia
+3caf1d6deffb4bb9	Krypta
+e3edaf849ccde899	Krasnolud
+707a1761a2cd58fa	Flagi
+80cedb8403cf43bc	Narząd
+8a5b8fc65ba5d954	Czaszka
+446c96d227763ad2	Zbocze
+58dc82d7e9d4cf44	Dym
+1c661bea0382efc2	Dźwięk
+b374f4e8af946438	Włócznia
+5e658d1f3e0f2339	Bagno
+0707979d2f79c989	Wiadro
+f67e341f9e01b3f5	Sztylet
+2d3f0e1b6584df6a	Szuflada
+ac27cc7fed9fc47d	Silnik
+6433d5c363f2a3fd	Rękawice
+6f498bd70f1af75c	Goblin
+94dba41563815425	Trzonek
+f27a15a0ff963ed0	Lusterko
+6ba930b8b88ba81d	Pauza
+2bcbc608bfc39d12	Ołówek
+25f2bf1ec2453ed6	Plakat
+64371c4413845a6f	Kałuża
+6cc0f361e91b70be	Wąwóz
+1c728528c733ad98	Łuski
+1c467d28c70e6515	Skalpy
+bb5cedc8bc07267a	Zwój
+5a7b1acf072b224a	Tarcza
+23ee55fecd943c58	Łopata
+fd3ea2bc51c5dd51	Schody
+08e0fd93b93c549a	Thrall
+e401f30aef7cc01b	Okno
+b9884c88c6071386	Łukowe przejście
+6f4595a364a6c0de	Książka nr 1
+6f4594a364a6bf2b	Książka nr 2
+6f4593a364a6bd78	Książka nr 3
+6f459aa364a6c95d	Książka nr 4
+6f4599a364a6c7aa	Książka nr 5
+ccc319ab7f565206	Bąbelki
+400d2dafcafe755f	Wycieraczka
+732d32afe7b6b81a	Przejście
+71448f15f5df9606	Gazlowe
+bbb97d5f97b3f324	Gryf
+82c63e649dbf25c9	Sople
+1f3c425c2125f4d5	Latarnia
+e5b7ddf59cf0e8ec	Nazgrel
+a95eabe343002472	Chlew
+b3ac6f9881261d00	Strzępy
+2af88238c8a95155	Migdałki
+86a36512e0baccbc	Sęp
+5afa5aff31145380	Broń
+59cb6486b22a8a36	Wendigo
+7945779535a3b744	Zul'jin
+20704e9d1f315081	Beczka piwa
+0b375a1d18353021	Balista
+5501867222669ffe	Płaskorzeźby
+776262c77e7d9d1b	Katapulta
+e66d978ab9e58139	Kielichy
+82199bb6e073dc50	Węgiel drzewny
+f0167329c63be729	Ręka z pazurem
+e4d5c432760af3ff	Kusza
+a2d33ae0c0ed0692	Martwa krowa
+3a2d62e08574200f	Martwy ork
+6a6ee540c14554ca	Palenisko
+400e2404a7aa9896	Gath'ras
+2ae61dad143f8fdf	Napisy na ścianie
+f4c13c399c933f5d	Stóg siana
+f104827641ae1df7	Plecak odrzutowy
+829dd47827d0f7b9	Kal'Thar
+faa27cbef8286495	Samotny ork
+e669df4f6d4a0d4c	Stara skarpeta
+c38738e4be07d687	Obraz
+fc2d90ae9625217d	Piedestał
+247877cd910daddc	Podest
+c0c36c69196cf708	Szczurza nora
+dec1759b3bfbd63c	Świetlik
+15fc31bbcf86e0d3	Posąg
+12681e0339db41f3	Wiatrak
+35b8db93e076fcd0	Sterowiec
+d8a5114d16b86586	Topór w lodzie
+172125b023ac4fff	Blimizel
+6153900b176ab8b1	Drzwi celi
+aea9b683c09c02e4	Przełyk
+75d96efee64ac968	Szklana kula
+ccc195f2995b1949	Gorąca woda
+d1848580fb1e4f42	Płonąca pochodnia
+b180dde37df42e71	Oślizły mop
+5e26be0fff05a560	Klatka schodowa
+5557e018908b10b3	Blat stołu
+932905a575f7b752	Bębny wojenne
+1c4d7e3a77ed6566	Topór w lodzie
+7469272f6d2e6733	Mapa bitwy
+bba27d1c3cdb7c0e	Kandelabr
+7c246e683668d0d7	Kula armatnia
+dc02986fb9852ecf	Wilgotna pochodnia
+7f33924ca3fd3584	Most zwodzony
+9e473cd285aeab8a	Fałszywe plany
+3925d9aa03419f9c	Latająca świnia
+bd4e65a92a1585f9	Zamarznięty topór
+a56a600681e37119	Gilotyna
+39ffb7612a20466d	Wielka czaszka
+5169dc799d0eb6df	Odłamki lodu
+096a4af512053d48	Krata
+fde3559d58efcbab	Beczka prochu
+f80b7e8504ae8825	Krawcowa
+70286b72042e953d	Mały klucz
+f4d2e4e45d107f5a	Torba-łapacz
+a79274d6b9b3e257	Śnieżna bestia
+3c3fa8a2bbf8b4bd	Ciepła woda
+0e681b92991830f7	Alexstrasza
+0246177547a90ba4	Księga magii
+b2bd2453f9b95cb0	Tylna ściana
+5ab83f14741a86ac	Kule armatnie
+b1e369b48d6bc313	Wyrzeźbiona twarz
+3ef677040a3a03fb	Sztandar klanu
+7dc98c94b43587f9	Drzwi szafy
+549108480769d9cf	Martwy wilk
+f8d83603ba820996	Pijany ork
+f6ebd9b00fa0333c	Skalp krasnoluda
+714ddcc9fa2edd9b	Pusta skrzynia
+5cf0cae38882c31d	Latające świnie
+0565a99688937509	Leśna ścieżka
+cbecae9072263479	Jajo gryfa
+ad6f4988654986c1	Lusterko
+e370f5f827ea1747	Hieroglify
+41b95d1bba51dd3b	Ludzkie głowy
+31af55db736bbb61	Udziec
+b7e2ac58b0540940	Tygiel
+b387aa34947173c9	Obóz ogrów
+3808ce6df314d3ce	Pokrywa
+5916525e1f776008	Beczki z prochem
+b9282a6f9a85fec0	Cichy strażnik
+2de608861203439e	Samoflanża
+c631f46189a01cea	Zamknięte drzwi
+89e4a3dd1b06b80a	Stalaktyty
+9cd353f43e872cdc	Dziura klozetowa
+b942f6ae08b9317d	Strażnik na wieży
+f911f0e2622dd117	Wodospad
+6e7b03ede79320e3	Drewniane drzwi
+a87f88d09c6b1d6f	Wielkie sępy
+dcfe4c28846f5e2f	Zakopana skrzynia
+1062796cbcad5a10	Kule armatnie
+e4d0976db00d122e	Wejście do jaskini
+ec97950dfb7fb9a0	Herb
+b0357ad1e1c2882c	Rycerz Śmierci
+8ace24fa99e0ae78	Zwój Rozkładu
+665d7b60577d2bd0	Krzesiwo
+e172583027d9cf72	Szklany proszek
+40b7bf2d2fccce0a	Drzwi strażnika
+e67e9447b983199d	Wielki sopel
+b33612e16d436db8	Podpórka formy
+07cbbb3887a073eb	Obozowisko orków
+95e9991e04750901	Kamień w skarpecie
+d2a79ee5c03f2682	Zardzewiałe wiadro
+779118321cb9a5eb	Kawał mięsa
+78816e96b5f70269	Pułapka na wendigo
+4df36d8ab4868e89	Pułapka na wendigo
+6ba4b1ba4a969db7	Padlina wilka
+489e74cc498536b8	Topór Durotana
+60a149bf793c945e	Trzon balisty
+620a2251950cf7a4	Bełt balisty
+ec0d2a56e0c69bf4	Pobojowisko
+eee59fc58aebb156	Złamana gałąź
+e99815a1e98ed6e6	Spalone szczątki
+16f3a7541d600a5d	Szata kapłana
+14e3bc4ee6f85c97	Uszkodzony silnik
+d34f51cd2b17bad8	Talia kart
+7ee7a7c3ec345597	Smocze łuski
+363ee3926d9817c4	Wyschnięty mop
+e5484136725779c8	Pusta latarnia
+e273af3a0e728d10	Egzotyczny strój
+073e25770ae5161c	Pełny pęcherz
+5493f172986e461b	Plany gnomów
+6c22ae09344f1a51	Piekielny ogar nr 1
+6c22ab09344f1538	Piekielny ogar nr 2
+263012cc53e394b6	Zamknięta szuflada
+476f2d1b19327fd8	Magiczne zwoje
+144d72d8f1bbcd1f	Nowa przygoda
+358b28439ad36573	Pseudosmok
+7c469469e69639e0	Kałuża oleju
+e8fb1a66eafb3981	Ślady pazurów
+d2b6330560e49221	Ślady pazurów
+37a557c3e26255f2	Odcięta dłoń
+63a7a0b24b32fa2a	Tarczowniczka
+abb53ab7e7b99d0d	Śnieżny stwór
+79ab07509b94f82e	Rozlana krew
+b10429a5d39caecd	Zwój Przywołania
+5797270dff2aed18	Strażnik na wieży
+677e91897283d916	Splątane pnącza
+c15fa4d7977ae4c1	List gończy
+f8c2b7a846687718	"Krasnal ogrodowy"
+a13c767c1155889f	Połamana broń
+ae5b567118ab86b4	Zepsute pochodnie
+c0888850045a88b6	Wiadro piwa
+7282b01540dcdd90	Tablica ogłoszeń
+a8f228553f090cac	Donica z armaty
+97c42b65a212d0c6	Strażnik z kuszą
+3734c31d7f153c36	Lampa z czaszki elfa
+c03ecb1ad38f414a	Gnomi inżynier
+d6656c77d5233332	Gnomi wynalazca
+88bb538710a0756c	Ptaszarnia gryfów
+9e7d15fde45be7eb	Wiszące zwłoki
+dc1001cb1e069470	Kurczak pocztowy
+fcc813647f94b00d	Zwykły mop
+40ce7e9a4ef9d2cf	Wczytaj przygodę
+488235e037a8e00a	Obsydianowa brama
+96ea98ea989259c3	Orkowy wojownik
+31a2666b4a1aaccf	Wrzątek
+10ff4ac1daed88c1	Soki żołądkowe
+bf4b7177bf5bff52	Odciski w kamieniu
+242b788af14fb069	Naszyjnik z zębów
+d2bdaf8afd88777f	Pęcherz wilka
+e7c520183a1d171f	Pęcherz wilka
+6bf62e23878ca404	Blackrock Spire
+bd94d41618fd7ff3	Szata kapelana
+46485736a7996309	Opuszczone miasteczko
+d727cdf358242b32	Kapitan krasnoludów
+79fb5b2793bdf87a	Gęsie pióro
+57445298d9c4a7e9	Posąg gargulca
+a9f6e1d9610ab1d0	Gnomie urządzenie
+62c75b9f232d1d27	Gnomi wynalazek
+3ced1c75577adfc8	Grom Hellscream
+e8aaa408a04146d9	Pijany ork
+a4d68350b1c41357	Plany wynalazku
+ed402d1ba3c07a1b	Kilrogg Deadeye
+4802e95f3b4ae5b7	Lewa sakwa
+160a05bf1fd766e7	Sterta śmieci
+d1f21948a2d04fdc	Gnijąca padlina
+2ff5b61cc9ebd3ea	Rymarka
+c35eb775c1c3d1e3	Kapelan Mathers
+1b9b0bff609dbd4b	Dłoń z pazurem
+5b73f87ff7f2d57b	Wyschnięta studnia
+2c58d267c0696258	Pusta beczka po prochu
+a10d8186819bda35	Osada Mroźnego Wilka
+836b237e0cef9146	Pełna beczka prochu
+6e780ade00347329	Drzwi w sam raz dla gnoma
+3b69a778936b8b04	Zbocze wzgórza
+c7c292cec88683a4	Wielki stalaktyt
+daa12b3562ef5c6a	Pergaminowy plakat
+cfa989db70797f04	Prawa sakwa
+12111dfc8bee1412	Urządzenia ochronne
+054d8fbc3dd2379c	Ołtarz Burz
+9c73ccf82a86cb03	Kuźnia
+f10a797143dc4669	Zakrwawione futro
+b7ffa4f18dc8ca21	Odbitka twarzy Thralla
+fc72d605a72e199f	Kargath Bladefist
+dd71f5da7514e3b8	Orgrim Doomhammer
+cf11fa5518cda05f	Kawałek węgla
+fa0207ca392215b9	Tylny otwór
+00e93d8253c4c499	Zwój Przemiany
+3d021c5a86ebda31	Lekko wilgotna szmata
+cbf713c17303f4c7	Walka śnieżnych bestii
+8460dfdaf38a4d2c	Włócznia z lusterkiem
+86d4fecbb65abf9b	Złamany róg zwierzęcia
+c456a48ccb7b0e16	Krąg z wyrytych run
+9ed34f74ac4409db	Szczelina w podłodze
+a06bec9e63d4945c	Goblin Gazlowe
+54f272344b717027	Sterowiec Gazlowe'a
+8eda7dbdf11bae3a	Beczka w plecaku odrzutowym
+535e6f29ba9eac1f	Samotny śnieżny stwór
+b902671dc6414e1b	Przeczytaj list gończy
+8f93e1bc4d3c0837	Strzaskana kusza
+4e57a0b35c530b7f	Kawał świeżego mięsa
+1a097c1c5ce06bd1	Sztylet strażnika
+8d5fbd06a30ee05e	Szmata umoczona w oleju
+1f6ccbb061e72802	Zakrwawione siodło
+623f40126a7be986	Mechanizm mostu
+2a68c85cf83ed5f9	Okno nie do sforsowania
+b585a49949e8ecf8	Dziura w suficie
+468bb91f2ef31e6d	Świecące węgorze
+11dd325cbd1fca39	Sterowanie lotem świń
+809355c5d1a3dc6b	Resztki mostu
+0849b9b4226e9785	Obrotowy wihajster
+ba59e1f3a1e3036f	Miękki, rozżarzony metal
+e60872b1fa13fc6e	Teren za murem
+d1aac5f168d4db7b	Naszyjnik z czarnych zębów
+79acb3fee3e4bc07	Tarcza ze smoczych łusek
+c4071a73bd372d68	Szaman Drek'Thar
+0558ba1a18791a6b	Gargantuiczny młot bojowy
+2af0ff22808ceb1d	Księga zaklęć ogra maga
+590122e9f57ede12	Zwój Zjawy
+1cbacd9647944b8b	Rozszarpana padlina wilka
+e086009b6ae8652b	Gładka kamienna ściana
+2c3e33e623dbc47f	Okno witrażowe
+ea78a156902d1625	Świątynia Przeklętych
+328f6256ab6fc70a	Uglaz, orkowy strażnik
+44263833be64593b	Baelgun, starszy plemienia
+6aed770644d47610	Obraz na czarnym aksamicie
+7fe7ecf91f08960c	Zwój Kościanego Mostu
+e57268c4c67c29b7	Porucznik Blackmoore
+1e2688d159285e47	Zar'gil, starszy plemienia
+1b95252ce317c4b5	Gałąź ze szmatą
+d74c53b285169b1d	Ognisko z rożnem
+76f2d8c5d50943a6	Podejrzanie wyglądająca krowa
+f08c0e38606209da	Nieprzytomna śnieżna bestia
+bb5e377afb6a2ed6	Drabinka sterowca
+7c8539fa0a788d56	Drabinka sterowca
+186e30b5524dbe67	Obrzędowa misa z krwią
+33e7ad9436af57ea	Zwój Wiecznego Potępienia
+d3163c02f7332d68	Świecące węgorze w latarni
+33728723eeebb8cd	Róg śnieżnej bestii
+354d6976f869eaa7	Obrzędowa misa z krwią
+0062b027a53969ee	Zbiory Strzaskanej Dłoni
+9861d8b6603128b6	Dłoń z zardzewiałą piłką
+97795ef5e393ea8e	Wodospad i płat lodu
+e8c03963dd62d70a	Podarta tkanina z godłem
+2cfdddc2d11bf9dd	Turalyon Khadgar Alleria Danath
