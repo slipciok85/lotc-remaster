@@ -55,7 +55,7 @@ void main(){vec2 p=uv*sz,w=p+vec2(left,0);vec2 q=uv; vec4 s0=texture(c,uv);
  // snow settles where a figure faces the sky
  if(snow>.01&&ch>.5){float th=(1.+3.4*n(vec2(w.x*.23,7.)))*snow,d=9.;for(int i=1;i<=6;i++)if(body(p-vec2(0,float(i)),0.)<.5){d=float(i);break;}float e=smoothstep(.12,.5,body(p+vec2(0,7),1.)-body(p-vec2(0,7),1.));float skin=smoothstep(1.12,1.35,s.g/max(max(s.r,s.b*1.15),.02))*step(.2,s.g);float k=smoothstep(th+2.,th+1.,d)*smoothstep(1.,1.6,d)*(1.-skin*.93)*e*step(.3,snow*1.3-n(w*vec2(.12,.02)+3.)*.6+.35);vec3 lt=clamp(T(uv,6.).rgb*1.5+.25,.25,1.);col=mix(col,vec3(.93,.96,1.)*lt,k*.92);}
  if((fl&(64|2))!=0){float g=hot(col)*bg;float f=.75+.5*n(vec2(w.x*.02,p.y*.03-t*.7)+t*.15);col*=mix(1.,f*1.18,g);}
- if((fl&8)!=0){float a=w.x*.012-p.y*.0055;float r=smoothstep(.5,.85,fb(vec2(a*2.6+t*.03,t*.05)))*(1.-p.y/sz.y);col+=(1.-col)*r*vec3(1.,.93,.7)*.24*(.4+T(uv,5.).rgb);}
+ if((fl&8)!=0){float a=w.x*.012-p.y*.0055;float r=smoothstep(.5,.85,fb(vec2(a*2.6+t*.03,t*.05)))*(1.-p.y/sz.y);col+=(1.-col)*r*vec3(1.,.93,.7)*.24*(.4+T(uv,5.).rgb)*clamp(dot(T(uv,9.).rgb,vec3(5.)),0.,1.);}
  if((fl&4)!=0){float f=fb(vec2(w.x*.006+t*.05,p.y*.014-t*.012));f=smoothstep(.35,.9,f)*smoothstep(.15,.95,uv.y);vec3 a=T(uv,7.).rgb*1.2+.03;col=mix(col,a,f*.32*(ch>.5?.35:1.));}
  if(abs(s.a-.25)<.05)col=s0.rgb; o=vec4(col,s.a);})";
 // The shadows: the outline of every character, laid on the ground away from each light, softer with distance. They are soft, so half the resolution is enough.
@@ -129,7 +129,7 @@ void main(){vec2 u=md==3?(vec2(floor(gl_FragCoord.xy)*float(cs))-vec2(off,0)+.5*
  if(crt>0){float l=.5+.5*cos(u.y*sz.y*6.28318);col*=1.12*mix(1.,.72,l*(1.-dot(col,vec3(.33))*.5));int k=int(gl_FragCoord.x)%3;col*=vec3(k==0?1.06:.95,k==1?1.06:.95,k==2?1.06:.95);}
  if(md==3){ivec2 k=ivec2(gl_FragCoord.xy)+ivec2((int(left)+int(off))/cs,0);float d=bay(k)*(vid>0?0.:al>.9?.012:cs==1?.02:.05);col=clamp(col+d*(.35+lum(col)*1.3),0.,1.);
   if(vid>0)col=pow(floor(pow(max(col,0.),vec3(.6))*18.+.5)/18.,vec3(1./.6));else if(al>.9)col=floor(col*20.+.5)/20.;else if(np>0){float bd=1e9;vec3 r=col;for(int i=0;i<np;i++){vec3 e=(pal[i]-col)*vec3(1.4,2.,1.1);float q=dot(e,e);if(q<bd){bd=q;r=pal[i];}}col=r;}else col=floor(col*11.+.5)/11.;o=vec4(col,1.);return;}
- vec2 v=uv-.5;if(bl>0)col*=1.-dot(v,v)*.45;col=pow(max(col,0.),vec3(1./br));o=vec4(grain(col)*fade,1.);o.rgb+=(h(gl_FragCoord.xy+t)-.5)/255.;})";
+ vec2 v=uv-.5;if(bl>0){col*=1.-dot(v,v)*.4;vec3 z=clamp(1.-col,0.,1.);col*=1.+.17*z*z;}col=pow(max(col,0.),vec3(1./br));o=vec4(grain(col)*fade,1.);o.rgb+=(h(gl_FragCoord.xy+t)-.5)/255.;})";
 static const char*BL=R"(#version 330 core
 in vec2 uv;out vec4 o;uniform sampler2D c;uniform float lb;void main(){vec3 b=vec3(0);for(int i=2;i<7;i++)b+=max(textureLod(c,uv,float(i)+lb).rgb-.42,0.);o=vec4(b*.2,1.);})";
 static const char*CV="#version 330 core\nuniform vec4 r;uniform vec2 sz;uniform float mg;out vec2 u,p;void main(){vec2 q=vec2(gl_VertexID&1,gl_VertexID>>1);p=r.xy-mg+q*(r.zw+2.*mg);u=(p-r.xy)/r.zw;gl_Position=vec4(p/sz*2.-1.,0,1);}";
