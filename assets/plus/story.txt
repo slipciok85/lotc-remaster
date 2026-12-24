@@ -232,7 +232,7 @@ scene hut "Charcoal Burner's Hut"
  npc tobin 610,392 199 "Tobin" 500,410
  hot stove 160,178,262,296 230,345 "Iron stove" use
  hot wheelc 756,188,804,248 720,365 "Brass cipher wheel" use
- hot rug 314,294,702,328 480,365 "Rug" use
+ hot rug 253,312,676,374 480,365 "Rug" use
  hot shutter 366,106,512,230 440,345 "Shuttered window" use
  exit ford 14,70,116,316 140,360 "Back to the ford" ford
  bead 2 560,304
