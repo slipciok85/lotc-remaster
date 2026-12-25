@@ -39,7 +39,10 @@ s32 Engine::run(int script,int nargs){
      case 11: if(ty==3)FS(0,-F(0));else S(0,-G(0));break;
      case 12:{bool v=*R(0)&&*R(1);B(v);}break; case 13:{bool v=*R(0)||*R(1);B(v);}break; case 14:{bool v=(*R(0)!=0)!=(*R(1)!=0);B(v);}break; case 15:B(!*R(0));break;
      case 16: if(ty==3){float f=F(0);FS(0,f>=0?sqrtf(f):0);} else {s32 v=G(0);S(0,v>=0?(s32)sqrt((double)v):-1);} break;
-     case 17:{s32 a=*R(0),d=*R(1); rng=rng*214013u+2531011u; int r=(rng>>16)&0x7fff; *R(0)=a<d?a+r%(d-a+1):a;}break;
+     case 17:{s32 a=*R(0),d=*R(1); rng=rng*214013u+2531011u; int r=(rng>>16)&0x7fff; *R(0)=a<d?a+r%(d-a+1):a;
+       /* The pile of garbage in the first cell: no knife and no sock there at the very beginning (the sock lies on the floor). The other three finds stay,
+          and the count of vain searches, which would bring the sock after all, stays low. */
+       if(script==30013&&sCur==1165&&a==1&&(d==4||d==5)){static const int K[3]={1,3,4};*R(0)=K[r%3];s32 one=1;if(mem.size()>15080)memcpy(&mem[15076],&one,4);} }break;
      case 18:{int id=*R(0); int cnt=n>=3?*R(1):-1; s32 r=run(id,cnt); if(n>1)*R(n-1)=r;}break;
      case 19:{int id=*R(0),k=*R(1); s32 a[24]={}; if(k<0||k>20)k=0; for(int i=0;i<k;i++){int o=sp+4*(k-1-i); if(o>=0&&o+4<=(int)mem.size())memcpy(&a[i],&mem[o],4);} s32 r=send(id,a,k); if(n>2)*R(n-1)=r;}break;
      case 20:case 21:case 22:case 23:case 24:case 25:{ bool v; if(ty==8){s32 x=*R(0),y=*R(1);auto get=[&](int i){return i>0&&i<(int)str.size()&&str[i]?str[i]->s:std::vector<u16>();};v=(get(x)==get(y))==(op==24);}

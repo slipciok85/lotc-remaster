@@ -88,8 +88,11 @@ static const char*FS=R"(#version 330 core
 in vec2 uv;out vec4 o;uniform sampler2D c,nt,bt;uniform vec2 sz,os,rs;uniform float t,left,br,fade,vx,lb;uniform int md,fl,bl,pt,crt,vid,cs,np;uniform float off,rain,seen,shp,grn;uniform vec3 pal[64],grade;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);} vec2 h2(vec2 p){return vec2(h(p),h(p+17.3));}
 // Grain of a film: soft specks a little larger than a dot of the screen, new ones 18 times a second, strongest in the half-light and hardly seen in black and white.
-float gn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y)-.5;}
-vec3 grain(vec3 q){if(grn<=0.)return q;float k=mod(floor(t*18.),97.),z=max(1.,os.y/1080.);vec2 p=gl_FragCoord.xy/z+vec2(k*37.3,mod(k*71.9,613.));float a=gn(p/1.55)*1.25+gn(p/2.9+91.)*.75,l=clamp(dot(q,vec3(.3,.59,.11)),0.,1.);vec3 e=vec3(gn(p/2.1+211.),gn(p/2.1+307.),gn(p/2.1+401.))*.3;return q+(a+e)*grn*.2*(.22+l)*(1.15-l);}
+// Film grain: every picture gets specks of its own. Nothing is moved over from the one before, so nothing seems to drift.
+uvec3 pcg(uvec3 v){v=v*1664525u+1013904223u;v.x+=v.y*v.z;v.y+=v.z*v.x;v.z+=v.x*v.y;v^=v>>16u;v.x+=v.y*v.z;v.y+=v.z*v.x;v.z+=v.x*v.y;return v;}
+vec3 rn(ivec2 p,uint k){return vec3(pcg(uvec3(uvec2(p+16),k))>>8u)/16777216.-.5;}
+vec3 grain(vec3 q){if(grn<=0.)return q;uint k=uint(int(floor(t*24.))&0xffffff);ivec2 p=ivec2(gl_FragCoord.xy)/max(1,int(os.y/1080.+.5));vec3 n=vec3(0);for(int y=-1;y<2;y++)for(int x=-1;x<2;x++)n+=rn(p+ivec2(x,y),k)*float((2-abs(x))*(2-abs(y)));n*=9.2/16.;
+ float l=clamp(dot(q,vec3(.3,.59,.11)),0.,1.);return q+(vec3(n.x)+vec3(n.y,n.z,-.7*(n.y+n.z))*.3)*.095*pow(grn,.7)*(.22+l)*(1.15-l);}
 vec3 up(vec2 u){vec2 s=vec2(textureSize(c,0)),p=u*s-.5,i=floor(p),f=p-i;vec3 k[16];float l[16];for(int y=0;y<4;y++)for(int x=0;x<4;x++){vec3 v=texelFetch(c,clamp(ivec2(i)+ivec2(x-1,y-1),ivec2(0),ivec2(s)-1),0).rgb;k[y*4+x]=v;l[y*4+x]=dot(v,vec3(.3,.59,.11));}
  vec2 g=vec2(0);for(int y=0;y<3;y++)for(int x=0;x<3;x++){float a=l[y*4+x],b=l[y*4+x+1],d=l[y*4+x+4],e=l[y*4+x+5];float w=(1.-abs(float(x)-f.x)*.45)*(1.-abs(float(y)-f.y)*.45);w=max(w,.05);g+=w*vec2(b+e-a-d,d+e-a-b);}
  float m=length(g);vec2 d=m>1e-4?g/m:vec2(1,0);float an=clamp(m*1.6,0.,1.);vec3 q=vec3(0);float W=0.;vec3 mn=vec3(9),mx=vec3(-9);
@@ -129,7 +132,7 @@ void main(){vec2 u=md==3?(vec2(floor(gl_FragCoord.xy)*float(cs))-vec2(off,0)+.5*
  if(crt>0){float l=.5+.5*cos(u.y*sz.y*6.28318);col*=1.12*mix(1.,.72,l*(1.-dot(col,vec3(.33))*.5));int k=int(gl_FragCoord.x)%3;col*=vec3(k==0?1.06:.95,k==1?1.06:.95,k==2?1.06:.95);}
  if(md==3){ivec2 k=ivec2(gl_FragCoord.xy)+ivec2((int(left)+int(off))/cs,0);float d=bay(k)*(vid>0?0.:al>.9?.012:cs==1?.02:.05);col=clamp(col+d*(.35+lum(col)*1.3),0.,1.);
   if(vid>0)col=pow(floor(pow(max(col,0.),vec3(.6))*18.+.5)/18.,vec3(1./.6));else if(al>.9)col=floor(col*20.+.5)/20.;else if(np>0){float bd=1e9;vec3 r=col;for(int i=0;i<np;i++){vec3 e=(pal[i]-col)*vec3(1.4,2.,1.1);float q=dot(e,e);if(q<bd){bd=q;r=pal[i];}}col=r;}else col=floor(col*11.+.5)/11.;o=vec4(col,1.);return;}
- vec2 v=uv-.5;if(bl>0){col*=1.-dot(v,v)*.4;vec3 z=clamp(1.-col,0.,1.);col*=1.+.17*z*z;}col=pow(max(col,0.),vec3(1./br));o=vec4(grain(col)*fade,1.);o.rgb+=(h(gl_FragCoord.xy+t)-.5)/255.;})";
+ vec2 v=uv-.5;if(bl>0){col*=1.-dot(v,v)*.4;vec3 z=clamp(1.-col,0.,1.);col*=1.+.17*z*z;}col=pow(max(col,0.),vec3(1./br));o=vec4(grain(col)*fade,1.);o.rgb+=rn(ivec2(gl_FragCoord.xy),uint(int(t*30.)&0xffffff)+7777u).x/255.;})";
 static const char*BL=R"(#version 330 core
 in vec2 uv;out vec4 o;uniform sampler2D c;uniform float lb,near,fk[4];uniform vec2 sz;uniform int nl;uniform vec4 L[4],K[4];
 // what is bright glows a little everywhere; a fire, a candle or a lamp has a soft halo of its own light, as strong as the picture is bright there

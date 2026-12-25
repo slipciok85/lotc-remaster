@@ -27,7 +27,7 @@ Command line: `lotc-remaster --game <folder>`. Settings and saves live in the us
 - **Light and shadow:** light sources are marked by hand in every location. Characters are shaded by them and cast their own outline on the ground; flames flicker on everything around them.
 - **Soft glow** around fires, candles, lamps and molten metal, in the colour of their own light and trembling with the flame (*Picture, Glow*).
 - **Painted detail in HD:** the enlarged pictures of all places get the fine surface that 640 dots could not hold: grain of stone on walls and floors, fibres along the boards, light strokes of a brush elsewhere. It lies in the picture itself, follows its light and leaves figures, flames and faces alone (*Picture, Painted detail in HD*). Things that stand or lie on the ground get a soft shade of contact along their own lower edge, and torn threads of cobweb are drawn whole, along the dots of the original.
-- **Film grain**, if you like it: soft specks as on old film stock, in four strengths, off from the start (*Picture, Film grain*).
+- **Film grain:** soft specks as on old film stock, new in every picture, set in steps of ten percent; a light touch of 10% is on from the start (*Picture, Film grain*).
 - **Water, ice and weather:** rippling reflections on water, still ones on ice, light shafts, snow, embers, fog, dust, fireflies.
 - **Made for modest computers too:** glow and particles are computed sparingly, and HD lowers the cost of its light and shadow by itself when the graphics card cannot keep up.
 - **HD videos while they play:** a very small neural network, trained to imitate the large one, enlarges every video frame three times on the graphics card. Nothing is prepared or stored.
