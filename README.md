@@ -1,3 +1,3 @@
-# Downloads
+# Moved
 
-Packages of Lord of the Clans - Remaster. The source code is on the `main` branch. No game files are included.
+The complete packages are on the [Releases page](https://github.com/slipciok85/lotc-remaster/releases).
