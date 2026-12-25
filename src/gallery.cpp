@@ -9,9 +9,8 @@
 #include <filesystem>
 #include <fstream>
 #include <sstream>
-#define STB_IMAGE_WRITE_STATIC
-#define STB_IMAGE_WRITE_IMPLEMENTATION
 #include "../third_party/stb_image_write.h"
+extern "C" unsigned char*stbi_zlib_compress(unsigned char*data,int n,int*outN,int quality); // made in main.cpp, but not named by the header
 namespace fs=std::filesystem; typedef std::string S; typedef const u8(*Pal)[3];
 namespace {
 constexpr int VIEW=854; // columns of a 16:9 screen, 480 rows high
