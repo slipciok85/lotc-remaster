@@ -8,10 +8,7 @@ An unofficial, from-scratch engine for *Warcraft Adventures: Lord of the Clans* 
 
 ## Download
 
-| System | Package |
-|---|---|
-| Windows 10 / 11 | [LotC-Remaster-Windows.zip](https://github.com/slipciok85/lotc-remaster/raw/downloads/LotC-Remaster-Windows.zip) |
-| Linux (64-bit) | [LotC-Remaster-Linux.tar.gz](https://github.com/slipciok85/lotc-remaster/raw/downloads/LotC-Remaster-Linux.tar.gz) |
+The complete packages for Windows 10 / 11 and Linux (64-bit) are on the [Releases page](https://github.com/slipciok85/lotc-remaster/releases).
 
 ## Install
 
