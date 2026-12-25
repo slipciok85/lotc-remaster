@@ -4,7 +4,7 @@
 // from the player's files while they run and cut here. Numbers are frames, 12 a second in the finished film and 8 in the early one.
 struct Shot{int film,a,b;bool in,out;}; static constexpr Shot SHOTS[]={{1,0,1237,false,true},{51,629,756,true,true},{51,921,1470,true,true},{51,1608,2141,true,true},{1,1238,1<<30,true,false}};
 struct Reel{std::shared_ptr<Smk> s;std::vector<s16> keep;double from=0;}; // keep: sound that came ahead of its picture, beginning at this second
-struct Montage{Reel r[2];int n=0;bool wait=false;
+struct Montage{Reel r[2];int n=0;bool wait=false,newPal=false; /* the other film has colours of its own: they are set with the first picture of a shot */
   // The early film gets pictures between its drawings, so that the memory moves at the pace of the rest: 12 a second.
   std::future<bool> job;std::vector<u8> a,b,mid,last;bool midOk=false,lastOk=false;int at=-1,made=0,asked=0;
   ~Montage(){if(job.valid())job.wait();if(getenv("MONLOG"))printf("in-between pictures: %d of %d\n",made,asked);}
@@ -23,7 +23,7 @@ std::vector<s16> reelSound(){ Reel&r=reel(mon->n);const Shot&q=SHOTS[mon->n];con
 // Called before every picture. False: not yet, the next shot is being looked up and the screen stays dark. The film that does not run is read on meanwhile.
 bool montageStep(Vid&v,bool&end){ end=false;Montage&m=*mon;const Shot&q=SHOTS[m.n];Reel&r=reel(m.n);
   if(r.s->cur>=std::min(q.b,r.s->frames)){if(m.n+1>=(int)std::size(SHOTS)){end=true;return true;}const int was=SHOTS[m.n].film;m.n++;m.wait=true;if(SHOTS[m.n].film!=was){filmOpen(SHOTS[m.n].film,reel(m.n).s->fps);}}
-  Reel&w=reel(m.n);const int a=SHOTS[m.n].a;if(m.wait){for(int k=0;k<14&&w.s->cur<a;k++)reelNext(w);if(w.s->cur<a){monDark=1;return false;}m.wait=false;m.drawn(ip,0,true);v.held.clear();w.s->palChanged=true;ip.reset();if(testing)printf("montage shot %d film %d frame %d\n",m.n,SHOTS[m.n].film,w.s->cur);}
+  Reel&w=reel(m.n);const int a=SHOTS[m.n].a;if(m.wait){for(int k=0;k<14&&w.s->cur<a;k++)reelNext(w);if(w.s->cur<a){monDark=1;return false;}m.wait=false;m.drawn(ip,0,true);v.held.clear();m.newPal=true;ip.reset();if(testing)printf("montage shot %d film %d frame %d\n",m.n,SHOTS[m.n].film,w.s->cur);}
   return true; }
 void montageAhead(){ if(!mon)return;for(int k=mon->n+1;k<(int)std::size(SHOTS);k++)if(SHOTS[k].film!=SHOTS[mon->n].film){Reel&r=reel(k);if(r.s->cur<SHOTS[k].a)reelNext(r);
   if(r.s->audioTrackRate>0){const size_t n=r.keep.size()/2;const double lead=SHOTS[k].a/r.s->fps-r.from;const size_t c=(size_t)std::clamp(lead*r.s->audioTrackRate,0.,(double)n);r.keep.erase(r.keep.begin(),r.keep.begin()+c*2);r.from+=c/(double)r.s->audioTrackRate;}break;} }

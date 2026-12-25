@@ -4,7 +4,7 @@
 bool revised=true;
 struct RCond{char k;int n;S w;}; struct RRule{char type;std::set<int> at;int obj=0;std::vector<RCond> c;std::vector<S> t;S id;};
 std::vector<RRule> rvR; std::set<int> rvBeen,rvHad; std::set<S> rvF; std::map<int,S> rvHots; S rvInv,rvPrev; int rvFail=0,rvPg=-1,rvPgFor=0; double rvActT=-99,rvTalkT=-99,rvPageT=0,rvPoll=0,rvQuiet=0; int rvAct=0,rvObj=0,rvObjPg=0,rvVerb=0,rvHeld=0; std::deque<std::pair<S,S>> rvQ; size_t rvLog=0;
-void rvReset(){rvAfter=0;rvBeen.clear();rvHad.clear();rvF.clear();rvHots.clear();rvInv.clear();rvPrev.clear();rvFail=0;rvPg=-1;rvQ.clear();rvAct=rvObj=0;rvActT=rvTalkT=-99;}
+void rvReset(){rvAfter=0;rvT.n=0;rvBeen.clear();rvHad.clear();rvF.clear();rvHots.clear();rvInv.clear();rvPrev.clear();rvFail=0;rvPg=-1;rvQ.clear();rvAct=rvObj=0;rvActT=rvTalkT=-99;}
 void rvLoad(){ rvR.clear();auto d=pGet("revised.txt");if(!d)return;std::istringstream is(S(d->begin(),d->end()));S l;std::map<S,int> no;
   while(std::getline(is,l)){while(!l.empty()&&(l.back()=='\r'||l.back()==' '))l.pop_back();if(l.empty()||l[0]=='#')continue;std::vector<S> f;size_t a=0;for(;;){size_t b=l.find('|',a);f.push_back(l.substr(a,b==S::npos?b:b-a));if(b==S::npos)break;a=b+1;}if(f.size()<3)continue;
     RRule r;size_t s=f[0].find(' ');if(s==S::npos)continue;r.type=f[0][0];{std::istringstream q(f[0].substr(s+1));S p;while(std::getline(q,p,',')){if(p=="*")break;r.at.insert(atoi(p.c_str()));if(size_t z=p.find('/');z!=S::npos)r.obj=atoi(p.c_str()+z+1);}}
@@ -21,6 +21,14 @@ bool rvFits(const RRule&r,int pg){ if(!r.at.empty()&&!r.at.count(pg))return fals
 struct Trip{bool on=false,inner=false,wait=false;std::set<std::pair<int,int>> shut;int to=0,from=0,want=0,ok=0,tries=0,legs=0;float fade=0;double t=0;}trip; int rvAfter=0; // a film on the way is watched, then the journey goes on
 // The hero did something: with what, and to whom. n: 2 talk, 3 use, 4 a thing from the bag (used on himself: a word for the remarks).
 void rvDid(int n){ if(!revised||!e||!playing())return;rvAct=n;rvActT=T;rvObj=gm(260);rvObjPg=e->pageLib();int o,x;S s;if(int h=e->hitButton(e->mx,e->my))if(h==33609){if(n==4)rvObj=-1;}else if(info(h,o,x,s)&&(n==4||rvObj<=0))rvObj=o;if(n==4&&rvObj<0)rvF.insert("w"+std::to_string(rvObjPg)+"self"+std::to_string(rvHeld));}
+// Something was tried and nothing at all came of it: no word, no movement, no sound, nothing new in the bag or in the place. The scripts are silent
+// there; the hero says so himself, so that nobody has to wonder whether the click was heard. 1 look, 2 talk, 3 use, 4 a thing given.
+struct RvTry{int n=0,pg=0;double t=0;bool hap=false;S inv,hot;}rvT; std::unordered_map<u32,std::pair<double,double>> rvAnim; std::set<u32> rvAnsw; double rvLastA=-99; double rvDropT=-99;
+void rvTry(int n){ if(!revised||!e||!playing())return;rvT={n,e->pageLib(),T,n==4&&T-rvLastA<1.5,rvInv,rvHots[e->pageLib()]}; }
+void rvBegan(int l,int id,int t){ if(t)return;if(l==92||l==99||(l>=209&&l<=214))return;const u32 k=(u32)l<<16|(u16)id;auto&z=rvAnim[k];const bool round=z.second>0&&T-z.second<120&&!rvAnsw.count(k); /* what goes round and round here is no answer */
+  if(!rvT.n){z.second=z.first;z.first=T;}const bool gest=l!=255&&((id>=1130&&id<=1138)||(id>=1020&&id<=1022)||(id>=1100&&id<=1112)||l>=200); /* nor is a turn or a gesture */if(round||gest)return;
+  if(l==255||rvT.n!=1&&rvT.n!=2)rvLastA=T;if(!rvT.n||(l!=255&&rvT.n<3))return;rvAnsw.insert(k);rvT.hap=true; } /* to a look or a question only words and sounds are an answer */
+void rvSound(int id){if((id>=10000&&id<=10012)||id==30006)return;rvBegan(255,id,0);}
 bool rvCalm(){return e&&playing()&&vids.empty()&&e->cursorShown&&!e->wk.moving&&!e->wk.wait&&gm(136)<=0&&ans.empty()&&!radial&&gm(204)<=0&&pSay.empty();}
 bool rvSpeech(){for(auto&s:e->sprites)if(s.textOnly&&s.id!=gm(256)&&!hiddenSprite(s))return true;return false;}
 void rvTip(bool asked){ if(hard){if(asked)say("No hints in Hard mode");return;}const int pg=e->pageLib();for(auto&r:rvR)if(r.type=='t'&&rvFits(r,pg)){if(!asked&&r.at.empty()&&r.c.empty()){if(rvPgFor==pg)return;rvPgFor=pg;}int k=0;while(k+1<(int)r.t.size()&&rvF.count(r.id+"."+std::to_string(k)))k++;rvF.insert(r.id+"."+std::to_string(k));rvQ.push_back({"me",r.t[k]});if(testing)printf("tip %s.%d on %d: %s\n",r.id.c_str(),k,pg,r.t[k].c_str());return;}if(asked)say("No hint is needed now"); }
@@ -28,11 +36,13 @@ void rvStep(float dt){ if(rvR.empty()&&pLoaded)rvLoad();if(!revised||!e||state!=
   if(!vids.empty())rvF.insert("f"+std::to_string(vids[0].h));if(!playing()){return;}const int pg=e->pageLib();if(pg!=rvPg){rvPg=pg;rvPageT=T;if(pg<100)rvBeen.insert(pg);rvQ.clear();rvObj=0;rvAct=0;}
   // what the hero says at any time: words that matter for the remarks, and vain attempts
   while(rvLog<talk.size()){const S&t=talk[rvLog++].first;for(auto&r:rvR)for(auto&c:r.c)if(c.k=='%'&&r.at.count(pg)&&t.find(c.w)!=S::npos)rvF.insert("w"+std::to_string(pg)+c.w);}if(rvLog>talk.size())rvLog=talk.size();
-  if(gm(204)>0){rvVerb=4;rvHeld=gm(204);}else if(rvVerb==4){rvVerb=0;rvDid(4);}const bool calm=rvCalm()&&!rvSpeech();if(!calm){rvQuiet=0;return;}rvQuiet+=dt;if(rvQuiet<.45)return;
+  if(rvT.n&&(rvT.pg!=pg||rvT.hap||T-rvT.t>25||gm(136)>0||rvSpeech()||!ans.empty()||!vids.empty()||!pSay.empty()))rvT.n=0;
+  if(gm(204)>0){rvVerb=4;rvHeld=gm(204);}else if(rvVerb==4){rvVerb=0;rvDid(4);int o,x;S s;if(T-rvDropT>1&&info(e->hitButton(e->mx,e->my),o,x,s)&&x<2&&!s.empty())rvTry(4);}const bool calm=rvCalm()&&!rvSpeech();if(!calm){rvQuiet=0;return;}rvQuiet+=dt;if(rvQuiet<.45)return;
   if(T-rvPoll>.2){rvPoll=T;refreshItems();for(int i:itemsV)rvHad.insert(i);S v,h;for(int i:itemsV)v+=std::to_string(i)+",";int o,x;S n;for(auto&b:e->buttons)if(b.on&&info(b.id,o,x,n))h+=std::to_string(o)+",";S&old=rvHots[pg];if(v!=rvInv||(!old.empty()&&h!=old))rvFail=0,rvPrev="changed";else if(rvAct>=3&&rvActT>0){rvFail++;if(testing)printf("vain attempt %d on %d (%d with %d)\n",rvFail,pg,rvObj,rvAct);}rvInv=v;old=h;if(rvAct>=3)rvAct=0;}
   if(rvAfter&&!trip.on){const int to=rvAfter;rvAfter=0;if(to!=pg&&wayNext(pg,to)){tripGo(to);return;}}
   if(!rvQ.empty()){auto q=rvQ.front();rvQ.pop_front();speak(q.first,q.second);if(talk.size())rvLog=talk.size();return;}
   if(rvObj>0&&rvObjPg==pg&&T-rvActT<90){int ob=rvObj;const bool sp=rvAct==2;rvObj=0;for(auto&r:rvR)if((r.type=='s'&&sp||r.type=='u'&&!sp)&&r.obj==ob&&!rvF.count(r.id)&&rvFits(r,pg)){rvF.insert(r.id);for(auto&t:r.t){size_t q=t.find(':');rvQ.push_back({t.substr(0,q),t.substr(q+1)});}rvAct=0;rvFail=0;if(testing)printf("later words %s on %d\n",r.id.c_str(),pg);return;}if(sp)rvAct=0;}
+  if(rvT.n&&T-rvT.t>2.2&&rvQuiet>1.9&&gm(276)==0&&pg!=26){const int n=rvT.n;rvT.n=0;if(rvInv==rvT.inv&&rvHots[pg]==rvT.hot){static const char*const W[]={"Nothing unusual.","Nothing.","I leave it as it is.","That will not help here."};if(testing)printf("no answer to %d on %d\n",n,pg);rvQ.push_back({"me",W[n-1]});return;}}
   if(!hard&&T-rvPageT>5&&rvQuiet>2.2)for(auto&r:rvR)if(r.type=='n'&&!rvF.count(r.id)&&rvFits(r,pg)){rvF.insert(r.id);rvQ.push_back({"me",r.t[0]});if(testing)printf("remark %s on %d\n",r.id.c_str(),pg);return;}
   if(rvFail>=3){rvFail=0;rvTip(false);} }
 // ---- straight to a known place: the hero goes there himself, by the ways the game has, while the picture is dark
