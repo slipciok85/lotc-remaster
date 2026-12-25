@@ -45,7 +45,8 @@ bool rleDecode(const u8*b,u32 n,u8*o,int w,int h){
         if(c==0xff){ if(i+m>e) break; memcpy(r+x,i,mm); i+=m;} else memset(r+x,pal[c&0x7f],mm); x+=m; } else r[x++]=pal[c]; }
     data+=ln; }
   return true; }
-BitmapP decodeBitmap(Blob b){
+static void mendArt(Bitmap&b);
+static BitmapP decodeRaw(Blob b){
   if(b.n<11) return nullptr; auto r=std::make_shared<Bitmap>(); int ty=rd16(b.p); r->h=rs16(b.p+2); r->w=rs16(b.p+4); r->type=ty; int k=ty&0xff;
   if(r->w<=0||r->h<=0) return nullptr; size_t A=(size_t)r->w*r->h; r->px.assign(A,0);
   std::vector<u8> raw;
@@ -55,6 +56,11 @@ BitmapP decodeBitmap(Blob b){
   else return nullptr;
   for(int y=0;y<r->h;y++) memcpy(&r->px[(size_t)y*r->w],&raw[(size_t)(r->h-1-y)*r->w],r->w);
   return r; }
+// Two small faults of the original drawings, known by their contents.
+static void mendArt(Bitmap&b){ const bool cell=b.w==1280&&b.h==480,rock=b.w==37&&b.h==27;if(!cell&&!rock)return;uint64_t k=1469598103934665603ull;for(u8 v:b.px)k=(k^v)*1099511628211ull;
+  if(cell&&k==0xb923900be6c0bd89ull){std::vector<u8> o=b.px;auto at=[&](int x,int y)->u8&{return b.px[(size_t)y*1280+x];};for(int y=395;y<=403;y++)for(int x=932;x<=944;x++){const float e=394+(x-934)*.95f;if(x>=934&&x<=938&&y>e+1)at(x,y)=o[(size_t)(y+9)*1280+x+2];else if(y<=e+1&&x>=933&&(y<=399||x>=943))at(x,y)=o[(size_t)(y+3)*1280+x+13];}} /* glaring dots on the edge of the lowest step */
+  if(rock&&k==0x905cca414e2fa749ull){const u8 slab=b.px[(size_t)25*37+18];for(int x=0;x<37;x++)for(int y=26;y>=20;y--){u8&v=b.px[(size_t)y*37+x];if(!v||v==255)continue;if(v!=slab)break;v=0;}} } // the stone of the first cell stood on a flat slab of its own colour
+BitmapP decodeBitmap(Blob b){ auto r=decodeRaw(b);if(r)mendArt(*r);return r; }
 static const int kIdx[16]={-1,-1,-1,-1,2,4,6,8,-1,-1,-1,-1,2,4,6,8};
 static const int kStep[89]={7,8,9,10,11,12,13,14,16,17,19,21,23,25,28,31,34,37,41,45,50,55,60,66,73,80,88,97,107,118,130,143,157,173,190,209,230,253,279,307,337,371,408,449,494,544,598,658,724,796,876,963,1060,1166,1282,1411,1552,1707,1878,2066,2272,2499,2749,3024,3327,3660,4026,4428,4871,5358,5894,6484,7132,7845,8630,9493,10442,11487,12635,13899,15289,16818,18500,20350,22385,24623,27086,29794,32767};
 std::vector<s16> decodeADP(Blob b,int&ch){
