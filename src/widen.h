@@ -19,7 +19,8 @@ void readPlans(const u8*p,u32 n,const std::function<void(int lib,int side,u64 ke
 // Whether the places are shown with their painted sides now; the store of HD pictures makes ahead what will be seen. A narrower screen than 840 columns has no room for the castle yard, whose ram stands at the far edge.
 extern std::atomic<int> sidesW; bool sidesSeen(int lib);
 BitmapP wideScene(const BitmapP&b,int lib,const u8 pal[256][3],int&l,int&r);
-std::vector<u8> sheetSides(const std::vector<u8>&px,int w,int h,int margin); // the same layout: the plain ground beside a sheet goes on
+std::vector<u8> sheetSides(const std::vector<u8>&px,int w,int h,int margin,const u8 pal[256][3],bool rough); // the same layout: the plain ground beside a sheet goes on
+inline bool sheetPlain(int lib){return lib==14||(lib>=104&&lib<=120);} // of the sheets, those that lie on such a ground
 // The same with own paintings instead of a plan (sides.cpp). null: there is none for this place. an: see sceneAnchor.
 void sidesLoad(const std::function<const std::vector<u8>*(const std::string&)>&get);
 BitmapP paintedScene(const BitmapP&b,u64 key,int lib,const u8 pal[256][3],int an);

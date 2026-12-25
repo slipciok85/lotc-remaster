@@ -324,6 +324,21 @@ Warden Holt	Naczelnik Holt
 Holt	Holt
 Thrall	Thrall
 Aviary	Ptaszarnia
+All backgrounds	Wszystkie tła
+Every place as it looks in 16:9. Click a picture to see it large. Hold a picture that has painted sides, or press the space bar, to compare it with the original 4:3.	Każde miejsce tak, jak wygląda w 16:9. Kliknij obraz, aby go powiększyć. Przytrzymaj obraz z domalowanymi bokami albo naciśnij spację, aby porównać go z oryginałem 4:3.
+The campaign	Kampania
+Close-ups	Zbliżenia
+Close-up	Zbliżenie
+Drafts that the game never shows	Szkice, których gra nigdy nie pokazuje
+New Game+: places	Nowa gra+: miejsca
+New Game+: puzzles	Nowa gra+: zagadki
+New Game+: meetings on the road	Nowa gra+: spotkania w drodze
+New Game+: between the chapters	Nowa gra+: między rozdziałami
+Maps	Mapy
+The way so far	Dotychczasowa droga
+The sea chart	Mapa morska
+The Belly	W brzuchu smoka
+On the Road	W drodze
 The Aviary	Ptaszarnia
 Inside the Temple	Wewnątrz świątyni
 On the Castle Wall	Na murze zamku

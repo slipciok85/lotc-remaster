@@ -18,11 +18,11 @@ The complete packages for Windows 10 / 11 and Linux (64-bit) are on the [Release
 
 Needs OpenGL 3.3. The Linux package needs a 64-bit system with glibc 2.38 or newer, for example Ubuntu 24.04, Debian 13 or Fedora 39.
 
-Command line: `lotc-remaster --game <folder>`. Settings and saves live in the user's own data folder (`%APPDATA%\LotCRemaster` or `~/.local/share/LotCRemaster`).
+Command line: `lotc-remaster --game <folder>`. With `--backgrounds <folder>` the program does not start the game but writes every background of your copy to that folder as it looks in 16:9, together with a page (`index.html`) that shows them all and compares the widened ones with the original 4:3. Settings and saves live in the user's own data folder (`%APPDATA%\LotCRemaster` or `~/.local/share/LotCRemaster`).
 
 ## What is new
 
-- **16:9 on or off**, chosen in the options (off is the original 4:3); wider screens keep a 16:9 picture. Forty-five places of the original are only as wide as 4:3. In 16:9 they now go on to both edges of the screen: newly painted rock, walls, trees and sky in the manner of the old pictures, and ground, pillars and fences continued with parts of the place itself, put together on your computer from your own copy. In the castle yard the ram stands farther to the right. *Picture, Small places* brings back the close view, in which the old picture alone fills the screen and the camera moves up and down with the hero.
+- **16:9 on or off**, chosen in the options (off is the original 4:3); wider screens keep a 16:9 picture. Forty-five places of the original are only as wide as 4:3. In 16:9 they now go on to both edges of the screen: newly painted rock, walls, trees and sky in the manner of the old pictures, and ground, pillars and fences continued with parts of the place itself, put together on your computer from your own copy. Places that look otherwise later in the story (the airship on the mountain path, the dark council cave, the lookout with its tree in pieces) are just as wide. What the game lays over a place and used to be cut off at its old edge (smoke, mist, a wing, a cloak) is finished there as well. In the castle yard the ram stands farther to the right. *Picture, Small places* brings back the close view, in which the old picture alone fills the screen and the camera moves up and down with the hero.
 - **Three art styles**, switchable at any time (F2). *Original*: the painted pictures scaled up cleanly. *HD*: your own game pictures enlarged three times by a small neural network that runs on your computer; each picture is made once and kept (up to about 1 GB for the whole game; needs a processor with AVX2). The work begins in the main menu, as soon as the program starts: the place of your last save and the eight that follow it in the campaign; with every new place the next ones are added, so that some are always ready ahead of you. A place that is not ready yet is shown in the Original style. *Pixel Art*: every scene redrawn live as chunky pixels with its own small palette.
 - **Light and shadow:** light sources are marked by hand in every location. Characters are shaded by them and cast their own outline on the ground; flames flicker on everything around them. The side of a figure that is turned to a lamp, a doorway, a window or lava carries a thin edge of that light.
 - **Soft glow** around fires, candles, lamps and molten metal, in the colour of their own light and trembling with the flame (*Picture, Glow*).
@@ -122,7 +122,8 @@ Packages for both: `tools/package.sh`.
 | `src/res.*` `src/smk.*` | Resource libraries, pictures, sound, video decoding |
 | `src/vm.cpp` `src/engine.cpp` `src/walk.cpp` `src/state.cpp` | Script machine, stage, path finding, snapshots |
 | `src/gfx.*` `src/audio.*` `src/scenes.*` | Rendering, mixing, per-location effects |
-| `src/sides.cpp` `src/widen.*` `tools/panels.cpp` | Painted sides of the narrow places in 16:9 |
+| `src/sides.cpp` `src/widen.*` `tools/panels.cpp` `tools/panel-beams.py` | Painted sides of the narrow places in 16:9 |
+| `src/gallery.*` | All backgrounds in 16:9 as pictures with a page (`--backgrounds`) |
 | `src/main.cpp` `src/hud.inl` `src/pad.inl` | Program, interface, gamepad |
 | `src/hd.*` `tools/hd-weights.py` `assets/hd.dat` | HD pictures: network, cache, weights |
 | `src/plus.inl` `src/puzzles.inl` `assets/plus/story.txt` `tools/pack-plus.py` | New Game+: engine, puzzles, story, packing |
