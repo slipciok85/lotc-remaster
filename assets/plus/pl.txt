@@ -46,6 +46,9 @@ Original	Oryginalny
 HD	HD
 Pixel Art	Pixel Art
 Picture shape	Format obrazu
+Small places	Małe miejsca
+Whole, painted sides	Całe, z domalowanymi bokami
+Close, fills the screen	Zbliżenie na cały ekran
 Fullscreen	Pełny ekran
 Brightness	Jasność
 CRT scanlines	Linie ekranu CRT

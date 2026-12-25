@@ -12,11 +12,11 @@ struct Moved{float x,g,hw,h,touch,air;}; std::vector<Moved> poseV; std::set<std:
 void moving(){ poseV.clear();poseHide.clear();if(plusOn||!e->bg||e->pageLib()>=100||e->wk.gw<=0||!playing()||!vids.empty()||getenv("NOPOSE"))return;const bool stands=heroStands();const Sprite*H=nullptr;std::vector<const Sprite*> F;
   for(auto&s:e->sprites){if(!s.bmp||s.w*s.h<1200||uiSprite(s)||(s.bmp->type&0x7000)||s.id==10904||s.id==10858)continue;const int ow=(int)(s.owner&0xffff);if((ow>=33000&&ow<=33700)||(s.id>=11001&&s.id<=11039))continue;
     if(!stands&&ow&&heroLike(*s.bmp)>.62f){if(!H||s.w*s.h>H->w*H->h)H=&s;}else if(ow&&s.h>90*e->interpScale(std::min(s.y+s.h,470))*.01f&&s.w<s.h*1.4f&&figure(s))F.push_back(&s);}
-  if(H)F.insert(F.begin(),H);const bool map=fr.floorKey&&fr.floorW==e->bg->w&&fr.floorH==e->bg->h;
+  if(H)F.insert(F.begin(),H);const bool map=fr.floorKey&&fr.floorW==world().w&&fr.floorH==e->bg->h;
   for(auto*s:F){const bool me=s==H;const float top=(float)s->y,B=s->y+s->h*lowest(*s->bmp),cx=s->x+s->w*.5f;const float size=235*e->interpScale((int)std::clamp(B,0.f,(float)e->bg->h-1))*.01f;const Sprite*sh=nullptr;float best=1e9f;
     for(auto&q:e->sprites)if(q.bmp&&(q.bmp->type&0x7000)==0x2000&&q.owner==s->owner&&!poseHide.count({q.id,q.owner})&&q.x<s->x+s->w+16&&q.x+q.w>s->x-16){float sy=q.y+q.h*.5f,d=fabsf(sy-B)+fabsf(q.x+q.w*.5f-cx)*.25f;if(sy>top+s->h*.5f&&d<best){best=d;sh=&q;}}
     const bool wide=sh&&(sh->w>s->w*2.4f+40||sh->h>90);if(!me&&(!sh||wide||sh->y+sh->h*.5f-B>size*.25f))continue;float g=B,air=0,touch=s->w*.42f;
     if(sh&&!wide){air=sh->y+sh->h*.5f-B;if(air<size*.07f)air=0;else g=B+air;touch=std::min(s->w*.5f,sh->w*.42f);}
-    else if(!sh){bool on=B>e->wk.y-size*.12f;if(!on&&map){int X=std::clamp((int)cx,0,fr.floorW-1),Y=std::clamp((int)B-2,0,fr.floorH-1);on=fr.floor[((size_t)Y*fr.floorW+X)*2]>.5f;}if(!on)continue;} /* he hangs or climbs: there is no ground that we know of */
+    else if(!sh){bool on=B>e->wk.y-size*.12f;if(!on&&map){int X=std::clamp((int)cx+fr.floorX,0,fr.floorW-1),Y=std::clamp((int)B-2,0,fr.floorH-1);on=fr.floor[((size_t)Y*fr.floorW+X)*2]>.5f;}if(!on)continue;} /* he hangs or climbs: there is no ground that we know of */
     if(sh&&!wide)for(auto&q:e->sprites)if(q.bmp&&(q.bmp->type&0x7000)==0x2000&&q.owner==s->owner&&q.w<s->w*2.4f+40&&q.h<=90&&q.x+q.w*.5f>s->x-12&&q.x+q.w*.5f<s->x+s->w+12&&fabsf(q.y+q.h*.5f-g)<size*.16f)poseHide.insert({q.id,q.owner});
     if(wide)continue;poseV.push_back({cx,g,std::max(s->w*.5f,size*.16f),g-top,std::max(touch,size*.08f),air});if(poseV.size()>=5)break;} }
