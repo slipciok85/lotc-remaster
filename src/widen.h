@@ -23,3 +23,4 @@ std::vector<u8> sheetSides(const std::vector<u8>&px,int w,int h,int margin); // 
 // The same with own paintings instead of a plan (sides.cpp). null: there is none for this place. an: see sceneAnchor.
 void sidesLoad(const std::function<const std::vector<u8>*(const std::string&)>&get);
 BitmapP paintedScene(const BitmapP&b,u64 key,int lib,const u8 pal[256][3],int an);
+BitmapP edgeMend(const BitmapP&b,int lib,int&dx,int&dy);
