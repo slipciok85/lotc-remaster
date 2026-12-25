@@ -5,7 +5,7 @@ enum{FX_SNOW=1,FX_EMBER=2,FX_FOG=4,FX_RAYS=8,FX_DUST=16,FX_FLIES=32,FX_HEAT=64,F
 struct SceneFx{int lib,flags,room;float wind,drip,fire,water;std::vector<std::vector<int>> pools;};  // pools: polygons in world pixels
 const SceneFx&sceneFx(int lib);
 int panelStyle(int lib); // how strictly each side panel avoids repeating objects (right*10+left)
-bool sheetPage(int lib); /* a sheet to be read: always shown whole */ int sceneAnchor(int lib); const char*sceneName(int lib);
+bool sheetPage(int lib); /* a sheet to be read: always shown whole */ int sceneAnchor(int lib); int fillTop(int lib,int most); /* where the camera stands at first when a picture fills the width */ const char*sceneName(int lib);
 const std::vector<std::pair<int,std::vector<short>>>&sceneWet();
 int sceneGround(int lib); // what the hero walks on: 0 stone, 1 grass, 2 gravel, 3 wood, 4 snow, 5 ice, 6 water, 7 coins
 struct ScenePlace{float birds,crickets,rumble,camp;}; ScenePlace scenePlace(int lib);

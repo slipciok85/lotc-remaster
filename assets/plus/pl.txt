@@ -329,6 +329,17 @@ Every place as it looks in 16:9. Click a picture to see it large. Hold a picture
 The campaign	Kampania
 Close-ups	Zbliżenia
 Close-up	Zbliżenie
+The developers' own test page	Strona testowa twórców
+The Trophy Room	Sala trofeów
+The Notice Board	Tablica ogłoszeń
+The Wanted Poster	List gończy
+At the Iron Gate	Przy żelaznej bramie
+The Engraving	Rycina
+Behind the Bars	Za kratami
+The Wounded Warrior	Ranny wojownik
+The Rat	Szczur
+The Frozen Axe	Zamarznięty topór
+A Scroll	Zwój
 Drafts that the game never shows	Szkice, których gra nigdy nie pokazuje
 New Game+: places	Nowa gra+: miejsca
 New Game+: puzzles	Nowa gra+: zagadki
