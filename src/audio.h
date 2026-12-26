@@ -9,6 +9,7 @@ typedef std::shared_ptr<std::vector<s16>> Pcm;
 template<class T>struct Shared{std::atomic<T> v;Shared(T x):v(x){}operator T()const{return v.load(std::memory_order_relaxed);}T operator=(T x){v.store(x,std::memory_order_relaxed);return x;}T operator=(const Shared&o){return *this=(T)o;}};
 using SharedF=Shared<float>;using SharedB=Shared<bool>;using SharedI=Shared<int>;
 struct Audio{
+  bool has(const std::string&n){return smp(n)!=nullptr;}
   SharedF vMaster=.9f,vMusic=.75f,vVoice=1,vSfx=.9f,vAmb=.5f; SharedB enhance=true,extra=true,frozen=false; /* the game is paused: its voices and sounds wait, music and menu go on */ SharedI room=0; SharedF wind=0,drip=0,fire=0,water=0,birds=0,crickets=0,rumble=0,camp=0,rain=0;  // the sound of a place
   SharedF voicePan=0,firePan=0,waterPan=0; SharedB spatial=true;  // -1 left .. 1 right
   size_t sampleCount(){std::lock_guard<std::mutex> l(m);size_t n=bank.size();for(auto&q:loops)n+=!q.empty();return n;} bool probe=false; void probeOn(){if(!dev)start();stop();probe=true;dev=this;} /* tests: no sound card; the mix is made in the time of the game, and what every sound came to in it is printed */ bool start(); void stop(); void sample(const std::string&name,const std::vector<u8>&mp3);  // recordings that take the place of the computed sounds
