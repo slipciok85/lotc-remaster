@@ -69,15 +69,17 @@ int verbOf(const S&nm){ S n;for(char c:nm)n+=(char)tolower((u8)c);auto has=[&](s
   return 0; }
 static const char*verbName(int v){static const char*N[]={"Use","Take","Talk","Open"};return N[v&3];}
 int verbIcon(int v){static const int I[]={UI_POINT,UI_GRAB,UI_HORN,UI_DOOR};return I[v&3];}
+// Things of which only a look brings something: a sheet that opens, a close view, or at least an answer. To touch them is refused (found by trying everything everywhere).
+int lookFirst(const S&nm){ static const struct{int page;const char*n;bool book;}L[]={{3,"wanted poster",1},{3,"bulletin board",1},{2,"platform",0},{4,"key",0},{5,"area beyond the wall",0},{12,"plate cover",0},{20,"chalices",0},{42,"archway",0}};if(!e||plusOn)return 0;S n;for(char c:nm)n+=(char)tolower((u8)c);while(!n.empty()&&n.back()==' ')n.pop_back();const int p=e->pageLib();for(auto&q:L)if(q.page==p&&n==q.n)return q.book?UI_BOOK:UI_EYE;return 0;}
 // The pointer says what will happen: an eye for things to look at, a book for things to read, weapons for beasts, a hand for things to handle.
-int nameIcon(const S&nm){ int v=verbOf(nm);if(v)return verbIcon(v);S n;for(char c:nm)n+=(char)tolower((u8)c);auto has=[&](std::initializer_list<const char*> l){for(auto q:l)if(n.find(q)!=S::npos)return true;return false;};
+int nameIcon(const S&nm){ if(int q=lookFirst(nm))return q;int v=verbOf(nm);if(v)return verbIcon(v);S n;for(char c:nm)n+=(char)tolower((u8)c);auto has=[&](std::initializer_list<const char*> l){for(auto q:l)if(n.find(q)!=S::npos)return true;return false;};
   if(has({"book #","scroll","tome","bulletin","plans","map","menu","letter","notice"}))return UI_BOOK;
   if(has({"ladder","path","opening","slope","shop","area beyond","platform"}))return UI_GO;
   if(!has({"dead","unconscious","carcass","trap","horn","fur","remains"})&&has({"snow beast","snow creature","wendigo","hell-hound"}))return UI_FIGHT;
   if(has({"lock","key","lever","engine","motor","apparatus","controls","catapult","invention","devices","mop","quill","pencil","axe","ax ","lamp","drums","cask","fire","weapons","trap","doormat","ballista","planter","cover","meat","water","well"," of oil","chalice","bag","saddle","gnome\"","horn","handle","chain","rope","skull with","chicken","hole in the ceiling","flying pig","stone imprints","haystack","dead cow","stomach juices","scales"}))return UI_GRAB;
   return UI_EYE; }
 // What the click does, always the same as the sign that is shown: 1 look, 2 talk, 3 use (or take, or open).
-int tapOf(const S&nm){return verbOf(nm)==2?2:nameIcon(nm)==UI_EYE?1:3;}
+int tapOf(const S&nm){return lookFirst(nm)?1:verbOf(nm)==2?2:nameIcon(nm)==UI_EYE?1:3;}
 int lblVerb=0;
 // ---- wheel
 // The three action icons have different numbers in every location; they are found through the picture each one covers.

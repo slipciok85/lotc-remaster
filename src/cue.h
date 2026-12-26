@@ -4,6 +4,10 @@
 #pragma once
 struct Cue{short lib,id,at;const char*snd;float vol,rate,rest;};
 static const Cue CUES[]={
+ // the guard that lies in the cell: a kick, two slaps in the face
+ {1,3569,6,"swish",.5f,.9f,0},{1,3569,9,"kick",.75f,1,0},{1,3621,10,"slap",.9f,1,0},{1,3621,21,"slap",1.f,.92f,0},
+ // the pencil as a toothpick; the coat of arms torn in two
+ {3,1565,18,"teeth",.35f,1.25f,0},{3,1565,27,"teeth",.35f,1.4f,0},{3,1565,36,"swish",.6f,1.15f,0},{3,1618,6,"rip",1.f,1,0},{3,1618,26,"rip",1.f,.92f,0},{3,1618,36,"search",.5f,1.1f,0},
  // the rat in its hole: it gnaws, listens, then jumps at the hand
  {130,28070,0,"gnaw",1.1f,1,0},{130,28070,33,"rat",.8f,1,0},
  // the prison

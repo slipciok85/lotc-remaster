@@ -22,6 +22,7 @@ static const LitterKind KINDS[]={
  {'h',4.6f,0,.26f,5.f,15,false,{.88f,.78f,.70f}},   // shell
  {'N',4.6f,0,.30f,4.5f,13,false,{.44f,.44f,.47f}},  // nail
  {'m',3.4f,0,.36f,4.2f,13,false,{.50f,.47f,.42f}},  // iron ring
+ {'e',16.5f,0,.30f,5.5f,16,false,{.56f,.19f,.18f}},// pencil
  {'C',3.1f,0,.42f,4.f,13,false,{.80f,.61f,.24f}},   // coin
 };
 const LitterKind&litterKind(char k){for(auto&q:KINDS)if(q.k==k)return q;return KINDS[0];}
@@ -56,13 +57,14 @@ static float spot(char k,uint32_t s,float x,float y,float u,float v,float&tone){
    case 'h':{const float X=x+2.1f,r=hypotf(X,y),f=atan2f(y,X);if(X<-.4f||fabsf(f)>1.18f||r>4.7f*(1+.045f*cosf(f*11)))return r<1.1f?1.f:0.f;tone=(.86f+.24f*cosf(f*11))*(1.08f-.1f*floorf(r*.9f)*.4f);return 1;}
    case 'N':{const bool head=fabsf(x+4)<.62f&&fabsf(y)<1.45f;if(!head&&(x<-4||x>4.4f||fabsf(y)>.62f*(1-(x+4)/11)))return 0;tone=y<0?1.5f:.82f;return 1;}
    case 'm':{const float r=hypotf(x,y);if(r>3.4f||r<1.55f)return 0;tone=v<0?1.25f:.78f;return 1;}
+   case 'e':{const float w=x<-8.5f?2.7f*(x+16.4f)/7.9f:x>15.2f?2.2f:2.7f;if(x<-16.4f||x>16.4f||fabsf(y)>w)return 0;tone=y<-.9f?1.35f:y>1.f?.72f:1.f;if(x<-13.8f)tone*=.6f;else if(fabsf(x+8.5f)<.5f||fabsf(x-12.f)<.5f)tone*=.75f;return 1;}
    case 'C':{const float r=hypotf(x,y);if(r>3.1f)return 0;tone=r>2.4f?(v<0?1.2f:.66f):(fabsf(x)<.5f||fabsf(y)<.5f?.82f:1.f);return 1;}
   }
   return 0; }
 LitterPic litterPic(char k,uint32_t s,float ang,float flip,float size,int res,const float*rgb){
   const LitterKind&q=litterKind(k);LitterPic p;p.half=ceilf((q.r*1.25f+1.2f)*size+.5f);const int n=p.w=p.h=(int)(2*p.half)*res;p.px.assign((size_t)n*n*4,0);
   const bool solid=q.round||k=='S';const float ca=cosf(ang),sa=sinf(ang),fl=cosf(flip),thin=std::max(.18f,fabsf(fl)),lit=fl<0?.86f:1.f;const int N=res>1?3:4;
-  for(int y=0;y<n;y++)for(int x=0;x<n;x++){float al=0,c=0;for(int j=0;j<N;j++)for(int i=0;i<N;i++){
-      const float u=((x+(i+.5f)/N)/res-p.half)/size,v=((y+(j+.5f)/N)/res-p.half)/size,gy=solid?v:v/.55f;float X=u*ca+gy*sa,Y=-u*sa+gy*ca;if(!solid)Y/=thin;float t=1;const float a=spot(k,s,X,Y,u,v,t);if(a<=0)continue;if(k!='f'&&k!='s'){const float e=(k=='S'?.5f:.62f)/std::max(.7f,size);auto at=[&](float dv){const float V=v+dv,g=solid?V:V/.55f;float x2=u*ca+g*sa,y2=-u*sa+g*ca,q=1;if(!solid)y2/=thin;return spot(k,s,x2,y2,u,V,q)>0;};if(!at(e))t*=.62f;else if(!at(-e))t*=1.16f;}al+=a;c+=a*t;}
-    if(al<=0)continue;c=c/al*lit;al/=N*N;uint8_t*d=&p.px[((size_t)y*n+x)*4];const float cold=k=='S'?std::clamp(1-c,0.f,.5f):0;for(int i=0;i<3;i++)d[i]=(uint8_t)std::clamp(rgb[i]*c*(1+cold*(i==2?.62f:i==1?.12f:-.1f))*255.f+.5f,0.f,255.f);d[3]=res>1?(uint8_t)(al*255+.5f):al>.42f?255:0;}
+  for(int y=0;y<n;y++)for(int x=0;x<n;x++){float al=0,c=0,tip=0;for(int j=0;j<N;j++)for(int i=0;i<N;i++){
+      const float u=((x+(i+.5f)/N)/res-p.half)/size,v=((y+(j+.5f)/N)/res-p.half)/size,gy=solid?v:v/.55f;float X=u*ca+gy*sa,Y=-u*sa+gy*ca;if(!solid)Y/=thin;float t=1;const float a=spot(k,s,X,Y,u,v,t);if(a<=0)continue;if(k!='f'&&k!='s'){const float e=(k=='S'?.5f:.62f)/std::max(.7f,size);auto at=[&](float dv){const float V=v+dv,g=solid?V:V/.55f;float x2=u*ca+g*sa,y2=-u*sa+g*ca,q=1;if(!solid)y2/=thin;return spot(k,s,x2,y2,u,V,q)>0;};if(!at(e))t*=.62f;else if(!at(-e))t*=1.16f;}al+=a;c+=a*t;if(k=='e'&&X<-8.5f)tip+=a;}
+    if(al<=0)continue;c=c/al*lit;tip/=al;al/=N*N;float own[3]={rgb[0],rgb[1],rgb[2]};if(tip>0){static const float W[3]={1.75f,3.5f,1.35f};for(int i=0;i<3;i++)own[i]*=1+(W[i]-1)*tip;} /* the bare wood of the pencil */uint8_t*d=&p.px[((size_t)y*n+x)*4];const float cold=k=='S'?std::clamp(1-c,0.f,.5f):0;for(int i=0;i<3;i++)d[i]=(uint8_t)std::clamp(own[i]*c*(1+cold*(i==2?.62f:i==1?.12f:-.1f))*255.f+.5f,0.f,255.f);d[3]=res>1?(uint8_t)(al*255+.5f):al>.42f?255:0;}
   return p; }

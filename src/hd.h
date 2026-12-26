@@ -14,7 +14,7 @@ struct Hd{
   bool open(const std::string&weights,const std::string&pack); bool nets(const std::string&weights); static bool enlarge(const std::string&weights,const std::vector<u8>&rgb,int w,int h,std::vector<u8>&out,const std::atomic<bool>&stop); void close(); bool ok()const{return ready;} static bool cpuOk();
   void want(const std::vector<std::shared_ptr<Lib>>&now,const u8 pal[256][3]);                        // libraries on stage, first priority
   void all(const std::string&root,const std::vector<std::string>&files);         // the rest of the game, in the background
-  bool libReady(const Lib*l); void rush(Bitmap&b,const u8 pal[256][3]); /* this one before all others */ float ahead(int n); /* how much of the first n libraries on the list is done, 0 to 1 */ float progress(); float sceneProgress();
+  bool libReady(const Lib*l); void rush(Bitmap&b,const u8 pal[256][3]); /* this one before all others */ float ahead(int n); /* how much of the first n libraries on the list is done, 0 to 1 */ float progress(); float sceneProgress(); float overall(); /* of all that was asked for in the background */
   bool get(Bitmap&b,const u8 pal[256][3],std::vector<u8>&rgba,int&w,int&h);      // RGBA at HDS times the size
   // The big pictures of a place are unpacked ahead of time on another thread, so that a large animation does not stutter when it first plays.
   struct Warm{std::vector<u8> R;int w=0,h=0;u64 pal=0;}; std::map<u64,Warm> warm; std::vector<std::shared_ptr<Lib>> warmLibs; std::array<u8,768> warmPal{}; std::atomic<int> warmGen{0}; std::mutex wm; std::condition_variable wcv; void warmer(); bool takeWarm(u64 key,const u8 pal[256][3],std::vector<u8>&R,int&w,int&h);

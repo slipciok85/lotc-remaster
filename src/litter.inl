@@ -4,6 +4,8 @@ struct LBit{char k;u32 s;float x,y,z,vx,vy,vz,a,va,fl,vf,size,wait;bool part,sti
 std::map<int,std::vector<LBit>> lits; int litPg=-1; float litHX=0,litHY=0,litVX=0,litVY=0; double litT=0; u32 litR=1; std::unordered_map<u64,LitterPic> litPics;
 float lrnd(){litR=litR*1664525u+1013904223u;return (litR>>8&0xffff)/65536.f;}
 int litterPage(){return plusOn?1000+pAt:e->pageLib();}
+// The pencil that Thrall has used as a toothpick and thrown away: it falls to the ground by the wall and stays there. thrown: it is still in the air.
+void litterPencil(bool thrown){ LBit b{};b.k='e';b.s=77;b.x=thrown?17:47;b.y=410;b.size=1;b.a=2.55f;b.still=!thrown;if(thrown){b.z=140;b.vx=46;b.vz=-60;b.va=3.2f;} /* off the wall */else b.a=3.5f;{static const float C[3]={.41f,.15f,.14f};memcpy(b.rgb,C,sizeof C);}auto&L=lits[3];for(auto&q:L)if(q.k=='e')return;L.push_back(b);}
 bool litterOn(){return o.litter&&o.fx&&e&&e->bg&&vids.empty()&&!fr.video&&e->wk.gw>0&&(plusOn?ps()!=nullptr:e->pageLib()<100);}
 // Is there a drawing of the game on this spot (or something of the other story)?
 bool litterTaken(float x,float y){ const int X=(int)x,Y=(int)y;for(auto&s:e->sprites){if(!s.bmp||s.textOnly||s.z>=1000||s.w<1||s.h<1||uiSprite(s)||heroPart(s)||(s.bmp->type&0x7000)==0x2000||X<s.x-3||Y<s.y-2||X>=s.x+s.w+3||Y>=s.y+s.h+2)continue;
@@ -36,7 +38,7 @@ void stairStep(){ if(!e||plusOn||e->pageLib()!=1||!vids.empty()){stairAt=0;retur
 double wetT=-9; void wetStep(int id){ if((id==10001||id==10009)&&stepId.first)stepWave.emplace(id,std::vector<u8>(stepId.first,stepId.first+stepId.second));if((id&&(id<10001||id>10009))||T<wetT+.30||!e||!au.extra||!vids.empty()||!e->wk.moving||plusOn)return;const float x=(float)e->wk.x-fr.left,y=(float)e->wk.y-e->scrollY;float in=0;if(fr.waterOn&&!fr.water.empty())for(int j=-3;j<=3;j+=3)for(int i=-12;i<=12;i+=6){const int X=(int)x+i,Y=(int)y+j;if(X>=0&&Y>=0&&X<fr.w&&Y<480)in=std::max(in,fr.water[((size_t)Y*fr.w+X)*2]/255.f);}
   const float p=panAt(x)*.6f,s=std::clamp(e->interpScale(std::clamp(e->wk.y,0,479))*.01f,.35f,1.1f);const int gk=sceneGround(e->pageLib());if(in>.45f&&gk!=5&&gk!=7){wetT=T;litterFx("splash",3,(.38f+.25f*in)*s,p);}else if(id&&rainNow>.3f)litterFx("wet",4,.5f*std::min(1.f,rainNow)*s,p); }
 // One step of time. The hero's feet are where the last picture showed them.
-void litterStep(){ const float dt=(float)std::clamp(T-litT,0.,.05);litT=T;if(!litterOn()||!playing()){litPg=-1;return;}if(!stack.empty())return;const int pg=litterPage();const float hx=fr.hero[0]+fr.left,hy=fr.hero[1]+e->scrollY;if(pg!=litPg){if(!e->sprites.size())return;litPg=pg;litHX=hx;litHY=hy;litVX=litVY=0;if(!lits.count(pg))litterLay(pg);return;}if(dt<=0)return;
+void litterStep(){ const float dt=(float)std::clamp(T-litT,0.,.05);litT=T;if(!litterOn()||!playing()){litPg=-1;return;}if(!stack.empty())return;const int pg=litterPage();const float hx=fr.hero[0]+fr.left,hy=fr.hero[1]+e->scrollY;if(pg!=litPg){if(!e->sprites.size())return;litPg=pg;litHX=hx;litHY=hy;litVX=litVY=0;if(!lits.count(pg))litterLay(pg);if(pg==3){auto&L=lits[3];bool hangs=false;for(auto&q:e->sprites)hangs|=q.id==1566||(q.owner&0xffff)==1565;L.erase(std::remove_if(L.begin(),L.end(),[](const LBit&b){return b.k=='e';}),L.end());if(!hangs)litterPencil(false);}return;}if(dt<=0)return;
   auto&L=lits[pg];const float mx=hx-litHX,my=hy-litHY,far=hypotf(mx,my);litHX=hx;litHY=hy;const float q=std::min(1.f,dt*14);if(far>90){litVX=litVY=0;}else{litVX+=(mx/dt-litVX)*q;litVY+=(my/dt-litVY)*q;}
   const float hs=e->interpScale((int)std::clamp(hy,0.f,479.f))*.01f,speed=hypotf(litVX,litVY*2);const bool walks=speed>26*hs&&!hiddenHero();std::vector<LBit> more;
   for(auto&b:L){const LitterKind&K=litterKind(b.k);const float s=std::max(.3f,e->interpScale((int)std::clamp(b.y,0.f,479.f))*.01f),dx=b.x-hx,dy=b.y-hy;b.wait-=dt;
@@ -46,7 +48,7 @@ void litterStep(){ const float dt=(float)std::clamp(T-litT,0.,.05);litT=T;if(!li
       else if(K.light>.5f&&u*u*.35f+v*v*.35f<1&&b.z<=0&&speed>90*s){b.vz=(8+12*lrnd())*s*K.light;b.vx+=gx*(8+14*lrnd())*s;b.vf=(lrnd()-.5f)*5;b.va=(lrnd()-.5f)*2.4f;b.wait=.5f;b.still=false;}}
     if(b.still)continue;
     if(b.z>0||b.vz>0){const float fall=b.vz<0&&K.light>.05f?(30+190*(1-K.light)*(1-K.light))*s:1e9f;b.vz-=820*s*dt*(b.vz>0||K.light<.5f?1:.35f);b.vz=std::max(b.vz,-fall);if(K.light>.5f&&b.vz<0){b.vx+=cosf((float)T*5.3f+b.s%17)*95*s*K.light*dt;b.vx*=1-1.6f*dt;b.vy*=1-2.2f*dt;}b.z+=b.vz*dt;b.a+=b.va*dt;b.fl+=b.vf*dt;
-      if(b.z<=0){b.z=0;const float hit=-b.vz;b.vz=hit*K.bounce;if(b.vz<13*s)b.vz=0;b.vx*=.72f;b.vy*=.72f;b.va*=.6f;if(K.light>.5f){b.vf=0;b.fl=roundf(b.fl/3.14159f)*3.14159f;}}}
+      if(b.z<=0){b.z=0;const float hit=-b.vz;b.vz=hit*K.bounce;if(b.vz<13*s)b.vz=0;if(b.k=='e'&&hit>90*s&&au.extra)au.fx("an_pencil",.9f,panAt(b.x-fr.left)*.8f,1);b.vx*=.72f;b.vy*=.72f;b.va*=.6f;if(K.light>.5f){b.vf=0;b.fl=roundf(b.fl/3.14159f)*3.14159f;}}}
     else{const float f=std::max(0.f,1-K.drag*dt);b.vx*=f;b.vy*=f;if(K.round)b.va=b.vx/std::max(1.f,K.r*b.size)*.9f;else b.va*=std::max(0.f,1-7*dt);b.a+=b.va*dt;if(hypotf(b.vx,b.vy)<3*s&&fabsf(b.va)<.4f){b.vx=b.vy=b.va=0;b.still=true;}}
     const float nx=b.x+b.vx*dt,ny=b.y+b.vy*dt;if(litterGround(nx,b.y))b.x=nx;else{b.vx*=-.35f;b.va*=-.5f;}if(litterGround(b.x,ny))b.y=ny;else b.vy*=-.35f;}
   for(auto&c:more)L.push_back(c); }
