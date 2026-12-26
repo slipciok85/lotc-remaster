@@ -2,6 +2,12 @@
 
 ![The main menu, moving: a camp by night](docs/menu.webp)
 
+**Trailer** (90 seconds, on YouTube):
+
+[![Watch the trailer on YouTube](https://img.youtube.com/vi/aBYgymfAvZQ/maxresdefault.jpg)](https://youtu.be/aBYgymfAvZQ)
+
+[▶ Watch the trailer](https://youtu.be/aBYgymfAvZQ)
+
 An unofficial, from-scratch engine for *Warcraft Adventures: Lord of the Clans* (1998, unreleased), for Windows 10/11 and Linux.
 
 **No game files are included.** The engine reads your own copy of the game: pictures, sounds, voices, videos and scripts stay in your folder and are never changed. This project is not affiliated with or endorsed by Blizzard Entertainment.
