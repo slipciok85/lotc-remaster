@@ -35,7 +35,7 @@ void ansDraw(){if(ans.empty()||!e->cursorShown||!stack.empty())return;float x,y,
 bool keysAns=false;
 // He stands (or walks) here and a scene or a gesture draws the whole of him at the same spot: only that one is shown, otherwise he has three arms. When he speaks or does something meanwhile, his gesture is the one to go.
 std::set<u64> covered; static u64 coverKey(const Sprite&s){return (u64)s.owner<<32|(u32)s.id;}
-void coverHero(){ covered.clear();if(!e||plusOn)return;bool acts=false,idle=false;for(auto&q:e->sprites)if(q.bmp&&q.z){const int w=(int)(q.owner&0xffff);idle|=gesturing(q);acts|=w>=33000&&w<=33700;}
+void coverHero(){ covered.clear();if(!e)return;bool acts=false,idle=false;for(auto&q:e->sprites)if(q.bmp&&q.z){const int w=(int)(q.owner&0xffff);idle|=gesturing(q);acts|=w>=33000&&w<=33700;}
   if(idle&&acts){for(auto&q:e->sprites)if(gesturing(q))covered.insert(coverKey(q));return;}
   for(auto&h:e->sprites){if(!h.bmp||!heroPart(h)||h.h<60)continue;for(auto&q:e->sprites)if(q.bmp&&(q.owner&0xffff)&&q.z&&!(q.bmp->type&0x7000)&&(gesturing(q)?std::abs(q.x+q.w/2-h.x-h.w/2)<40&&q.y<h.y+h.h&&q.y+q.h>h.y:q.h*10>=h.h*8&&std::abs(q.x+q.w/2-h.x-h.w/2)<20&&std::abs(q.y+q.h-h.y-h.h)<12&&!heroPart(q)&&heroLike(*q.bmp)>.62f)){covered.insert(coverKey(h));break;}} }
 bool hiddenSprite(const Sprite&s){ if(!covered.empty()&&covered.count(coverKey(s)))return true;if(!modern||!e||!e->pageLib())return false;int i=s.id;if(!ans.empty()&&ansIds.count(i))return true;if(!playing())return i==30021||i==30046;if(i==gm(256))return true;for(int a:{284,288,292,296,2220,2224,2228})if(i==gm(a))return true;if(gm(272)==1&&s.z>=8&&s.z<=10&&!s.textOnly&&s.id<29900)return true;return i==30021||i==30029||i==30037||(i>=30046&&i<=30052)||(i>31000&&i<32000&&s.z<=21); }
