@@ -42,11 +42,11 @@ const Way*wayAt(int lib,int x,int y,bool in){for(auto&w:WAYS)if(w.lib==lib&&w.x=
 // WAIT: n more moments before moment at, in which everything else stays as it is. STEPS: the hero walks, from x,y (his feet) by vx a moment, vy percent of his size, first step a (0..7, from 8 on to the left).
 // A track that the animation does not have is added, at depth z. The moments count from 0; those after a WAIT are the new ones.
 enum{PUT,COPY,NONE,WAIT,STEPS};
-struct Act{short lib,anim,kind,track,at,n,a,x,y,vx,vy,z;};
+struct Act{int lib,anim,kind,track,at,n,a,x,y,vx,vy,z;};
 static const Act ACTS[]={
 #include "beyond.inc"
 };
-struct StepPic{short body,bx,by,shade,sx,sy;};
+struct StepPic{int body,bx,by,shade,sx,sy;};
 static const StepPic STEP[16]={{33423,280,89,33424,271,288},{33425,266,90,33426,260,290},{33427,276,92,33428,253,289},{33429,296,88,33430,269,287},{33511,279,87,33512,277,287},{33513,264,92,33514,266,287},{33515,274,92,33516,254,287},{33517,297,89,33518,290,287},
  {33441,234,89,33442,228,287},{33443,223,90,33444,222,290},{33445,236,92,33446,235,290},{33447,244,88,33448,243,287},{33529,235,86,33530,235,286},{33531,226,92,33532,219,287},{33533,238,92,33534,228,287},{33535,240,89,33536,239,287}};
 Blob beyond(const Lib&l,int id,const Blob&b){ static std::mutex mx;static std::map<int,std::vector<u8>> made;const Act*first=nullptr;for(auto&q:ACTS)if(q.lib==l.id&&q.anim==id){first=&q;break;}if(!first||!b||b.n<12)return {};std::lock_guard<std::mutex> g(mx);auto f=made.find(l.id<<16|id);if(f!=made.end())return f->second.empty()?Blob{}:Blob{f->second.data(),(u32)f->second.size()};

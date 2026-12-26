@@ -51,7 +51,14 @@ void Audio::place(float*am){ const float W=6.2831853f/48000;ab+=(birds-ab)*.0000
   if(arb>.001f&&!loop(7,arb*.34f,0,am)){mb[0]+=(rnd(rn)-mb[0])*.006f;mb[1]+=(mb[0]-mb[1])*.01f;float s=mb[1]*arb*2.6f*(.7f+.3f*sinf(t*3.1e-5f));am[0]+=s;am[1]+=s;if(rnd(rn)>.99997f)mt=1;if(mt>.001f){mt*=.9994f;float b=sinf(t*W*(90+60*mt))*mt*mt*arb*.12f;am[0]+=b;am[1]+=b*.8f;}}
   arn+=(rain-arn)*.00002f;if(arn>.001f&&!loop(3,arn*.36f,0,am))for(int c=0;c<2;c++){float x=rnd(rn);rf[c][0]+=(x-rf[c][0])*.45f;rf[c][1]+=(rf[c][0]-rf[c][1])*.06f;float s=(rf[c][0]-rf[c][1])*.05f;if(rnd(rn)>.9994f)s+=rnd(rn)*.12f;am[c]+=s*arn;}
   if(aca>.001f&&!loop(8,aca*.22f,0,am)){float x=rnd(rn);ms+=(x-ms)*.05f;mb[2]+=(ms-mb[2])*.018f;float y=(ms-mb[2])*(.35f+.65f*powf(.5f+.5f*sinf(t*W*3.1f+2*sinf(t*W*.7f)),2.f));am[0]+=y*aca*.22f;am[1]+=y*aca*.17f;} }
-void Audio::render(float*o,int n){ std::lock_guard<std::mutex> l(m); static const float RT[5]={0,.45f,.68f,.78f,.84f},RW[5]={0,.10f,.18f,.26f,.32f}; float fb=RT[std::clamp(+room,0,4)],wet=RW[std::clamp(+room,0,4)];
+#if defined(__SSE2__)||defined(_M_X64)
+#include <immintrin.h>
+// Sounds that fade towards nothing end in numbers so small that the processor needs a hundred times longer for each of them: they are nothing here.
+struct NoCrumbs{unsigned was=_mm_getcsr();NoCrumbs(){_mm_setcsr(was|0x8040);}~NoCrumbs(){_mm_setcsr(was);}};
+#else
+struct NoCrumbs{};
+#endif
+void Audio::render(float*o,int n){ NoCrumbs quick;(void)quick;std::lock_guard<std::mutex> l(m); static const float RT[5]={0,.45f,.68f,.78f,.84f},RW[5]={0,.10f,.18f,.26f,.32f}; float fb=RT[std::clamp(+room,0,4)],wet=RW[std::clamp(+room,0,4)];
   for(int i=0;i<n;i++,t++){ float mu[2]={},vo[2]={},sx[2]={},mono=0; bool talk=false;hushG+=((hush?0.f:1.f)-hushG)*(hush?.01f:.0004f);
     for(auto&q:v){ const bool still=frozen&&!q.menu&&!q.dying&&q.kind!=1&&!(q.id>=960000&&q.id<970000);q.fz=std::clamp(q.fz+(still?-.0008f:.0012f),0.f,1.f);if(still&&q.fz<=0)continue;if(underHold&&q.ch==90&&!q.dying)continue;size_t N=q.p->size()/q.chn,k=(size_t)q.pos;if(q.loop&&N>4&&k+3>=N){q.pos=0;k=0;}if(k+2>=N||N<4){q.dying=true;q.g=0;continue;} if(!q.hold||t>q.hold)q.g+=(q.tgt-q.g>0?1:-1)*std::min(q.rate,fabsf(q.tgt-q.g)); float f=(float)(q.pos-k),s[2]={}; for(int c=0;c<q.chn;c++){auto at=[&](long a){return (float)(*q.p)[(size_t)std::clamp<long>(a,0,(long)N-1)*q.chn+c];};float a=at((long)k-1),b=at(k),d=at(k+1),e=at(k+2);s[c]=(b+.5f*f*(d-a+f*(2*a-5*b+4*d-e+f*(3*(b-d)+e-a))))/32768.f;} if(q.chn==1)s[1]=s[0]; q.pos+=q.step; float g=q.g*q.vol*q.trim*q.fz; float*d=q.kind==1?mu:q.kind==2?vo:sx;float P=!spatial||q.kind==1?0:q.kind==2?+voicePan:q.pan;q.pg+=(P-q.pg)*.0006f;float pl=1-std::max(0.f,q.pg)*.62f,pr=1+std::min(0.f,q.pg)*.62f; d[0]+=s[0]*g*pl;d[1]+=s[1]*g*pr;if(probe){if(!q.len)q.at=t;q.len++;const double y=s[0]*g*(q.kind==1?vMusic*duck:q.kind==2?vVoice*1.15f:+vSfx);q.own+=y*y;q.rest-=y*y;}if(q.kind==1&&q.chn==1)mono+=s[0]*g; if(q.kind==2&&q.g*q.fz>.1f)talk=true; }
     {static Wide wd;float sd=wd.run(mono,wide);mu[0]+=sd;mu[1]-=sd;}
