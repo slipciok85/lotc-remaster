@@ -46,14 +46,8 @@ Original	Oryginalny
 HD	HD
 Pixel Art	Pixel Art
 Picture shape	Format obrazu
-Small places	Małe miejsca
-Whole, painted sides	Całe, z domalowanymi bokami
-Close, fills the screen	Zbliżenie na cały ekran
 Fullscreen	Pełny ekran
 Brightness	Jasność
-CRT scanlines	Linie ekranu CRT
-Smooth motion (60 fps)	Płynny ruch (60 kl./s)
-Smooth videos (30 fps)	Płynne filmy (30 kl./s)
 Shadows and light	Cienie i światło
 Water reflections	Odbicia w wodzie
 Weather and particles	Pogoda i drobiny
@@ -62,6 +56,7 @@ All effects	Wszystkie efekty
 Rain and daylight	Deszcz i pora dnia
 Lightning	Błyskawice
 Smoke and wildlife	Dym i zwierzęta
+Things underfoot	Drobiazgi pod nogami
 Soft scene changes	Łagodne przejścia
 Depth	Głębia
 Master	Głośność ogólna
@@ -521,7 +516,6 @@ Travel	Podróż
 No other known place can be reached from here	Stąd nie da się dotrzeć do innego znanego miejsca
 The way is closed at the moment	Droga jest teraz zamknięta
 Pointer size	Wielkość kursora
-Painted detail in HD	Malowane detale w HD
 Yes? What is it?	Tak? O co chodzi?
 The road does not walk itself. Shall we go?	Droga sama się nie przejdzie. Ruszamy?
 Hrm. Mind where you put that claw.	Hrm. Uważaj, gdzie pchasz ten pazur.

@@ -1,0 +1,57 @@
+// Small things underfoot (included in struct App): pebbles roll, leaves and straw fly up and sway down, snow crumbles when the hero walks into them; they stay where they fell. They change nothing else in the game.
+// What lies where and how it looks: litter.cpp.
+struct LBit{char k;u32 s;float x,y,z,vx,vy,vz,a,va,fl,vf,size,wait;bool part,still;float rgb[3];};
+std::map<int,std::vector<LBit>> lits; int litPg=-1; float litHX=0,litHY=0,litVX=0,litVY=0,litQuiet=0; double litT=0; u32 litR=1; std::unordered_map<u64,LitterPic> litPics;
+float lrnd(){litR=litR*1664525u+1013904223u;return (litR>>8&0xffff)/65536.f;}
+int litterPage(){return plusOn?1000+pAt:e->pageLib();}
+bool litterOn(){return o.litter&&o.fx&&e&&e->bg&&vids.empty()&&!fr.video&&e->wk.gw>0&&(plusOn?ps()!=nullptr:e->pageLib()<100);}
+// Is there a drawing of the game on this spot (or something of the other story)?
+bool litterTaken(float x,float y){ const int X=(int)x,Y=(int)y;for(auto&s:e->sprites){if(!s.bmp||s.textOnly||s.z>=1000||s.w<1||s.h<1||uiSprite(s)||heroPart(s)||(s.bmp->type&0x7000)==0x2000||X<s.x-3||Y<s.y-2||X>=s.x+s.w+3||Y>=s.y+s.h+2)continue;
+    for(int j=-2;j<=2;j+=2)for(int i=-3;i<=3;i+=3){const int u=(X+i-s.x)*s.bmp->w/s.w,v=(Y+j-s.y)*s.bmp->h/s.h;if(u>=0&&v>=0&&u<s.bmp->w&&v<s.bmp->h&&s.bmp->px[(size_t)v*s.bmp->w+u])return true;}}
+  if(plusOn){for(auto&n:ps()->npc)if(fabsf((float)n.x-x)<34&&fabsf((float)n.y-y)<12)return true;return false;}
+  for(auto&c:covers(e->pageLib())){const int u=X-c.x,v=Y-c.y;if(u>=0&&v>=0&&u<c.b->w&&v<c.b->h&&c.b->px[(size_t)v*c.b->w+u])return true;}
+  if(auto m=ngp?markHere():nullptr)if(fabsf(m->x-x)<36&&fabsf(m->y-y)<14)return true;if(auto t=ngp?traceHere():nullptr)if(fabsf(t->x-x)<24&&fabsf(t->y-y)<12)return true;return false; }
+bool litterGround(float x,float y){return x>4&&y>4&&x<e->bg->w-4&&y<478&&e->wkZone((int)x,(int)y)>0;}
+// The colour of a thing takes something of the ground it lies on, and is never quite the same as that.
+void litterTint(LBit&b){ float g[3]={},n=0;for(int j=-4;j<=4;j++)for(int i=-12;i<=12;i+=2){const int X=(int)b.x+i,Y=(int)b.y+j;const u8*c=nullptr;if(plusOn){if(X>=0&&Y>=0&&X<854&&Y<480&&!pRgb.empty())c=&pRgb[((size_t)Y*854+X)*3];}else if(X>=0&&Y>=0&&X<e->bg->w&&Y<e->bg->h)c=e->pal[e->bg->px[(size_t)Y*e->bg->w+X]];if(!c)continue;for(int k=0;k<3;k++)g[k]+=c[k]/255.f;n++;}
+  for(float&q:g)q/=std::max(1.f,n);const float Y=g[0]*.3f+g[1]*.59f+g[2]*.11f;const LitterKind&q=litterKind(b.k);const float own=.86f+.28f*lrnd();float c[3];for(int k=0;k<3;k++)c[k]=q.mat[k]*std::clamp((Y*.55f+g[k]*.45f)/.40f,.13f,1.2f)*own;
+  if(b.k=='l'){static const float V[4][3]={{1,1,1},{.8f,1.12f,1.05f},{1.12f,.74f,.7f},{1.1f,.96f,.6f}};const float*v=V[b.s%4];for(int k=0;k<3;k++)c[k]*=v[k];}
+  const float L=c[0]*.3f+c[1]*.59f+c[2]*.11f,d=L-Y;if(fabsf(d)<.055f){const float f=d<0?std::max(.3f,(Y-.06f)/std::max(.02f,L)):(Y+.06f)/std::max(.02f,L);for(float&x:c)x*=std::clamp(f,.6f,1.8f);}const float top=std::max({c[0],c[1],c[2]}),cut=top>.93f?.93f/top:1.f;for(int k=0;k<3;k++)b.rgb[k]=std::clamp(c[k]*cut,0.f,1.f); }
+void litterLay(int pg){ auto&L=lits[pg];L.clear();const char*K=plusOn?litterAt(ps()->id):litterAt(pg);const int nk=(int)strlen(K);if(!nk)return;litR=(u32)pg*7919u+17;auto&w=e->wk;std::vector<std::array<float,3>> P;float room=0;
+  auto small=[&](float y){return e->interpScale((int)y)*.01f;};
+  for(int cy=0;cy<w.gh;cy++)for(int cx=0;cx<w.gw;cx++){const float x=(cx+.5f)*w.cell,y=w.ly[0]-(cy+.5f)*w.cell,s=small(y);if(s<.34f||!litterGround(x,y)||!litterGround(x-9*s,y)||!litterGround(x+9*s,y)||!litterGround(x,y-4*s))continue;P.push_back({x,y,s});room+=w.cell*w.cell/(s*s);}
+  if(P.empty())return;const int want=std::clamp((int)(room/4200),4,12);std::vector<std::array<float,3>> C;
+  for(int t=0;t<260&&(int)L.size()<want;t++){auto p=P[(size_t)(lrnd()*P.size())%P.size()];p[0]+=(lrnd()-.5f)*w.cell;p[1]+=(lrnd()-.5f)*w.cell;bool near=false;for(auto&c:C)near|=hypotf(c[0]-p[0],(c[1]-p[1])*2)<78*p[2];if(near)continue;const char k0=K[(int)(lrnd()*nk)%nk];const bool many=strchr("lsSPkh",k0);const int n=1+(int)(lrnd()*(many?3.6f:2.3f));bool any=false;
+    for(int i=0;i<n;i++){LBit b{};b.k=i&&lrnd()<.3f?K[(int)(lrnd()*nk)%nk]:k0;b.x=p[0]+(i?(lrnd()-.5f)*46*p[2]:0);b.y=p[1]+(i?(lrnd()-.5f)*15*p[2]:0);if(!litterGround(b.x,b.y)||litterTaken(b.x,b.y))continue;const float s=small(b.y);b.size=std::max(.45f,s*(.82f+.44f*lrnd()));b.s=(u32)(lrnd()*65535)*77u+(u32)L.size()+1;b.a=lrnd()*6.283f;b.still=true;litterTint(b);L.push_back(b);any=true;}
+    if(any)C.push_back(p);}
+  if(testing){printf("litter: place %d, %zu things, room %.0f:",pg,L.size(),room);for(auto&b:L)printf(" %c%.0f,%.0f",b.k,b.x,b.y);puts("");} }
+void litterNoise(const LBit&b,float v){const int k=litterKind(b.k).snd;if(!k||!au.extra||litQuiet>0)return;litQuiet=.09f;au.tone(k,std::clamp(v,.04f,.3f),(float)(b.s%3),panAt(b.x-fr.left)*.8f);}
+// One step of time. The hero's feet are where the last picture showed them.
+void litterStep(){ const float dt=(float)std::clamp(T-litT,0.,.05);litT=T;if(!litterOn()||!playing()){litPg=-1;return;}if(!stack.empty())return;const int pg=litterPage();const float hx=fr.hero[0]+fr.left,hy=fr.hero[1]+e->scrollY;if(pg!=litPg){if(!e->sprites.size())return;litPg=pg;litHX=hx;litHY=hy;litVX=litVY=0;if(!lits.count(pg))litterLay(pg);return;}if(dt<=0)return;
+  auto&L=lits[pg];const float mx=hx-litHX,my=hy-litHY,far=hypotf(mx,my);litHX=hx;litHY=hy;litQuiet-=dt;const float q=std::min(1.f,dt*14);if(far>90){litVX=litVY=0;}else{litVX+=(mx/dt-litVX)*q;litVY+=(my/dt-litVY)*q;}
+  const float hs=e->interpScale((int)std::clamp(hy,0.f,479.f))*.01f,speed=hypotf(litVX,litVY*2);const bool walks=speed>26*hs&&!hiddenHero();std::vector<LBit> more;
+  for(auto&b:L){const LitterKind&K=litterKind(b.k);const float s=std::max(.3f,e->interpScale((int)std::clamp(b.y,0.f,479.f))*.01f),dx=b.x-hx,dy=b.y-hy;b.wait-=dt;
+    if(walks&&b.wait<=0&&b.z<9*s){const float u=dx/(21*s),v=dy/(8*s),r=u*u+v*v;const float gx=litVX/speed,gy=litVY/speed,force=std::clamp(speed/(150*s),.45f,1.5f);
+      if(r<1&&dx*litVX+dy*litVY*2>-6*speed*s){const float up=K.light>.5f?.8f:1.f;b.vx=(gx*(46+70*lrnd())*force+(dx>0?1:-1)*(6+16*lrnd()))*s*(1-.35f*K.light);b.vy=(gy*(30+30*lrnd())*force+(dy>0?1:-1)*7*lrnd())*s*.6f;b.vz=(34+62*lrnd())*force*s*up;b.va=(lrnd()<.5f?-1.f:1.f)*(3+9*lrnd());b.vf=K.light>.5f?(lrnd()<.5f?-1.f:1.f)*(3+5*lrnd()):0;b.wait=.4f;b.still=false;litterNoise(b,(.07f+.1f*force)*(b.part?.6f:1));
+        if(b.k=='S'&&!b.part&&L.size()+more.size()<46){b.part=true;const float z=b.size;b.size=z*.66f;for(int i=0;i<2+(int)(lrnd()*2);i++){LBit c=b;c.size=z*(.36f+.26f*lrnd());c.s=b.s*31+i+7;c.vx=b.vx*(.4f+.9f*lrnd())+(lrnd()-.5f)*40*s;c.vy=b.vy+(lrnd()-.5f)*14*s;c.vz=b.vz*(.5f+.7f*lrnd());more.push_back(c);}}}
+      else if(K.light>.5f&&u*u*.35f+v*v*.35f<1&&b.z<=0&&speed>90*s){b.vz=(8+12*lrnd())*s*K.light;b.vx+=gx*(8+14*lrnd())*s;b.vf=(lrnd()-.5f)*5;b.va=(lrnd()-.5f)*2.4f;b.wait=.5f;b.still=false;}}
+    if(b.still)continue;
+    if(b.z>0||b.vz>0){const float fall=b.vz<0&&K.light>.05f?(30+190*(1-K.light)*(1-K.light))*s:1e9f;b.vz-=820*s*dt*(b.vz>0||K.light<.5f?1:.35f);b.vz=std::max(b.vz,-fall);if(K.light>.5f&&b.vz<0){b.vx+=cosf((float)T*5.3f+b.s%17)*95*s*K.light*dt;b.vx*=1-1.6f*dt;b.vy*=1-2.2f*dt;}b.z+=b.vz*dt;b.a+=b.va*dt;b.fl+=b.vf*dt;
+      if(b.z<=0){b.z=0;const float hit=-b.vz;b.vz=hit*K.bounce;if(b.vz<13*s)b.vz=0;else litterNoise(b,.02f+hit/s*.0006f);b.vx*=.72f;b.vy*=.72f;b.va*=.6f;if(K.light>.5f){b.vf=0;b.fl=roundf(b.fl/3.14159f)*3.14159f;}}}
+    else{const float f=std::max(0.f,1-K.drag*dt);b.vx*=f;b.vy*=f;if(K.round)b.va=b.vx/std::max(1.f,K.r*b.size)*.9f;else b.va*=std::max(0.f,1-7*dt);b.a+=b.va*dt;if(hypotf(b.vx,b.vy)<3*s&&fabsf(b.va)<.4f){b.vx=b.vy=b.va=0;b.still=true;}}
+    const float nx=b.x+b.vx*dt,ny=b.y+b.vy*dt;if(litterGround(nx,b.y))b.x=nx;else{b.vx*=-.35f;b.va*=-.5f;}if(litterGround(b.x,ny))b.y=ny;else b.vy*=-.35f;}
+  for(auto&c:more)L.push_back(c); }
+u64 litterKey(const LBit&b,int res,int&qa,int&qf,float dim){qa=(int)lroundf(b.a/6.28319f*24)%24;if(qa<0)qa+=24;qf=(int)lroundf(b.fl/3.14159f*8)%16;if(qf<0)qf+=16;u64 h=0x51ab7e5ull;for(u64 v:{(u64)b.k,(u64)b.s,(u64)(b.size*512),(u64)qa,(u64)qf,(u64)res,(u64)lroundf(dim*12),(u64)litPg})h=(h^v)*1099511628211ull;return h;}
+float litterDim(){if(plusOn)return 1;float a=0,b=0;for(int i=16;i<250;i+=9){a+=e->eff[i][0]+e->eff[i][1]+e->eff[i][2];b+=e->pal[i][0]+e->pal[i][1]+e->pal[i][2];}return b>1?std::clamp(a/b,0.f,1.f):1;} // the scene fades in and out
+const LitterPic&litterView(const LBit&b,int res,float dim,u64&k){int qa,qf;k=litterKey(b,res,qa,qf,dim);auto i=litPics.find(k);if(i!=litPics.end())return i->second;if(litPics.size()>1500)litPics.clear();const float d=lroundf(dim*12)/12.f,c[3]={b.rgb[0]*d,b.rgb[1]*d,b.rgb[2]*d};return litPics[k]=litterPic(b.k,b.s,qa*6.28319f/24,qf*3.14159f/8,b.size,res,c);}
+float litterFeet(){return e->wk.y+9*e->interpScale(std::clamp(e->wk.y,0,479))*.01f;} // his front shoe reaches down to here: what lies higher is behind it
+std::vector<const LBit*> litterSort(int side){std::vector<const LBit*> v;if(!litterOn()||litPg!=litterPage())return v;const float hy=litterFeet();for(auto&b:lits[litPg])if(side<0||(b.y>hy)==(side==1))v.push_back(&b);std::sort(v.begin(),v.end(),[](auto a,auto b){return a->y<b->y;});return v;}
+float litterLift(const LBit&b){const LitterKind&K=litterKind(b.k);return (K.round?K.r*.62f:b.k=='S'?1.3f:.6f)*b.size+b.z;}
+void litterOps(int side){ auto V=litterSort(side);if(V.empty())return;const float dim=litterDim();if(dim<.04f)return;static const u64 SH=0x5ade11fe7ull;if(!g.hasTex(SH)){std::vector<u8> p(48*24*4,0);for(int y=0;y<24;y++)for(int x=0;x<48;x++){const float u=(x-23.5f)/24,v=(y-11.5f)/12,q=std::max(0.f,1-u*u-v*v);p[((size_t)y*48+x)*4+3]=(u8)(165*q*sqrtf(q));}g.putTex(SH,48,24,p.data());}
+  for(auto*b:V){u64 k;const LitterPic&p=litterView(*b,6,dim,k);if(!g.hasTex(k))g.putTex(k,p.w,p.h,p.px.data());const float x=b->x-fr.left,y=b->y-e->scrollY,r=litterKind(b->k).r*b->size*(b->k=='S'?.9f:.95f),far=1/(1+b->z*.05f);if(b->z<40)fr.ops.push_back({SH,x-r*far*1.1f,y-r*.34f*far+.2f*b->size,r*2.2f*far,r*.74f*far,0,0});fr.ops.push_back({k,x-p.half,y-litterLift(*b)-p.half,2*p.half,2*p.half,0,0});} }
+// The same in the dots of the game: hard edges and only colours that the place has.
+void litterPaint(std::vector<u8>&R,const std::vector<u8>&M,int W){ auto V=litterSort(-1);if(V.empty())return;const float dim=litterDim();if(dim<.04f)return;const float hy=litterFeet();for(auto*b:V){u64 k;const LitterPic&p=litterView(*b,1,dim,k);const bool front=b->y>hy;const int x0=(int)lroundf(b->x-fr.left-p.half),y0=(int)lroundf(b->y-e->scrollY-litterLift(*b)-p.half),gy=(int)lroundf(b->y-e->scrollY);
+    auto dot=[&](int X,int Y,const u8*c){if(X<0||Y<0||X>=W||Y>=480)return;const size_t i=(size_t)Y*W+X;const u8 m=M[i];if(m==31||m==64||(m==255&&!front))return;u8*d=&R[i*4];if(!c){if(m!=255)for(int q=0;q<3;q++)d[q]=(u8)(d[q]*.7f);return;}
+      if(plusOn)memcpy(d,c,3);else{int best=0,at=0;best=1<<30;for(int q=1;q<255;q++){const u8*t=e->eff[q];const int a=t[0]-c[0],g_=t[1]-c[1],h=t[2]-c[2],s=a*a*3+g_*g_*6+h*h;if(s<best){best=s;at=q;}}memcpy(d,e->eff[at],3);}d[3]=0;};
+    const int r=(int)(litterKind(b->k).r*b->size*.8f);if(b->z<14)for(int x=-r;x<=r;x++)dot((int)lroundf(b->x-fr.left)+x,gy+(b->size>.7f?1:0),nullptr);
+    for(int y=0;y<p.h;y++)for(int x=0;x<p.w;x++){const u8*c=&p.px[((size_t)y*p.w+x)*4];if(c[3])dot(x0+x,y0+y,c);}} }
