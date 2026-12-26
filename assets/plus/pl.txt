@@ -1822,4 +1822,3 @@ d3163c02f7332d68	Świecące węgorze w latarni
 97795ef5e393ea8e	Wodospad i płat lodu
 e8c03963dd62d70a	Podarta tkanina z godłem
 2cfdddc2d11bf9dd	Turalyon Khadgar Alleria Danath
-Preparing the whole game in HD:	Przygotowuję całą grę w HD:
