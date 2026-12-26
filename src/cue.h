@@ -1,6 +1,6 @@
 // Sounds for scenes of the game that were drawn but never recorded. Each line names an animation (file, number), the frame at
 // which something is seen to happen, the recording, its volume and speed, and how many seconds must pass before it is heard
-// again: gestures that go round and round are not underlined every time. The recordings are sfx_an_*.mp3.
+// again: gestures that go round and round are not underlined every time. The recordings are sfx_an_*.mp3; "#" is one of his own steps, "@N" the recording N of the game.
 #pragma once
 struct Cue{short lib,id,at;const char*snd;float vol,rate,rest;};
 static const Cue CUES[]={
@@ -29,7 +29,7 @@ static const Cue CUES[]={
  // the ogres
  // small things that passed in silence: vermin on the walls, guards who shift their weight, a pig, men who drink, birds, ropes, lightning far away. The last number is the rest before the same sound comes again
  {1,2933,1,"skitter",.45f,1.1f,2},{1,2962,2,"skitter",.45f,1.2f,2},{2,1855,2,"skitter",.45f,1.1f,2},{20,1279,1,"skitter",.5f,1,2},{20,3711,1,"skitter",.5f,.95f,2},{20,3710,1,"skitter",.45f,1.15f,2},{25,2113,3,"skitter",.45f,.85f,3},{42,2463,3,"skitter",.45f,.9f,3},
- {1,4113,5,"swish",.8f,1,0},{5,2917,2,"armor",.4f,1,6},{5,2908,2,"armor",.35f,.92f,6},{5,2862,2,"armor",.25f,1.1f,8},{5,3005,2,"armor",.25f,1.05f,8},{34,2690,5,"armor",.55f,.95f,5},{34,2691,6,"swish",.8f,.9f,5},{34,2694,8,"armor",.6f,.85f,5},{34,2696,4,"armor",.4f,1,6},
+ {1,4113,2,"#",.6f,1,0},{1,4113,3,"swish",.35f,1,0},{1,4113,5,"puddle",1.f,1,0},{1,4113,8,"land",.95f,1,0},{1,4113,10,"#",.6f,1,0},{1,4113,12,"land",.6f,1.08f,0},{5,2917,2,"armor",.4f,1,6},{5,2908,2,"armor",.35f,.92f,6},{5,2862,2,"armor",.25f,1.1f,8},{5,3005,2,"armor",.25f,1.05f,8},{34,2690,5,"armor",.55f,.95f,5},{34,2691,6,"swish",.8f,.9f,5},{34,2694,8,"armor",.6f,.85f,5},{34,2696,4,"armor",.4f,1,6},
  {19,1021,8,"pig",.55f,1,6},{19,3208,3,"pig",.5f,.9f,6},{19,3100,7,"gulp",.5f,1,8},{19,3110,9,"gulp",.45f,.88f,8},
  {7,1121,2,"zap",.35f,1.2f,3},{11,1319,2,"zap",.5f,1.05f,3},{10,1000,5,"hound",.55f,1.05f,5},{10,2364,5,"hound",.55f,.9f,5},{10,2357,7,"hound",.4f,.8f,6},{13,4847,2,"wings",1.4f,1.1f,2},
  {38,2522,4,"wings",1.6f,.9f,4},{46,3389,2,"wings",1.4f,1,4},{46,3220,14,"rope",1.2f,1,0},{46,3220,22,"swish",1.f,.85f,0},{47,1626,3,"rope",1.f,1,0},{47,2576,3,"rope",1.f,.95f,0},{47,2392,10,"bone",1.f,1.1f,0},{47,2392,26,"bone",1.f,1.f,0},{47,2370,6,"search",.9f,1,0},
@@ -75,6 +75,9 @@ static const Cue CUES[]={
  // the window of the storeroom, the closet with the bathrobes (its door has a recording that was used only once)
  {2,2183,13,"thud",.3f,1.15f,0},{2,2183,18,"thud",.35f,1,0},{2,2184,7,"thud",.3f,1.1f,0},{2,2184,12,"thud",.35f,.95f,0},{2,1430,3,"search",.5f,1.1f,0},
  {4,2100,3,"@1814",1,1,0},{4,2100,28,"shut",.8f,1,0},{4,2100,38,"@1814",1,1,0},{4,2231,3,"search",.6f,1.1f,0},{4,2231,8,"swish",.7f,.85f,0},{4,1256,3,"search",.5f,1.1f,0},
+ // the hut of the troll: he goes in through the open door and it falls shut behind him; his steps on the way in and out
+ {18,1406,4,"#",.6f,1,0},{18,1406,7,"#",.6f,1,0},{18,1406,10,"#",.6f,1,0},{18,1406,13,"#",.6f,1,0},{18,1406,16,"#",.6f,1,0},{18,1406,19,"planks",.8f,1,0},
+ {18,1507,3,"#",.6f,1,0},{18,1507,6,"#",.6f,1,0},{18,1507,9,"#",.6f,1,0},{18,1507,12,"#",.6f,1,0},
  // owls, a hawk that steals the meat, vultures
  {6,1929,0,"wings",1.1f,.95f,0},{6,1929,9,"wings",1.2f,1,0},{6,1929,36,"wings",1.2f,1.05f,0},{6,2199,2,"wings",1.1f,1,0},{6,2199,18,"wings",1.2f,1.05f,0},{6,1575,10,"snake",1.f,.9f,8},{6,1575,52,"skitter",.35f,.75f,8},
  {25,2140,3,"wings",1.f,1,4},{25,2140,32,"wings",1.1f,1.05f,4},{25,2168,15,"wings",1.3f,.9f,0},{25,2168,18,"swish",.6f,1.1f,0},{25,2168,20,"wings",1.3f,1,0},
