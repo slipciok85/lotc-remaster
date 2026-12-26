@@ -48,7 +48,7 @@ bool Engine::loadLib(int id,bool quiet){
   if(quiet)return true; if(host.libLoaded)host.libLoaded(id); send(3,{id}); return true; }
 void Engine::unloadLib(int id){
   auto i=libs.begin(); while(i!=libs.end()&&(*i)->id!=id)++i; if(i==libs.end())return; auto l=*i;
-  for(auto&a:l->types[T_ANIM])stopAnim(a.first); libs.erase(i); L("-lib %d",id);
+  leaving=true;for(auto&a:l->types[T_ANIM])stopAnim(a.first);leaving=false; libs.erase(i); L("-lib %d",id);
   for(auto&r:l->types[T_VARI]){const u8*p=r.second.p;u32 n=r.second.n; if(n>=12&&rd32(p+4)==8){int k=rd32(p+8);for(int q=0;q<k&&12u+q*4+4<=n;q++){u32 a=rd32(p+12+q*4);if(a+4<=mem.size())strRel((s32*)&mem[a]);}}}
   buttons.erase(std::remove_if(buttons.begin(),buttons.end(),[&](const Button&b){return b.lib==id;}),buttons.end()); hover=0;
   for(auto e=events.begin();e!=events.end();){auto&v=e->second;v.erase(std::remove_if(v.begin(),v.end(),[&](const EvDef&d){return d.lib==id;}),v.end()); if(v.empty())e=events.erase(e);else ++e;}
@@ -106,7 +106,14 @@ int Engine::startAnim(int id,int x,int y,int z,u32 o){ if(!id)return 1; if(!o)id
   bool wide=false;if(l&&!l->path.empty()){int sl,sr;besides(sl,sr);if(sl||sr)if(Blob w=beyond(*l,id,b)){b=w;wide=true;}}
   Anim a;a.wide=wide;a.lib=l;a.id=k;a.alias=o;a.x=x;a.y=y;a.z=z; u32 n=rd32(b.p); a.total=a.rem=(int)rd32(b.p+4)+1; if(n>64||12+n*6>b.n)return 0;
   for(u32 i=0;i<n;i++){const u8*q=b.p+12+i*6;a.tr.push_back({rd16(q),rd16(q+2),rd16(q+4),0,0,0,0});if(wide&&a.tr.back().type==5){a.tr.back().type=4;a.tr.back().end=0xffff|(u32)rd16(q+4)<<16;}} /* drawings with a size of their own */ if(getenv("ANIMLOG")){int w=0,sp=0,sb=0;for(auto&t:a.tr){w+=t.type==2;sp+=t.type==4;sb+=t.type==3;}printf("ANIM lib %d id %d page %d ticks %d sound %d sprites %d sub %d parent %d at %u\n",l?l->id:0,id,pageLib(),a.total,w,sp,sb,(int)(o&0xffff),now);} a.p=b.p+12+n*6;a.base=b.p;a.end=b.p+b.n; anims.push_back(std::move(a)); send(1,{(s32)k,o!=0}); return 1; }
-bool Engine::stopAnim(u32 id){ bool r=false; for(auto&a:anims)if(!id||((id>>16)==(a.id>>16)&&(!(id&0xffff)||(id&0xffff)==(a.id&0xffff)||(id&0xffff)==(a.alias&0xffff)))){a.rem=0;r=true;for(auto&t:a.tr)if(t.type==2&&t.cur&&host.stopSound){host.stopSound(t.cur,0);}} return r; }
+// A scene in which he goes through a door or over a wall takes the door itself with it and hands it back in its last pictures. When it is cut short
+// (a double click, another order), all that it would have left in the place is put there at once: without sound, and without him.
+bool Engine::crossing(int id)const{ id&=0xffff;if(!id||id<9)return false;for(auto&l:wk.links)if(l.v[12]==id||l.v[13]==id)return true;return false; }
+void Engine::settle(Anim&a){ while(a.rem>1){a.rem--;std::set<int> old,nw;for(auto&t:a.tr){if(t.delay){t.delay--;continue;}if(a.p+2>a.end)continue;const u16 v=rd16(a.p);a.p+=2;if(v==0xffff){if(a.p+2>a.end)continue;t.delay=(s16)(rd16(a.p)-1);a.p+=2;continue;}
+      if(t.type==4){if(!v){if(t.cur)old.insert(t.cur);}else{if(a.p+4>a.end)continue;t.ox=rs16(a.p);t.oy=rs16(a.p+2);a.p+=4;if(t.cur&&t.cur!=v)old.insert(t.cur);nw.insert(v);u32 o=a.id;if((int)(t.end&0xffff)==a.rem)o&=0xffff0000u;const int own=(int)(t.end>>16);if(own)showSprite(v,o,t.z+a.z,0,0,t.ox+a.x,t.oy+a.y,(float)own);else showSprite(v,o,t.z+a.z,a.cx-t.ox,a.cy-t.oy,t.ox+a.x,t.oy+a.y,a.scale);}t.cur=v;}}
+    for(int v:old)if(!nw.count(v))hideSprite(v,a.id);}
+  for(auto&t:a.tr)if(t.type==4)t.cur=0;for(auto i=sprites.begin();i!=sprites.end();)if(i->owner==a.id)i=sprites.erase(i);else ++i; }
+bool Engine::stopAnim(u32 id){ bool r=false; for(auto&a:anims)if(!id||((id>>16)==(a.id>>16)&&(!(id&0xffff)||(id&0xffff)==(a.id&0xffff)||(id&0xffff)==(a.alias&0xffff)))){if(a.rem>1&&!leaving&&!noSettle&&!a.alias&&crossing((int)a.id))settle(a);a.rem=0;r=true;for(auto&t:a.tr)if(t.type==2&&t.cur&&host.stopSound){host.stopSound(t.cur,0);}} return r; }
 void Engine::dropAnim(Anim&a,bool hide){ for(auto&t:a.tr)if(t.type==2&&t.cur){if(host.stopSound)host.stopSound(t.cur,0);}else if(t.type==4&&hide&&t.cur)hideSprite(t.cur,a.id); }
 // How many ticks ago the sound that is now on a track began: the animation is read again from its start, without doing anything. -1: not found.
 int Engine::waveAge(const Anim&a,size_t n)const{ const u8*p=a.p?a.base+12+a.tr.size()*6:nullptr;if(!p||n>=a.tr.size())return -1;std::vector<int> dl(a.tr.size(),0);int t=0,from=-1,cur=0,T=a.total-a.rem;for(;t<T&&t<200000;t++)for(size_t i=0;i<a.tr.size();i++){if(dl[i]){dl[i]--;continue;}if(p+2>a.end)return from<0||!cur?-1:T-from;u16 v=rd16(p);p+=2;if(v==0xffff){if(p+2>a.end)continue;dl[i]=(s16)(rd16(p)-1);p+=2;continue;}if(a.tr[i].type==4&&v)p+=4;if(i==n){cur=v;if(v)from=t;}}return from<0||!cur?-1:T-from; }
