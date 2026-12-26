@@ -43,11 +43,12 @@ Command line: `lotc-remaster --game <folder>`. With `--backgrounds <folder>` the
 
   ![The map of the journey](docs/journey.webp)
 
-- **A menu that follows the story:** the camp lies in the night at first, later in falling snow, and at dawn near the end. The hero is lit by the fire as it flares and sinks.
+- **A living menu that follows the story:** the camp lies in the night at first, later in falling snow, and at dawn near the end. Clouds drift past a moon with a soft, breathing glow, mist moves through the valley, and sky, mountains and camp shift against each other as the view slowly turns. The hero is lit by the fire as it flares and sinks.
 
   ![The moving pointers](docs/pointers.webp)
 
 - **Sound:** the voices, music, steps and effects of the game are its own, only cleaned and levelled. Behind them lies the sound of the place, recorded for this project (made with ElevenLabs and PixelLab): single drops in a cellar, wind, fire, a stream, birds, crickets, rain, lava, a distant camp; each comes from where its picture is. *Added sounds* in the options turns all of that off. The game's own tunes were recorded in one channel: *Wide music* gives them a room around the listener without changing a note. Music flows from place to place; separate volume controls; in a pause a speaking voice waits and goes on where it stopped.
+- **Actions that nobody recorded:** many things in the campaign happened in silence. Kicks and slaps, doors, ladders, jumps, torn cloth, a falling pencil, lightning, steps on stairs and in water have a sound of their own now, kept quiet beside those of the game.
 - **Normal and Hard difficulty.** In Hard things have no name until you have looked at them, and there are no hints, no highlight and no quick saves.
 - **No more jumps:** between two parts of the floor (doorways, steps) the hero of the original was simply on the other side at once, in almost every place; now he walks. The drawings of all figures are shown exactly as they were made.
 - **The original title** stands over the main menu. It is read from the opening film of your own copy and enlarged on your computer; it is not part of this program.
