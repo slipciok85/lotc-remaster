@@ -63,6 +63,7 @@ struct App{
 #include "detail.inl"
 #include "puddle.inl"
 #include "take.inl"
+#include "straight.inl"
   #include "pad.inl"
   #include "bot.inl"
 #include "explore.inl"
@@ -253,7 +254,7 @@ struct App{
     W=w*HDS;H=h*HDS;R.assign((size_t)W*H*4,0);for(int y=0;y<H;y++)for(int x=0;x<W;x++){const float u=std::clamp((x+.5f)/HDS-.5f,0.f,w-1.f),v=std::clamp((y+.5f)/HDS-.5f,0.f,h-1.f);const int X=(int)u,Y=(int)v,X1=std::min(X+1,w-1),Y1=std::min(Y+1,h-1);const float p=u-X,q=v-Y;float o[4];for(int c=0;c<4;c++)o[c]=(a[((size_t)Y*w+X)*4+c]*(1-p)+a[((size_t)Y*w+X1)*4+c]*p)*(1-q)+(a[((size_t)Y1*w+X)*4+c]*(1-p)+a[((size_t)Y1*w+X1)*4+c]*p)*q;u8*z=&R[((size_t)y*W+x)*4];float g[4];for(int c=0;c<4;c++)g[c]=(f[((size_t)Y*w+X)*4+c]*(1-p)+f[((size_t)Y*w+X1)*4+c]*p)*(1-q)+(f[((size_t)Y1*w+X)*4+c]*(1-p)+f[((size_t)Y1*w+X1)*4+c]*p)*q;const float in=std::clamp((o[3]-.84f)/.13f,0.f,1.f)*(g[3]>.6f);if(o[3]>.004f)for(int c=0;c<3;c++)z[c]=(u8)std::min(255.f,(o[c]/o[3]*(1-in)+(in>0?g[c]/g[3]*in:0))*255+.5f);const float m=std::clamp((o[3]-.12f)*1.3f,0.f,1.f);z[3]=(u8)(m*255+.5f);} }
   bool softStand=false; struct Soft{int page,owner,x,y,w,h;u64 k;}; std::vector<Soft> softL; /* the last finished pictures of moving mist and glows: they stay a moment longer when the next one is late */
   double tG=0,tP=0;int nG=0;static double ms(){return SDL_GetPerformanceCounter()*1000./SDL_GetPerformanceFrequency();}
-  bool hdTex(Bitmap&b,u64&k){softStand=false;k=bmpKey(b)^palK;if(g.hasTex(k))return true;static std::vector<u8> R;int w,h;const double t0=ms();const bool okk=hd.takeWarm(k^palK,e->pal,R,w,h)||hd.get(b,e->pal,R,w,h)||(hdNow(b)&&hd.get(b,e->pal,R,w,h));tG+=ms()-t0;nG++;if(!okk){k^=0x9e3779b97f4a7c15ull;const bool sf=b.w<600&&(softPatch(b,&e->pal[0][0])&5)&&!cel(b);softStand=sf;if(g.hasTex(k))return true;if(sf){softRaw(b,e->pal,R,w,h,false);g.putTex(k,w,h,R.data());return true;}w=b.w;h=b.h;R.assign((size_t)w*h*4,0);for(size_t i=0;i<b.px.size();i++)if(b.px[i]&&b.px[i]!=255){memcpy(&R[i*4],e->pal[b.px[i]],3);R[i*4+3]=255;}}const double t1=ms();g.putTex(k,w,h,R.data());tP+=ms()-t1;return true;}
+  bool hdTex(Bitmap&b,u64&k){softStand=false;k=bmpKey(b)^palK;if(g.hasTex(k))return true;static std::vector<u8> R;int w,h;const double t0=ms();const bool okk=hd.takeWarm(k^palK,e->pal,R,w,h)||hd.get(b,e->pal,R,w,h)||(hdNow(b)&&hd.get(b,e->pal,R,w,h));tG+=ms()-t0;nG++;if(!okk){k^=0x9e3779b97f4a7c15ull;const bool sf=b.w<600&&(softPatch(b,&e->pal[0][0])&5)&&!cel(b);softStand=sf;if(g.hasTex(k))return true;if(sf){softRaw(b,e->pal,R,w,h,false);g.putTex(k,w,h,R.data());return true;}w=b.w;h=b.h;R.assign((size_t)w*h*4,0);for(size_t i=0;i<b.px.size();i++)if(b.px[i]&&b.px[i]!=255){memcpy(&R[i*4],e->pal[b.px[i]],3);R[i*4+3]=255;}}else if(b.w>=600&&w==b.w*HDS)if(auto*E=edgesOf(bmpKey(b)))straighten(*E,R,w,h);const double t1=ms();g.putTex(k,w,h,R.data());tP+=ms()-t1;return true;}
   // The mist over the swamp is drawn in four pieces side by side. Each is enlarged by itself, so near a joint every piece takes over half of what its neighbour shows there.
   bool mistPart(const Sprite&s)const{return s.bmp&&!plusOn&&e->pageLib()==46&&s.h>80&&s.h<185&&(s.w==117||s.w==124||s.w==193||s.w==206);}
   // One piece, ready to be drawn: made from its own picture and the edges of its neighbours. This takes a while, so it is done beside the game.
