@@ -333,7 +333,7 @@ struct App{
     int pg=e->pageLib();if(!b){gone++;return;}int x=b->x+b->w/2,y=b->y+b->h;if(pg==page&&gone<3&&pg<100){int dx=x-lx,dy=y-ly;int sx=std::max(0,std::max(b->x,lx-lw/2)-std::min(b->x+b->w,lx+lw/2));const bool cut=lo!=(b->owner&0xffff);if((cut&&(abs(dx)>16||abs(dy)>12))||abs(dx)>42||abs(dy)>38||sx>0)printf("JUMP page %d from %d,%d (%dx%d anim %d) to %d,%d (%dx%d anim %d id %d) by %d,%d walker %d,%d moving %d\n",pg,lx,ly,lw,lh,(int)lo,x,y,b->w,b->h,(int)(b->owner&0xffff),b->id&0xffff,dx,dy,e->wk.x,e->wk.y,e->wk.moving);}
     page=pg;lx=x;ly=y;lw=b->w;lh=b->h;lo=b->owner&0xffff;gone=0; }
   // Walking is drawn at 8 pictures a second; the figure itself glides between two steps.
-  bool gliding(const Sprite&s){int i=s.id,w=(int)(s.owner&0xffff);return (i>=11001&&i<=11038)||(w&&(w==(wA&0xffff)||w==(wB&0xffff)));}
+  bool gliding(const Sprite&s){int i=s.id,w=(int)(s.owner&0xffff);return (i>=11001&&i<=11038)||(w>=10000&&(w==(wA&0xffff)||w==(wB&0xffff)));} /* a step through a door is a scene of the place itself (its number is small): the leaf of the door stays where it is */
   // Whether the painted shade under a figure gives way to the real one depends on who was found standing there. After a change of place, and when the first
   // figure comes or the last one goes, that is known only afterwards: then the picture is put together once more, so that never two shades are seen.
   void coverDraw(const Sprite&s,std::vector<u8>&F,std::vector<u8>&M,const std::vector<u8>&B,int W,int left){const Bitmap&b=*s.bmp;const int x0=s.x-left,y0=s.y-e->scrollY;for(int y=std::max(0,-y0);y<b.h&&y+y0<480;y++)for(int x=std::max(0,-x0);x<b.w&&x+x0<W;x++)if(b.px[(size_t)y*b.w+x]){const size_t i=(size_t)(y+y0)*W+x+x0;F[i]=B[i];M[i]=before;}
