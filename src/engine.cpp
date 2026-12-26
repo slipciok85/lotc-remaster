@@ -4,6 +4,7 @@
 #include <malloc.h>
 #endif
 #include "engine.h"
+#include "beyond.h"
 #include <cmath>
 #include <ctime>
 #include <algorithm>
@@ -57,7 +58,7 @@ void Engine::pumpQueue(){ int guard=0; while(!libQueue.empty()&&guard++<500){u32
 s32 Engine::dispatchEvent(int id,s32*a,int n,bool&h){ auto i=events.find(id); if(i==events.end()||i->second.empty())return 0; EvDef e=i->second.back(); int s=0; if(e.map.empty())return 0;
   if(e.flags.empty())s=e.map[0].first; else { int def=0;bool f=false; for(auto&m:e.map){ if(n>0&&m.second==a[0]){s=m.first;f=true;break;} if(m.second==0)def=m.first; } if(!f)s=def; }
   if(!s)return 0; std::vector<s32> v(a,a+n); v.resize(std::max<size_t>(n,e.flags.size())); for(size_t k=0;k<e.flags.size();k++)if((e.flags[k]&0x40)&&(u32)v[k]>=ABSP)v[k]-=ABSP; h=true; return callScript(s,v.data(),(int)v.size()); }
-s32 Engine::send(int id,s32*a,int n){ if(id==258&&n>0&&(a[0]&0xffff)>=14569&&(a[0]&0xffff)<=14694)for(auto&q:anims)if(q.rem>1&&(q.id&0xffff)==(u32)(a[0]&0xffff)){q.rem=1;return 1;} /* the scripts ask how long his gesture still takes before they obey a click: a long one ends at once */
+s32 Engine::send(int id,s32*a,int n){ if(id==224&&n>1)wkAsked(); /* the game goes to another place */ if(id==258&&n>0&&(a[0]&0xffff)>=14569&&(a[0]&0xffff)<=14694)for(auto&q:anims)if(q.rem>1&&(q.id&0xffff)==(u32)(a[0]&0xffff)){q.rem=1;return 1;} /* the scripts ask how long his gesture still takes before they obey a click: a long one ends at once */
  if(id==211&&n>0&&!a[0]){for(auto&q:anims)if(q.rem&&(q.id&0xffff)>=14569&&(q.id&0xffff)<=14694)return 0; /* one at a time */ auto i=events.find(211);int who=i==events.end()||i->second.empty()?0:i->second.back().lib;if(who>=211&&who<=214){const int w=walkLib();if((w&&w<200)||(pageLib()==5&&rd32(&mem[2328]))){static const bool note=getenv("ANIMLOG")!=nullptr;if(note)printf("idle left out: page %d steps %d\n",pageLib(),w);return 0;} /* he wears something that belongs to this place only: the usual gestures would show him without it, and at another size */
     if(gestures&&who<213&&gesture(who))return 0;}}
   if(trace&&id!=9&&id!=36014&&id!=37002&&id!=37001&&!(id>=35050&&id<=35055)){std::string t;for(int k=0;k<n&&k<6;k++)t+=" "+std::to_string(a[k]);L("  %*ssend %d(%s ) in %d",depth*2,"",id,t.c_str(),curScript);} bool h=false,h2=false; s32 r=native(id,a,n,h); s32 q=dispatchEvent(id,a,n,h2); if(h2)return q; if(!h&&id>1000&&!unknown[id]++)L("unhandled message %d (%d args) from script %d",id,n,curScript); return r; }
@@ -84,7 +85,7 @@ int Engine::aim(int x,int y){ int b=hitButton(x,y);if(b){aimB=b;aimT=now;aimX=x;
   for(auto&q:buttons)if(q.id==aimB&&q.on&&q.type==4)for(auto&s:sprites)if(s.z&&s.bmp&&s.w>0&&s.h>0&&x>=s.x&&y>=s.y&&x<s.x+s.w&&y<s.y+s.h&&std::find(q.d.begin(),q.d.end(),gesturing(s)?33106:s.id)!=q.d.end()&&s.bmp->px[(size_t)((y-s.y)*s.bmp->h/s.h)*s.bmp->w+(x-s.x)*s.bmp->w/s.w])return aimB;return 0; }
 void Engine::hoverAt(int x,int y){ if(mouseActive){ int b=aim(x,y); if(b!=hover){int o=hover;hover=b; if(o)send(15,{o}); if(b)send(14,{b}); send(16,{b,x,y});} else if(x!=mx||y!=my)send(16,{b,x,y}); } mx=x;my=y; }
 void Engine::mouseMove(int x,int y){hoverAt(x,y);}
-void Engine::click(int m){ if(!cursorShown)return; int b=aim(mx,my),s=hitSprite(mx,my); send(m,{b,s}); }
+void Engine::click(int m){ if(wk.leave){leaveNow();return;} if(!cursorShown)return; int b=aim(mx,my),s=hitSprite(mx,my); send(m,{b,s}); }
 void Engine::setPalette(const u8*rgb,int f,int n,int b){ if(b==-1)b=bright; bright=std::clamp(b,0,100); if(rgb)for(int i=0;i<n&&f+i<256;i++)if(f+i>=0)memcpy(pal[f+i],rgb+i*3,3); memset(pal[0],0,3);memset(pal[255],255,3); for(int i=0;i<256;i++)for(int k=0;k<3;k++)eff[i][k]=(u8)(pal[i][k]*bright/100); palRev++; }
 // ---------------------------------------------------------------- animations
 // A close-up whose opening animation never made it into the game files would wait for its end for ever: give the pointer back instead.
@@ -101,8 +102,9 @@ int Engine::spare(int id){ const int p=pageLib();if(id==muteAnim||p!=mutePage){m
     if(q.other){if(!res(T_ANIM,q.other))return id;if((int)rd32(&mem[136])==id)*(mem32*)&mem[136]=q.other;return q.other;}
     if(res(T_STR,q.with)){muteAnim=id;mutePage=p;sayInstead={q.text,q.with};}return id;}return id; }
 int Engine::startAnim(int id,int x,int y,int z,u32 o){ if(!id)return 1; if(!o)id=spare(id); if(gestures&&!o&&(id==2256||id==2068||id==2695||id==2167||id==2609||id==2101||id==3040||id==2168)&&pageLib()==29){static u32 turn=1;if(res(T_ANIM,2061)&&++turn%3==0)id=2061;} u32 k=((id^o)&0xffff)^o; stopAnim(k); std::shared_ptr<Lib> l; Blob b=res(T_ANIM,id,&l); if(!b||b.n<12){if(!unknown[-id]++)L("missing animation %d",id);s32 thing=0;memcpy(&thing,&mem[1472],4);if(pageLib()<100)gap=id;if(!o&&pageLib()<100&&(thing>0||id==1537)){const u8*d=standIn();Anim a;a.id=k;a.alias=0;a.x=x;a.y=y;a.z=z;a.total=a.rem=12;a.tr.push_back({1,0,0,0,0,0,0});a.base=a.p=d;a.end=d+24;anims.push_back(std::move(a));send(1,{(s32)k,0});return 1;}if(pageLib()>=100){lost=id;if(!cursorShown)send(35008,{});}return 0;}
-  Anim a;a.lib=l;a.id=k;a.alias=o;a.x=x;a.y=y;a.z=z; u32 n=rd32(b.p); a.total=a.rem=(int)rd32(b.p+4)+1; if(n>64||12+n*6>b.n)return 0;
-  for(u32 i=0;i<n;i++){const u8*q=b.p+12+i*6;a.tr.push_back({rd16(q),rd16(q+2),rd16(q+4),0,0,0,0});} if(getenv("ANIMLOG")){int w=0,sp=0,sb=0;for(auto&t:a.tr){w+=t.type==2;sp+=t.type==4;sb+=t.type==3;}printf("ANIM lib %d id %d page %d ticks %d sound %d sprites %d sub %d parent %d at %u\n",l?l->id:0,id,pageLib(),a.total,w,sp,sb,(int)(o&0xffff),now);} a.p=b.p+12+n*6;a.base=b.p;a.end=b.p+b.n; anims.push_back(std::move(a)); send(1,{(s32)k,o!=0}); return 1; }
+  bool wide=false;if(l&&!l->path.empty()){int sl,sr;besides(sl,sr);if(sl||sr)if(Blob w=beyond(*l,id,b)){b=w;wide=true;}}
+  Anim a;a.wide=wide;a.lib=l;a.id=k;a.alias=o;a.x=x;a.y=y;a.z=z; u32 n=rd32(b.p); a.total=a.rem=(int)rd32(b.p+4)+1; if(n>64||12+n*6>b.n)return 0;
+  for(u32 i=0;i<n;i++){const u8*q=b.p+12+i*6;a.tr.push_back({rd16(q),rd16(q+2),rd16(q+4),0,0,0,0});if(wide&&a.tr.back().type==5){a.tr.back().type=4;a.tr.back().end=0xffff|(u32)rd16(q+4)<<16;}} /* drawings with a size of their own */ if(getenv("ANIMLOG")){int w=0,sp=0,sb=0;for(auto&t:a.tr){w+=t.type==2;sp+=t.type==4;sb+=t.type==3;}printf("ANIM lib %d id %d page %d ticks %d sound %d sprites %d sub %d parent %d at %u\n",l?l->id:0,id,pageLib(),a.total,w,sp,sb,(int)(o&0xffff),now);} a.p=b.p+12+n*6;a.base=b.p;a.end=b.p+b.n; anims.push_back(std::move(a)); send(1,{(s32)k,o!=0}); return 1; }
 bool Engine::stopAnim(u32 id){ bool r=false; for(auto&a:anims)if(!id||((id>>16)==(a.id>>16)&&(!(id&0xffff)||(id&0xffff)==(a.id&0xffff)||(id&0xffff)==(a.alias&0xffff)))){a.rem=0;r=true;for(auto&t:a.tr)if(t.type==2&&t.cur&&host.stopSound){host.stopSound(t.cur,0);}} return r; }
 void Engine::dropAnim(Anim&a,bool hide){ for(auto&t:a.tr)if(t.type==2&&t.cur){if(host.stopSound)host.stopSound(t.cur,0);}else if(t.type==4&&hide&&t.cur)hideSprite(t.cur,a.id); }
 // How many ticks ago the sound that is now on a track began: the animation is read again from its start, without doing anything. -1: not found.
@@ -123,13 +125,13 @@ void Engine::tick(){
   for(auto i=anims.begin();i!=anims.end();){ if(i->rem==0){Anim a=std::move(*i);i=anims.erase(i);dropAnim(a,true);continue;} if(i->paused){++i;continue;} Anim&a=*i; a.rem--; std::set<int> old,nw; const int tk=a.total-1-a.rem;
     for(auto&t:a.tr){ if(t.delay){t.delay--;continue;} if(a.p+2>a.end)continue; u16 v=rd16(a.p);a.p+=2; if(v==0xffff){ if(a.p+2>a.end)continue; t.delay=(s16)(rd16(a.p)-1);a.p+=2;continue; }
       if(t.type==2){ if(v&&muteAnim&&(int)(a.id&0xffff)==muteAnim){if(host.spareLine)host.spareLine(mutePage);}else if(v&&host.playSound){soundX=-1;for(auto&s:sprites)if(s.owner==a.id&&s.w>4&&s.w<400){soundX=s.x+s.w/2-scrollX;break;}host.playSound(res(T_WAVE,v),v,t.z);} }
-      else if(t.type==4){ if(!v){if(t.cur)old.insert(t.cur);} else { if(a.p+4>a.end)continue; t.ox=rs16(a.p);t.oy=rs16(a.p+2);a.p+=4; if(t.cur&&t.cur!=v)old.insert(t.cur); nw.insert(v); u32 o=a.id; if((int)t.end==a.rem)o&=0xffff0000u; if(!showSprite(v,o,t.z+a.z,a.cx-t.ox,a.cy-t.oy,t.ox+a.x,t.oy+a.y,a.scale))for(auto&q:a.tr)if(q.type==4&&q.cur==v)q.cur=1; } }
+      else if(t.type==4){ if(!v){if(t.cur)old.insert(t.cur);} else { if(a.p+4>a.end)continue; t.ox=rs16(a.p);t.oy=rs16(a.p+2);a.p+=4; if(t.cur&&t.cur!=v)old.insert(t.cur); nw.insert(v); u32 o=a.id; if((int)(t.end&0xffff)==a.rem)o&=0xffff0000u; const int own=(int)(t.end>>16);if(!(own?showSprite(v,o,t.z+a.z,0,0,t.ox+a.x,t.oy+a.y,(float)own):showSprite(v,o,t.z+a.z,a.cx-t.ox,a.cy-t.oy,t.ox+a.x,t.oy+a.y,a.scale)))for(auto&q:a.tr)if(q.type==4&&q.cur==v)q.cur=1; } }
       t.cur=v; }
     for(int v:old)if(!nw.count(v))hideSprite(v,a.id);
     if(host.animTick&&a.lib){soundX=-1;for(auto&s:sprites)if(s.owner==a.id&&s.w>4&&s.w<400){soundX=s.x+s.w/2-scrollX;break;}host.animTick(a.lib->id,(int)(a.id&0xffff),tk);} ++i; }
   lostThings();
   hoverAt(mx,my); }
-void Engine::frame(u32 ms){ now=ms; for(int i=0;i<16;i++){Timer&t=timers[i]; if(!t.count||now<t.start+t.interval)continue; if(t.count!=-1)t.count--; t.start=now; if(t.script){s32 v=i;callScript(t.script,&v,1);} else send(17,{i});} }
+void Engine::frame(u32 ms){ if(wk.leave){for(auto&t:timers)t.start+=ms-now;now=ms;return;} now=ms; for(int i=0;i<16;i++){Timer&t=timers[i]; if(!t.count||now<t.start+t.interval)continue; if(t.count!=-1)t.count--; t.start=now; if(t.script){s32 v=i;callScript(t.script,&v,1);} else send(17,{i});} }
 // ---------------------------------------------------------------- text
 Font*Engine::font(int id){ auto i=fonts.find(id); if(i!=fonts.end())return &i->second; Blob b=res(T_UFI1,id); if(!b||b.n<14||memcmp(b.p,"AMIF1.0",7))return nullptr; Font f; int n=rd16(b.p+8); f.height=b.p[10]; const u8*p=b.p+13,*e=b.p+b.n;
   for(int k=0;k<n&&p+12<=e;k++){ FontGlyph g;int c=rd16(p);g.w=p[2];g.h=p[3];g.a=(int8_t)p[4];g.b=(int8_t)p[5];g.c=(int8_t)p[6];u32 z=rd32(p+8);p+=12; if(p+z>e)break; g.px.assign((size_t)g.w*g.h,0); if(z>3&&g.w&&g.h)rleDecode(p,z,g.px.data(),g.w,g.h); p+=z; for(int y=0;y<g.h/2;y++)std::swap_ranges(g.px.begin()+y*g.w,g.px.begin()+(y+1)*g.w,g.px.begin()+(g.h-1-y)*g.w); if(c>='A'&&c<='z')for(u8 v:g.px)f.hist[v]++; if(c>='A'&&c<='z'&&!f.color)for(u8 v:g.px)if(v)f.color=v; f.g[c]=std::move(g);} return &(fonts[id]=std::move(f)); }
@@ -155,7 +157,7 @@ s32 Engine::native(int id,s32*a,int n,bool&h){
    case 35002:return stopAnim(a[0]);
    case 35004:case 35019: if(a[0]>=0&&a[0]<16)timers[a[0]]={now,a[1]*10,id==35019?1:-1,a[2]&0xffff,0};return 0; case 35005:if(a[0]>=0&&a[0]<16)timers[a[0]].count=timers[a[0]].script=0;return 0;
    case 35006:{int o=cursor;cursor=a[0]&0xffff;curHX=a[1];curHY=a[2];return o;} case 35007:return cursor;
-   case 35008:cursorShown=true;mouseActive=true;hover=0;hoverAt(mx,my);return 0; case 35009:cursorShown=false;mouseActive=false;if(hover){int o=hover;hover=0;send(15,{o});}return 0;
+   case 35008:if(wk.gone)wkDone();cursorShown=true;mouseActive=true;hover=0;hoverAt(mx,my);return 0; case 35009:cursorShown=false;mouseActive=false;if(hover){int o=hover;hover=0;send(15,{o});}return 0;
    case 35011:case 35012:for(auto&b:buttons)if(b.id==a[0])b.on=id==35011;hoverAt(mx,my);return 0;
    case 35013:libQueue.push_back(a[0]&0xffff);libQueue.push_back((a[1]&0xffff)|0x10000);if(!depth)pumpQueue();return a[1];
    case 35014:if((u32)a[1]<5)return loadLib(a[0]&0xffff);libQueue.push_back((a[0]&0xffff)|0x10000);if(!depth)pumpQueue();return a[0]; case 35015:libQueue.push_back(a[0]&0xffff);if(!depth)pumpQueue();return 0;
