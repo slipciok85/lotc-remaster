@@ -17,7 +17,7 @@ struct Hd{
   std::string missing(const Lib*l); bool libReady(const Lib*l); void rush(Bitmap&b,const u8 pal[256][3]); /* this one before all others */ float ahead(int n); /* how much of the first n libraries on the list is done, 0 to 1 */ float progress(); float sceneProgress(); float overall(); /* of all that was asked for in the background */
   bool get(Bitmap&b,const u8 pal[256][3],std::vector<u8>&rgba,int&w,int&h);      // RGBA at HDS times the size
   // The big pictures of a place are unpacked ahead of time on another thread, so that a large animation does not stutter when it first plays.
-  struct Warm{std::vector<u8> R;int w=0,h=0;u64 pal=0;}; std::map<u64,Warm> warm; std::vector<std::shared_ptr<Lib>> warmLibs; std::array<u8,768> warmPal{}; std::atomic<int> warmGen{0}; std::mutex wm; std::condition_variable wcv; void warmer(); bool takeWarm(u64 key,const u8 pal[256][3],std::vector<u8>&R,int&w,int&h);
+  struct Warm{std::vector<u8> R;int w=0,h=0;u64 pal=0;}; std::map<u64,Warm> warm; std::vector<std::shared_ptr<Lib>> warmLibs; std::array<u8,768> warmPal{}; std::atomic<int> warmGen{0}; std::vector<std::shared_ptr<Lib>> backLibs; void backs(const std::vector<std::shared_ptr<Lib>>&v); /* the backgrounds of the place that is just being opened: unpacked while the screen is still dark */ std::mutex wm; std::condition_variable wcv; void warmer(); bool takeWarm(u64 key,const u8 pal[256][3],std::vector<u8>&R,int&w,int&h);
   void pause(bool p){paused=p;} bool waiting(){std::lock_guard<std::mutex> g(m);return !hi.empty();}
   void show(const std::vector<BitmapP>&v,const u8 pal[256][3]); bool have(Bitmap&b){std::lock_guard<std::mutex> g(m);return idx.count(bmpKey(b))>0;}
   ~Hd(){close();}
