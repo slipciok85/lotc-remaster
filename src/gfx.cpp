@@ -194,11 +194,11 @@ static const char*UF="#version 330 core\nin vec4 k;in vec2 u;out vec4 o;uniform 
 "vec4 lay(sampler2D q,vec2 p,float sc){return texture(q,vec2(p.x*.9375,p.y*3.)*sc)*step(0.,p.y)*step(p.y*sc,.3325);}"
 "vec3 hour(vec3 k){float l=L(k);return A.w==1.?mix(k,l*vec3(.86,.98,1.2),.55)*1.12+vec3(.02,.03,.05):k;}"
 "vec4 air(vec2 u){vec2 e=1./vec2(textureSize(c,0));float t=A.x,y=u.y;vec3 f=T(u),s=f;"
-"float camp=smoothstep(.12,.62,texture(ft,vec2((u.x-A.y)*.96,y)).r),rock=smoothstep(.12,.62,texture(ft,vec2((u.x-A.y*1.36)*.96,y)).g)*step(u.x,.36),fore=max(camp,rock);vec4 o4=vec4(texture(bk,vec2((u.x-A.y*.523)*.97760,y)).rgb,B.w);if(A.w>0.)o4=vec4(0.);o4.a*=1.-fore;float sky=0.;if(B.w>0.&&A.w!=2.&&y<.333){"
+"float camp=smoothstep(.12,.62,texture(ft,vec2((u.x-A.y)*.96,y)).r),rock=smoothstep(.12,.62,texture(ft,vec2((u.x-A.y*1.36)*.96,y)).g)*step(u.x,.36),fore=max(camp,rock);vec4 o4=vec4(texture(bk,vec2((u.x-A.y*.523)*.97760,y)).rgb,B.w);float inn=0.;if(A.w>0.){o4=vec4(0.);inn=fore;}float sky=0.;if(B.w>0.&&A.w!=2.&&y<.333){"
 // The picture has three depths, each stiff in itself: the far one with the moon, the camp with its tree, the rock on the left. What stands in front is
 // known from a drawn mask (ft) that glides with its own depth. It must not be guessed from the film: that breathes a little twice a second.
 // For the same reason the far picture itself is not taken from the film but from bk, put together from all its pictures.
-"vec2 v=vec2(u.x-A.z+.5760,y);vec4 S=texture(sk,vec2(v.x,v.y*3.));float side=max(smoothstep(.30,.24,v.x),smoothstep(.70,.72,v.x));sky=S.a*(1.-fore);"
+"vec2 v=vec2(u.x-A.z+.5760,y);vec4 S=texture(sk,vec2(v.x,v.y*3.));float side=max(smoothstep(.30,.24,v.x),smoothstep(.70,.72,v.x));sky=S.a*(1.-inn);"
 "vec2 q=vec2((u.x-A.z)*1.7778,y-.1269);float r=length(q),disc=smoothstep(.0896,.0880,r),br=1.+.11*sin(t*.55)+.05*sin(t*1.27+1.3),hz=texture(nz,q*1.1+vec2(t*.004,0.)).r,far=max(r-.0888,0.);"
 "vec3 halo=vec3(1.,.84,.50),wide=vec3(.46,.36,.80);if(A.w==1.){halo=vec3(.95,.95,.92);wide=vec3(.55,.62,.85);}"
 "vec3 k=hour(S.rgb);k*=1.+disc*(.05+.05*sin(t*.55)+.10*(hz-.5));float g1=(exp(-far*30.)*.42+exp(-far*9.)*.24)*br*(.75+.5*hz),g2=exp(-r*3.6)*.34*br;vec3 gl=(halo*g1+wide*g2)*(1.-disc);k=1.-(1.-k)*(1.-gl);"
@@ -209,9 +209,9 @@ static const char*UF="#version 330 core\nin vec4 k;in vec2 u;out vec4 o;uniform 
 // a little of the light lies in the air before the castle too
 "o4=over(o4,vec3(.055,.065,.125),(1.-S.a)*smoothstep(.02,.16,o4.r-o4.b)*smoothstep(.104,.100,r));float cs=(1.-S.a)*smoothstep(.31,.22,y)*(1.-side);o4=over(o4,halo,(exp(-far*30.)*.16+exp(-far*8.)*.09)*br*cs*step(.0,r));}"
 // mist: only where the picture has mist nearby, and never over the rocks and the camp in front
-"float zone=texture(ft,vec2((u.x-A.y*.523)*.96,y)).b*(1.-fore)*step(.5,B.w);vec3 mc=vec3(.17,.40,.42);if(A.w==1.)mc=vec3(.50,.58,.68);else if(A.w==2.)mc=vec3(.86,.62,.50);"
+"float zone=texture(ft,vec2((u.x-A.y*.523)*.96,y)).b*(1.-inn)*step(.5,B.w);vec3 mc=vec3(.17,.40,.42);if(A.w==1.)mc=vec3(.50,.58,.68);else if(A.w==2.)mc=vec3(.86,.62,.50);"
 "for(int i=0;i<3;i++){float z=float(i);vec2 p=vec2((u.x-A.y*(.60+.17*z))*1.7778-B.x*(.008+.008*z),y);float dir=i==1?-1.:1.;p=vec2(p.x*(.95-.2*z)-dir*t*(.0085+.005*z),p.y*(3.4-.6*z)+z*.4+.012*sin(t*.23+z*2.));float n=cloud(p,t*.022,z*.31+.55),k=smoothstep(.47,.66,n),band=smoothstep(.36+.10*z,.44+.12*z,y);o4=over(o4,mc*(.72+.62*smoothstep(.52,.72,n)),k*zone*band*(.40+.05*z));}"
-"if(B.z>0.)return B.z<2.?vec4(vec3(sky),1.):vec4(vec3(zone),1.);return vec4(o4.a>0.?o4.rgb/max(o4.a,.001):vec3(0.),o4.a);}"
+"if(B.z>0.)return B.z<2.?vec4(vec3(sky),1.):vec4(vec3(zone),1.);if(A.w<.5)return vec4(o4.rgb,(1.-fore)*B.w);return vec4(o4.a>0.?o4.rgb/max(o4.a,.001):vec3(0.),o4.a);}"
 "void main(){if(m==7){o=air(u);return;}if(m>4){o=vec4(mood(u),1.);return;}vec2 u=u;if(px>1.&&m>0&&m<3){vec2 f=gl_FragCoord.xy,g=(floor(f/px)+.5)*px-f;u=u+dFdx(u)*g.x+dFdy(u)*g.y;if(m==1&&(u.x<0.||u.y<0.||u.x>1.||u.y>1.))discard;}if(m==0){float a=texture(c,u).r;o=vec4(k.rgb,k.a*a);}else if(m==1||m==3){o=k*textureLod(c,u,0.);if(px>1.&&m==1){o.a=smoothstep(.35,.65,o.a/max(k.a,.01))*k.a;o.rgb=floor(o.rgb*13.+.5)/13.;}}else{float d=length(u);o=vec4(k.rgb,k.a*pow(max(0.,1.-d),2.));}}";
 static GLuint P[10],vao,uvao,vbo,tx[14],fbo[10];static int aw=0,ah=0,cw=0,ch=0,as=0;struct HT{GLuint t;size_t n;u32 use;};static std::unordered_map<u64,HT> ht;static size_t htN=0;static GLuint detT=0; /* the tiles of painted detail */static u32 htU=0;static float uiPx=0;static GLuint fnt[2];static stbtt_packedchar pc[2][2][384];static const int SZ[2][2]={{110,44},{34,64}};static float asc[2];
 struct Vx{float x,y,u,v;float r,g,b,a;};static std::vector<Vx> vb;static int cm=-1;static GLuint ct=0;static GLuint img[180];static int iw[180],ih[180];
