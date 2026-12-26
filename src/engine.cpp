@@ -22,7 +22,7 @@ static std::map<const u8*,std::weak_ptr<Bitmap>> wc; static std::list<std::pair<
 BitmapP Engine::bitmap(int id){ Blob b=res(T_BMAP,id); if(!b)return nullptr;
   auto i=wc.find(b.p); if(i!=wc.end())if(auto s=i->second.lock())return s; auto r=decodeBitmap(b); if(r){wc[b.p]=r;lru.push_front({b.p,r}); if(lru.size()>400)lru.pop_back(); if(wc.size()>20000)wc.clear();} return r; }
 bool Engine::hasLib(int id)const{for(auto&l:libs)if(l->id==id)return true;return false;}
-int Engine::pageLib()const{ for(auto&l:libs) if(l->id!=99&&(l->id<200||l->id>=300)&&l->id!=92) return l->id; return 0; }
+int Engine::pageLib()const{ if(asPage)return asPage; for(auto&l:libs) if(l->id!=99&&(l->id<200||(l->id>=300&&l->id<400))&&l->id!=92) return l->id; return 0; } // 2xx: figures, 4xx: the sound of steps
 std::shared_ptr<Lib> Engine::gestLib(int id){ if(!gest||gest->id!=id)gest=peek(id);return gest; }
 // Two files of the game (209 and 210, one for each side of the light) hold more than thirty gestures of the waiting hero, made for the
 // same script as the four that the game shows. Nothing in the game opens them. They take turns with the four here.
@@ -61,7 +61,7 @@ s32 Engine::dispatchEvent(int id,s32*a,int n,bool&h){ auto i=events.find(id); if
 s32 Engine::send(int id,s32*a,int n){ if(id==224&&n>1)wkAsked(); /* the game goes to another place */ if(id==258&&n>0&&(a[0]&0xffff)>=14569&&(a[0]&0xffff)<=14694)for(auto&q:anims)if(q.rem>1&&(q.id&0xffff)==(u32)(a[0]&0xffff)){q.rem=1;return 1;} /* the scripts ask how long his gesture still takes before they obey a click: a long one ends at once */
  if(id==211&&n>0&&!a[0]){for(auto&q:anims)if(q.rem&&(q.id&0xffff)>=14569&&(q.id&0xffff)<=14694)return 0; /* one at a time */ auto i=events.find(211);int who=i==events.end()||i->second.empty()?0:i->second.back().lib;if(who>=211&&who<=214){const int w=walkLib();if((w&&w<200)||(pageLib()==5&&rd32(&mem[2328]))){static const bool note=getenv("ANIMLOG")!=nullptr;if(note)printf("idle left out: page %d steps %d\n",pageLib(),w);return 0;} /* he wears something that belongs to this place only: the usual gestures would show him without it, and at another size */
     if(gestures&&who<213&&gesture(who))return 0;}}
-  if(trace&&id!=9&&id!=36014&&id!=37002&&id!=37001&&!(id>=35050&&id<=35055)){std::string t;for(int k=0;k<n&&k<6;k++)t+=" "+std::to_string(a[k]);L("  %*ssend %d(%s ) in %d",depth*2,"",id,t.c_str(),curScript);} bool h=false,h2=false; s32 r=native(id,a,n,h); s32 q=dispatchEvent(id,a,n,h2); if(h2)return q; if(!h&&id>1000&&!unknown[id]++)L("unhandled message %d (%d args) from script %d",id,n,curScript); return r; }
+  if(trace&&id!=9&&id!=36014&&id!=37002&&id!=37001&&!(id>=35050&&id<=35055)){std::string t;for(int k=0;k<n&&k<6;k++)t+=" "+std::to_string(a[k]);L("  %*ssend %d(%s ) in %d",depth*2,"",id,t.c_str(),curScript);} bool h=false,h2=false; s32 r=native(id,a,n,h); s32 q=dispatchEvent(id,a,n,h2); if(id==2&&n>0&&wk.wait&&wk.wait==a[0]){wk.wait=0;wkTick();} /* a crossing says itself that it is done: from here on its drawings are gone, and he goes on at once */ if(h2)return q; if(!h&&id>1000&&!unknown[id]++)L("unhandled message %d (%d args) from script %d",id,n,curScript); return r; }
 // ---------------------------------------------------------------- sprites
 void Engine::insertSprite(Sprite s){ auto i=sprites.begin(); while(i!=sprites.end()&&s.z<=i->z)++i; sprites.insert(i,std::move(s)); }
 static bool same(const Sprite&s,int id,u32 o){return s.id==id&&(s.owner>>16)==(o>>16)&&((s.owner&0xffff)==0||o==0||s.owner==o);}
@@ -69,6 +69,7 @@ bool Engine::showSprite(int id,u32 o,int z,int cx,int cy,int px,int py,float sc)
   if(!id)return false; auto i=sprites.begin(); while(i!=sprites.end()&&!same(*i,id,o))++i; bool nw=i==sprites.end(); Sprite s;
   if(nw){ s.bmp=bitmap(id); if(!s.bmp)return true; s.id=id;s.z=(u16)z; } else s=*i; s.owner=o;
   if(sc==0)sc=s.scale; sc=std::clamp(sc,5.f,500.f); s.scale=sc; if(sc==100){s.x=px;s.y=py;s.w=s.bmp->w;s.h=s.bmp->h;} else {float k=sc*.01f,fx=cx*(1-k),fy=cy*(1-k); s.x=(int)floorf(fx)+px;s.y=(int)floorf(fy)+py;s.w=(int)ceilf((s.bmp->w-1)*k+fx)+1+px-s.x;s.h=(int)ceilf((s.bmp->h-1)*k+fy)+1+py-s.y;}
+  if(nw&&id>=11001&&id<=11008&&!(o>>16))for(auto k=sprites.begin();k!=sprites.end();)k=k->id>=11001&&k->id<=11008&&k->id!=id&&!k->owner?sprites.erase(k):std::next(k); /* he stands in one place only: a walk that was skipped before its first step left his old drawing behind */
   if(nw)insertSprite(s); else if((u16)z!=s.z){s.z=(u16)z;sprites.erase(i);insertSprite(s);} else *i=s; return nw; }
 void Engine::hideSprite(int id,u32 o){ for(auto i=sprites.begin();i!=sprites.end();){ if((id==0||i->id==id)&&(o==0||o==i->owner||((o&0xffff)==0&&(o>>16)==(i->owner>>16)))){spriteText.erase(i->id);i=sprites.erase(i);}else ++i; } }
 void Engine::moveSprite(int id,u32 o,int dx,int dy,int dz,float sc,bool){ if(!id)return; for(auto i=sprites.begin();i!=sprites.end();++i)if(same(*i,id,o)){ i->owner=o;i->x+=dx;i->y+=dy; if(sc>0){i->scale=std::clamp(sc,5.f,500.f);i->w=(int)ceilf((i->bmp->w-1)*i->scale*.01f)+1;i->h=(int)ceilf((i->bmp->h-1)*i->scale*.01f)+1;} if(dz){Sprite s=*i;s.z=(u16)(s.z+dz);sprites.erase(i);insertSprite(s);} return; } }
@@ -163,7 +164,7 @@ s32 Engine::native(int id,s32*a,int n,bool&h){
    case 35014:if((u32)a[1]<5)return loadLib(a[0]&0xffff);libQueue.push_back((a[0]&0xffff)|0x10000);if(!depth)pumpQueue();return a[0]; case 35015:libQueue.push_back(a[0]&0xffff);if(!depth)pumpQueue();return 0;
    case 35016:{ if(!(a[0]&0xffff)){setPalette(nullptr,0,0,a[1]);return 1;} Blob b=res(T_CTBL,a[0]);if(!b)return 0;setPalette(b.p+2,0,std::min<int>(rd16(b.p),(b.n-2)/3),a[1]);return 1;}
    case 35020:put(a[0],mx);put(a[1],my);return 0;
-   case 35021:{auto b=bitmap(a[0]);bgId=a[0];scrollX=scrollY=0;bg=b?std::make_shared<Bitmap>(*b):nullptr;bgRev++;return 1;} case 35022:return 0;
+   case 35021:{auto b=bitmap(a[0]);bgId=a[0];scrollX=scrollY=0;bg=b?std::make_shared<Bitmap>(*b):nullptr;bgLib=pageLib();bgRev++;return 1;} case 35022:return 0;
    case 35023:sprites.clear();spriteText.clear();return 0; case 35024:showSprite(a[0],a[1],a[4],0,0,a[2],a[3],100);return 0; case 35025:hideSprite(a[0],a[1]);return 0;
    case 35026:quitting=true;if(host.quit)host.quit();return 0;
    case 35027:case 35028:{ mem32*p=ptr(a[1],std::max(a[3],0)); if(!p||a[3]<=0)return 0; std::string f=fname(a[0]); if(id==35028){FILE*q=fopen(f.c_str(),"rb");if(!q)return 0;fseek(q,a[2],SEEK_SET);bool ok=fread(p,1,a[3],q)==(size_t)a[3];fclose(q);return ok;} FILE*q=fopen(f.c_str(),"r+b");if(!q)q=fopen(f.c_str(),"w+b");if(!q)return 0;fseek(q,a[2],SEEK_SET);bool ok=fwrite(p,1,a[3],q)==(size_t)a[3];fclose(q);return ok; }
