@@ -30,7 +30,7 @@ struct Walk{
 struct Host{ // implemented by the application
   std::function<void(Blob,int id,int ch)> playSound; std::function<void(int id,int ch)> stopSound; std::function<void(int ch,int vol)> soundVolume;
   std::function<bool(int handle,const std::string&file,int x,int y,int flags)> videoStart; std::function<void(int)> videoStop; std::function<void(int,int)> videoPause; std::function<void(int,int,int)> videoVolume;
-  std::function<void()> quit; std::function<void(int page)> spareLine; std::function<void(const std::string&)> log; std::function<void(int lib)> libLoaded; std::function<void(int lib,int id,int tick)> animTick;
+  std::function<void()> quit; std::function<bool(Bitmap&)> isHero; std::function<void(int page)> spareLine; std::function<void(const std::string&)> log; std::function<void(int lib)> libLoaded; std::function<void(int lib,int id,int tick)> animTick;
 };
 bool gesturing(const Sprite&s);
 struct Engine{
@@ -51,6 +51,7 @@ struct Engine{
   bool init(const std::string&root,const std::string&saves,std::string&err);
   void frame(u32 ms);                     // timers
   void tick();                            // one animation frame
+  void tickOnce(); bool onlyHero=false; int heroDue(int far); std::map<int,int> dueSeen; // he hurries when a scene is about to show him elsewhere
   s32 send(int id,std::initializer_list<s32> a){std::vector<s32> v(a);return send(id,v.data(),(int)v.size());}
   s32 send(int id,s32*a,int n);
   void mouseMove(int x,int y); void click(int msg); int hitButton(int x,int y); int hitSprite(int x,int y);

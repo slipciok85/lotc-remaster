@@ -1,0 +1,19 @@
+// Part of App (main.cpp). A slanting straight edge of the old pictures is a stair of dots, and the enlarged picture makes little teeth of it. Along the edges named here (in dots of
+// the old picture: from, to, how far the edge reaches to either side, how far one looks along it) every dot takes the mean of its neighbours in the direction of the edge: across it stays sharp.
+struct Edge{float x0,y0,x1,y1,half,reach;};
+const std::vector<Edge>*edgesOf(u64 key){ static const std::map<u64,std::vector<Edge>> T={{0x991a59f9a398041full,{ /* the first dungeon: the guillotine */
+  {588.76f,357.31f,653.39f,368.95f,2.6f,11.f},{588.43f,362.24f,658.37f,375.56f,2.0f,11.f},{595.79f,350.72f,652.19f,357.25f,1.8f,11.f},{595.82f,357.38f,653.38f,365.62f,1.6f,11.f},
+  {652.72f,358.06f,761.68f,295.74f,1.7f,8.f},{654.37f,368.69f,761.08f,301.54f,1.3f,8.f},{623.84f,350.96f,643.00f,277.00f,2.2f,10.f},{636.72f,353.68f,657.51f,261.49f,2.0f,10.f},
+  {735.46f,259.90f,748.65f,292.75f,2.0f,8.f},{726.10f,260.01f,735.61f,293.28f,1.6f,8.f},{688.02f,344.04f,736.40f,351.20f,2.0f,10.f},{688.27f,344.93f,736.70f,353.76f,2.0f,10.f},
+  {658.27f,375.30f,669.91f,363.43f,1.8f,5.f},{738.00f,351.00f,772.30f,325.87f,2.0f,7.f},{737.39f,353.88f,771.39f,327.88f,2.0f,7.f},{655.20f,44.30f,729.46f,61.06f,1.8f,9.f},
+  {655.51f,48.56f,727.94f,64.13f,1.6f,9.f},{663.98f,65.56f,718.50f,73.20f,1.8f,10.f},{657.34f,261.46f,663.35f,232.85f,1.8f,8.f},{644.00f,273.00f,655.12f,230.87f,1.8f,8.f},
+  {735.56f,259.94f,720.60f,222.50f,1.6f,8.f}}}};auto i=T.find(key);return i==T.end()?nullptr:&i->second; }
+void straighten(const std::vector<Edge>&E,std::vector<u8>&R,int W,int H){ const float S=(float)HDS;std::vector<float> A,U((size_t)W*H,0);int bx0=W,by0=H,bx1=0,by1=0;
+  for(auto&q:E){const float x0=q.x0*S,y0=q.y0*S,hw=q.half*S,L=hypotf(q.x1*S-x0,q.y1*S-y0),ux=(q.x1*S-x0)/L,uy=(q.y1*S-y0)/L;const int m=(int)hw+3,ln=(int)(q.reach*S),X0=std::max(1,(int)(std::min(q.x0,q.x1)*S)-m),X1=std::min(W-2,(int)(std::max(q.x0,q.x1)*S)+m),Y0=std::max(1,(int)(std::min(q.y0,q.y1)*S)-m),Y1=std::min(H-2,(int)(std::max(q.y0,q.y1)*S)+m);if(X1<=X0||Y1<=Y0)continue;
+    bx0=std::min(bx0,X0);bx1=std::max(bx1,X1);by0=std::min(by0,Y0);by1=std::max(by1,Y1);const int w=X1-X0;A.assign((size_t)w*(Y1-Y0)*4,0);
+    for(int y=Y0;y<Y1;y++)for(int x=X0;x<X1;x++){const float s=(x-x0)*ux+(y-y0)*uy,d=-(x-x0)*uy+(y-y0)*ux,v=std::clamp((hw-fabsf(d))/3+.5f,0.f,1.f)*std::clamp((std::min(s,L-s)+2)/4,0.f,1.f);if(v<=0)continue;float c[3]={},n=0;
+      for(int k=-ln;k<=ln;k++){const float t=s+k;if(t<0||t>L)continue;const float g=1+cosf(3.14159f*k/(ln+1)),X=std::clamp(x0+t*ux-d*uy,0.f,W-1.01f),Y=std::clamp(y0+t*uy+d*ux,0.f,H-1.01f);const int a=(int)X,b=(int)Y;const float u=X-a,z=Y-b;const u8*p=&R[((size_t)b*W+a)*4],*r=p+(size_t)W*4;for(int i=0;i<3;i++)c[i]+=g*((p[i]*(1-u)+p[i+4]*u)*(1-z)+(r[i]*(1-u)+r[i+4]*u)*z);n+=g;}
+      if(n<=0)continue;float*o=&A[((size_t)(y-Y0)*w+x-X0)*4];for(int i=0;i<3;i++)o[i]=c[i]/n;o[3]=v;}
+    for(int y=Y0;y<Y1;y++)for(int x=X0;x<X1;x++){const float*o=&A[((size_t)(y-Y0)*w+x-X0)*4];if(o[3]<=0)continue;u8*p=&R[((size_t)y*W+x)*4];for(int i=0;i<3;i++)p[i]=(u8)lroundf(p[i]+(o[i]-p[i])*o[3]);float&f=U[(size_t)y*W+x];f=std::max(f,o[3]);}}
+  // Only the bands themselves are sharpened a little again.
+  std::vector<u8> C=R;for(int y=std::max(5,by0);y<std::min(H-5,by1);y++)for(int x=std::max(5,bx0);x<std::min(W-5,bx1);x++){const float f=U[(size_t)y*W+x];if(f<=0)continue;float c[3]={},n=0;for(int j=-5;j<=5;j++)for(int i=-5;i<=5;i++){static const std::array<float,51> G=[]{std::array<float,51> g{};for(int k=0;k<51;k++)g[k]=expf(-k/8.f);return g;}();const float g=G[i*i+j*j];const u8*p=&C[((size_t)(y+j)*W+x+i)*4];for(int k=0;k<3;k++)c[k]+=g*p[k];n+=g;}u8*p=&R[((size_t)y*W+x)*4];for(int k=0;k<3;k++)p[k]=(u8)std::clamp(p[k]+(p[k]-c[k]/n)*.75f*f+.5f,0.f,255.f);} }

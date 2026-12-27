@@ -122,21 +122,31 @@ int Engine::waveAge(const Anim&a,size_t n)const{ const u8*p=a.p?a.base+12+a.tr.s
 void Engine::lostThings(){ const int p=pageLib();Sprite*q=nullptr;for(auto&s:sprites)if(s.id==3890&&(s.owner>>16)==0)q=&s;const bool cell=gestures&&p==1&&bg&&bg->w>=1280;
   if(cell!=pileOn||(cell&&!q)){for(auto&b:buttons)if(b.lib==1&&(b.id==3843||b.id==3847))b.on=cell;}pileOn=cell;if(cell&&!q)showSprite(3890,0,655,0,0,0,257,100);else if(!cell&&q&&!(q->owner&0xffff))hideSprite(3890,0);
   if(gestures&&p==18){if(!flyAt||now+60000<flyAt)flyAt=now+9000;if(now>=flyAt){flyAt=now+17000+(now*7919u>>3)%21000;bool on=false;for(auto&a:anims)if(a.rem&&((a.id&0xffff)==2874||(a.id&0xffff)==1796))on=true;if(!on)send(35032,{2874,0,0,0});}}else flyAt=0; }
-void Engine::tick(){
-  wkTick(); {bool h=false;dispatchEvent(9,nullptr,0,h);}
+// Some scenes run by the clock and show Thrall at a certain moment in a place to which he is still on his way (the ogre's cave: the spell goes off while he walks to the fire).
+// When does he appear in one of the running scenes? In ticks from now, or -1. In the first pictures of a scene, or of one that it starts.
+int Engine::heroDue(int far){ if(!host.isHero)return -1;auto first=[&](int id){auto i=dueSeen.find(pageLib()<<16|id);if(i!=dueSeen.end())return i->second;int r=-1;Blob b=res(T_ANIM,id);if(b&&b.n>=12){const u32 n=rd32(b.p);if(n<=64&&12+n*6<=b.n){std::vector<int> dl(n,0);const u8*p=b.p+12+n*6,*e=b.p+b.n;for(int t=0,T=(int)rd32(b.p+4);t<=T&&t<4&&r<0&&p+2<=e;t++)for(u32 k=0;k<n&&p+2<=e;k++){if(dl[k]){dl[k]--;continue;}const u16 v=rd16(p);p+=2;if(v==0xffff){if(p+2<=e)dl[k]=(s16)(rd16(p)-1);p+=2;}else if(rd16(b.p+12+k*6)==4&&v){p+=4;if(auto d=bitmap(v))if(host.isHero(*d)){r=t;break;}}}}}return dueSeen[pageLib()<<16|id]=r;};
+  int best=-1;for(auto&a:anims){if(a.rem<2||a.paused||(int)a.id==wk.cur)continue;std::vector<int> dl;bool sub=false;for(auto&t:a.tr){dl.push_back(t.delay);sub|=t.type==3;}if(!sub)continue;const u8*p=a.p;for(int k=0;k<a.rem-1&&k<far&&p<a.end;k++)for(size_t i=0;i<a.tr.size();i++){if(dl[i]){dl[i]--;continue;}if(p+2>a.end)break;const u16 v=rd16(p);p+=2;if(v==0xffff){if(p+2<=a.end)dl[i]=(s16)(rd16(p)-1);p+=2;continue;}if(a.tr[i].type==4&&v)p+=4;else if(a.tr[i].type==3&&v){const int f=first(v);if(f>=0&&(best<0||k+f<best))best=k+f;}}}
+  return best; }
+void Engine::tick(){ onlyHero=false;
+  if(wk.moving&&!wk.wait&&!wk.paused&&!cursorShown&&wk.cur&&!wk.path.empty()&&!wk.leave&&!wk.gone&&wk.path.front().code!=-999){const int left=(int)wk.path.size()+2,due=heroDue(left);if(due>=0&&left>due){onlyHero=true;if(host.log&&getenv("HURRY"))L("he hurries: %d steps left, wanted in %d ticks",left,due);tickOnce();onlyHero=false;}}
+  tickOnce(); }
+void Engine::tickOnce(){
+  wkTick(); if(!onlyHero){bool h=false;dispatchEvent(9,nullptr,0,h);}
   for(auto i=anims.begin();i!=anims.end();){
+    if(onlyHero&&(int)i->id!=wk.cur){++i;continue;}
     if(i->rem==0){Anim a=std::move(*i);i=anims.erase(i);dropAnim(a,true);continue;} if(i->paused){++i;continue;}
     if(i->rem==1){ Anim a=std::move(*i); auto pv=i==anims.begin()?anims.end():std::prev(i); i=anims.erase(i); bool tail=i==anims.end(); dropAnim(a,false); s32 v[2]={(s32)a.id,a.alias!=0}; bool h=false; if(wk.wait&&wk.wait==(int)a.id){wk.wait=0;wkTick();} dispatchEvent(2,v,2,h); if(tail)i=pv==anims.end()?anims.begin():std::next(pv); continue; }
     const u8*p=i->p; for(auto&t:i->tr){ if(t.delay)continue; if(p+2>i->end)break; u16 v=rd16(p);p+=2; if(v==0xffff){p+=2;continue;} if(t.type==1){send(v,{(s32)i->id,i->total-i->rem+1});} else if(t.type==3)startAnim(v,i->x,i->y,i->z,i->id); else if(t.type==4&&v)p+=4; }
     if((i->id&0xffff)==2160&&i->lib&&i->lib->id==12&&i->total-i->rem==1)send(112,{(s32)i->id,2}); /* this scene was left without the signal that shows its words */
     ++i; }
-  for(auto i=anims.begin();i!=anims.end();){ if(i->rem==0){Anim a=std::move(*i);i=anims.erase(i);dropAnim(a,true);continue;} if(i->paused){++i;continue;} Anim&a=*i; a.rem--; std::set<int> old,nw; const int tk=a.total-1-a.rem;
+  for(auto i=anims.begin();i!=anims.end();){ if(onlyHero&&(int)i->id!=wk.cur){++i;continue;} if(i->rem==0){Anim a=std::move(*i);i=anims.erase(i);dropAnim(a,true);continue;} if(i->paused){++i;continue;} Anim&a=*i; a.rem--; std::set<int> old,nw; const int tk=a.total-1-a.rem;
     for(auto&t:a.tr){ if(t.delay){t.delay--;continue;} if(a.p+2>a.end)continue; u16 v=rd16(a.p);a.p+=2; if(v==0xffff){ if(a.p+2>a.end)continue; t.delay=(s16)(rd16(a.p)-1);a.p+=2;continue; }
       if(t.type==2){ if(v&&muteAnim&&(int)(a.id&0xffff)==muteAnim){if(host.spareLine)host.spareLine(mutePage);}else if(v&&host.playSound){soundX=-1;for(auto&s:sprites)if(s.owner==a.id&&s.w>4&&s.w<400){soundX=s.x+s.w/2-scrollX;break;}host.playSound(res(T_WAVE,v),v,t.z);} }
       else if(t.type==4){ if(!v){if(t.cur)old.insert(t.cur);} else { if(a.p+4>a.end)continue; t.ox=rs16(a.p);t.oy=rs16(a.p+2);a.p+=4; if(t.cur&&t.cur!=v)old.insert(t.cur); nw.insert(v); u32 o=a.id; if((int)(t.end&0xffff)==a.rem)o&=0xffff0000u; const int own=(int)(t.end>>16);if(!(own?showSprite(v,o,t.z+a.z,0,0,t.ox+a.x,t.oy+a.y,(float)own):showSprite(v,o,t.z+a.z,a.cx-t.ox,a.cy-t.oy,t.ox+a.x,t.oy+a.y,a.scale)))for(auto&q:a.tr)if(q.type==4&&q.cur==v)q.cur=1; } }
       t.cur=v; }
     for(int v:old)if(!nw.count(v))hideSprite(v,a.id);
     if(host.animTick&&a.lib){soundX=-1;for(auto&s:sprites)if(s.owner==a.id&&s.w>4&&s.w<400){soundX=s.x+s.w/2-scrollX;break;}host.animTick(a.lib->id,(int)(a.id&0xffff),tk);} ++i; }
+  if(onlyHero)return;
   lostThings();
   hoverAt(mx,my); }
 void Engine::frame(u32 ms){ if(wk.leave){for(auto&t:timers)t.start+=ms-now;now=ms;return;} now=ms; for(int i=0;i<16;i++){Timer&t=timers[i]; if(!t.count||now<t.start+t.interval)continue; if(t.count!=-1)t.count--; t.start=now; if(t.script){s32 v=i;callScript(t.script,&v,1);} else send(17,{i});} }
