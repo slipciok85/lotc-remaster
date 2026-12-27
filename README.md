@@ -4,9 +4,9 @@
 
 **Trailer** (90 seconds, on YouTube):
 
-[![Watch the trailer on YouTube](https://img.youtube.com/vi/aBYgymfAvZQ/maxresdefault.jpg)](https://youtu.be/aBYgymfAvZQ)
+[![Watch the trailer on YouTube](https://img.youtube.com/vi/xNKv51zhS8k/maxresdefault.jpg)](https://youtu.be/xNKv51zhS8k)
 
-[▶ Watch the trailer](https://youtu.be/aBYgymfAvZQ)
+[▶ Watch the trailer](https://youtu.be/xNKv51zhS8k)
 
 An unofficial, from-scratch engine for *Warcraft Adventures: Lord of the Clans* (1998, unreleased), for Windows 10/11 and Linux.
 
