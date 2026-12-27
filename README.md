@@ -36,9 +36,10 @@ Command line: `lotc-remaster --game <folder>`. With `--backgrounds <folder>` the
 - **Things underfoot:** a few small things lie on the ground, as they suit the place: pebbles, leaves, straw, chips of wood, bones, lumps of snow, splinters of ice. When Thrall walks into them they roll away, fly up and sway down or crumble, and stay where they fell. They have no part in the story (*Effects, Things underfoot*).
 - **Water that belongs to its place:** puddles, the moat, the shore and the swamp mirror what stands behind them, move a little and have damp edges that run into the stone. The flat green patches on the stairs of the first dungeon keep their place and outline, but are wet stone now, also while they are mopped and while a guard slips on them (*Effects, Water reflections*).
 - **Shades of the same kind everywhere:** doors, crates, barrels, machines and icicles stand in the light of the painting, people and beasts are shaded as round bodies; painted shades stay with their things when somebody walks by.
+- **Blasts painted anew:** the explosion in the ogres' cave was a small cloud on a film; it is sixty-nine full drawings now, in the manner of the old pictures.
 - **Film grain:** soft specks as on old film stock, new in every picture, set in steps of ten percent; a light touch of 10% is on from the start (*Picture, Film grain*).
 - **Water, ice and weather:** rippling reflections on water, still ones on ice, light shafts, snow, embers, fog, dust, fireflies.
-- **Made for modest computers too:** glow and particles are computed sparingly, and HD lowers the cost of its light and shadow by itself when the graphics card cannot keep up.
+- **Made for modest computers too:** places are prepared ahead beside the game, and pictures that wait for HD are kept packed in memory; glow and particles are computed sparingly, and HD lowers the cost of its light and shadow by itself when the graphics card cannot keep up.
 - **HD videos while they play:** a very small neural network, trained to imitate the large one, enlarges every video frame three times on the graphics card. Nothing is prepared or stored. Before that, slopes of colour that the old compression had cut into steps and blocks are made even again; outlines and the edges of shades stay sharp.
 - **Living pictures:** birds cross the sky, bats the caves, moths circle the lamps, feet raise dust or splash, smoke rises from fires, rain passes, daylight changes, places melt into each other. Rain falls in four sheets, thin and close together far away, longer and faster near by. In the rain, drops leave rings on water and wet ground shines. Each can be switched off.
 - **Smooth motion:** walking and camera follow the speed of the monitor; camera moves in the 12 fps videos are shown at 30. The drawings themselves are never altered.
@@ -79,6 +80,7 @@ Command line: `lotc-remaster --game <folder>`. With `--backgrounds <folder>` the
 *New Game* stays the original campaign. *New Game+* is the same campaign with a second story beside it, *The Drum of Names*: the search for the broken drum of a small, forgotten clan. All its places, characters, puzzles, texts, voices and music are new and made for this project.
 
 * twelve painted places and seven new characters with voices, a narrator, seven painted story scenes between the chapters, a theme for the main menu (a night camp before a journey), two long pieces of music and ten short tunes
+* people who move as smoothly as those of the campaign: thirty-five painted drawings for each, arms that travel from one gesture to the next, breath, a slight sway and nods that follow the voice
 * twelve puzzles, each a close look at a painted place of its own (the cover of a locked book, a potter's bench at sunset, a frozen basin, a swamp by night), each with a harder variant in *Hard*
 * answers to questions that the campaign leaves open: what the black ale does and who pays for it, why the child was spared, why the old warchief sat alone in the woods, how one leader was caught without a fight, and what became of the dragons
 * choices that are remembered: helpers, second solutions, a camp that grows, different endings
@@ -138,6 +140,7 @@ Packages for both: `tools/package.sh`.
 | `src/plus.inl` `src/puzzles.inl` `assets/plus/story.txt` `tools/pack-plus.py` | New Game+: engine, puzzles, story, packing |
 | `src/plustest.inl` | Automatic playthrough of New Game+ |
 | `src/title.inl` | The title over the main menu and the hero in its camp, read from the player's own copy |
+| `src/boom.inl` | The painted blasts |
 | `src/road.inl` | The moving pictures of the meetings on the road |
 | `src/vnet.*` `src/vnet_data.cpp` `tools/video-net.py` | HD videos: small network and its weights |
 | `src/interp.h` | Smooth camera moves in videos |
