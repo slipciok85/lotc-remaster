@@ -146,6 +146,7 @@ Packages for both: `tools/package.sh`.
 | `src/boom.inl` `src/smoke.*` | The blasts: the smoke of the old drawings made soft and thin again |
 | `src/ease.inl` | Next line, films that ask before they end, walking pace, highlight |
 | `src/atlas.inl` | Travel on the painted map |
+| `src/rain.h` | The rain of the opening film, drawn smoothly in HD |
 | `src/road.inl` | The moving pictures of the meetings on the road |
 | `src/vnet.*` `src/vnet_data.cpp` `tools/video-net.py` | HD videos: small network and its weights |
 | `src/interp.h` | Smooth camera moves in videos |
