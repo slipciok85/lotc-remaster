@@ -1,4 +1,4 @@
-// Comfort of playing, included inside struct App: the next line of a conversation at a click, the whole game from the keyboard, films that a careless
+// Comfort of playing, included inside struct App: the next line of a conversation at a click, films that a careless
 // press does not take away, a brisker pace, a hint for hands that hold no keyboard.
 
 // ---- the next line. While somebody speaks and nothing else can be done, a click goes on to the end of the sentence. The game itself runs on as always,
@@ -15,14 +15,9 @@ bool nextLine(){ if(!talking())return false;if(T-lineT<.3)return true; /* the se
 // ---- films: one that was never seen to its end is left only by a second press
 std::set<int> filmSeen; double filmAsk=-99;
 void filmSkip(){ if(vids.empty())return;const int f=vids[0].h;if(!testing&&!filmSeen.count(f)&&T-filmAsk>3){filmAsk=T;au.ui(0);return;}filmAsk=-99;filmSeen.insert(f);skip(); }
-void easeDraw(){ const S b=padOn&&!keyOn?(padKind?"Cross":"A"):"";if(!vids.empty()){const bool ask=T-filmAsk<3;const float a=ask?1.f:std::clamp(4.6f-(float)filmT,0.f,1.f);if(a>0){const S t=ask?S("Press again to skip the film"):(b.empty()?S("Esc"):b)+" - skip";g.text(1,28,g.uw()-38,1028,t,mixc(0x000000c0,a),2);g.text(1,28,g.uw()-40,1026,t,mixc(ask?0xffe0a8ff:0xffffff90,a),2);}return;}
+void easeDraw(){ const S b=padOn?(padKind?"Cross":"A"):"";if(!vids.empty()){const bool ask=T-filmAsk<3;const float a=ask?1.f:std::clamp(4.6f-(float)filmT,0.f,1.f);if(a>0){const S t=ask?S("Press again to skip the film"):(b.empty()?S("Esc"):b)+" - skip";g.text(1,28,g.uw()-38,1028,t,mixc(0x000000c0,a),2);g.text(1,28,g.uw()-40,1026,t,mixc(ask?0xffe0a8ff:0xffffff90,a),2);}return;}
   if(nextTold<6&&talking()&&T-lineT>.5){const S t=(b.empty()?S("Click"):b)+" - next line";g.text(1,28,g.uw()-38,1028,t,0x000000a0,2);g.text(1,28,g.uw()-40,1026,t,0xffffff90,2);} }
 double filmT=0; // how long the film has been running
-
-// ---- the keyboard walks like the left stick (W A S D or the arrows); E, Q and R are the buttons A, B and X
-bool keyOn=false; float kX=0,kY=0;
-void keyRead(){ kX=kY=0;if(state!=1||!e||!stack.empty()||!vids.empty()||credOn||mapOn||trip.on||!ans.empty())return;if(plusOn&&(puz.on||pMenu||pTrav||pFilm||!pCard.empty()||!pSay.empty()))return;if(SDL_GetModState()&(KMOD_CTRL|KMOD_ALT|KMOD_GUI))return;const Uint8*k=SDL_GetKeyboardState(nullptr);auto K=[&](int a,int b){return k[a]||k[b]?1.f:0.f;};kX=K(SDL_SCANCODE_D,SDL_SCANCODE_RIGHT)-K(SDL_SCANCODE_A,SDL_SCANCODE_LEFT);kY=K(SDL_SCANCODE_S,SDL_SCANCODE_DOWN)-K(SDL_SCANCODE_W,SDL_SCANCODE_UP);const float l=hypotf(kX,kY);if(l>1)kX/=l,kY/=l; }
-bool keyHand(SDL_Keycode k,bool dn){ const int b=k==SDLK_e?SDL_CONTROLLER_BUTTON_A:k==SDLK_q?SDL_CONTROLLER_BUTTON_B:k==SDLK_r?SDL_CONTROLLER_BUTTON_X:-1;if(b<0||!stack.empty()||state!=1||!e)return false;const bool was=padOn;keyOn=true;padBtn(b,dn);padOn=was;keyOn=was;return true; } // with the mouse in the other hand the pointer stays
 
 // ---- a thought of the hero for whoever plays with the mouse or the pad alone
 bool hintable()const{return !hard&&e&&(plusOn||ngp||revised);}
@@ -35,7 +30,7 @@ bool overOk(int i){ if(!slots[i].ok||testing||(overAt==i&&T-overT<4)){overAt=-1;
 // ---- how briskly he walks: only while he walks and nobody speaks, so that nothing that was timed comes out of step
 float pace=1;
 
-// ---- what can be done here, while Space is held: every thing with the sign that the pointer would show on it, every way out with an arrow and, once he has been there, the name
+// ---- what can be done here, while Y is held on a gamepad: every thing with the sign that the pointer would show on it, every way out with an arrow and, once he has been there, the name
 // of the place it leads to. What was looked at already is paler.
 S exitTo(int ob,int ex){const int pg=e->pageLib();for(auto&w:WAYS)if(w[0]==pg&&w[1]&&w[2]!=14&&(ex==w[1]||ex==w[2]||ob==w[1])&&rvBeen.count(w[2]))return place(w[2]);return S();}
 void signPic(int k,float x,float y,float s,float a,int dir=0){ const u32 c=mixc(0xffffffff,a);if(k==UI_GO&&curOk){const float z=s/.84f,h=z/2;if(dir>=2){float a0=.5f/128,a1=1-.5f/128;if(dir==3)std::swap(a0,a1);g.imageUV(156,x-h,y-h,z,z,.5f/1024,a0,.125f-.5f/1024,a1,c);}else{float u0=.5f/1024,u1=.125f-.5f/1024;if(dir==1)std::swap(u0,u1);g.imageUV(154,x-h,y-h,z,z,u0,5/11.f+.5f/1408,u1,6/11.f-.5f/1408,c);}return;}if(k==UI_GO&&dir==1){g.imageUV(52+k,x-s/2,y-s/2,s,s,1,0,0,1,c);return;}pic(k,x,y,s,a); }

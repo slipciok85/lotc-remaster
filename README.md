@@ -56,7 +56,7 @@ Command line: `lotc-remaster --game <folder>`. With `--backgrounds <folder>` the
 
 - **Sound:** the voices, music, steps and effects of the game are its own, only cleaned and levelled. The old recordings, those of the films as well, are brought to the speed of a modern sound card along a smooth curve, so the metallic rasp in the high notes is gone. Behind them lies the sound of the place, recorded for this project (made with ElevenLabs and PixelLab): single drops in a cellar, wind, fire, a stream, birds, crickets, rain, lava, a distant camp; each comes from where its picture is. *Added sounds* in the options turns all of that off. The game's own tunes were recorded in one channel: *Wide music* gives them a room around the listener without changing a note. Music flows from place to place; separate volume controls; in a pause a speaking voice waits and goes on where it stopped.
 - **Actions that nobody recorded:** many things in the campaign happened in silence. Kicks and slaps, doors, ladders, jumps, torn cloth, a falling pencil, lightning, steps on stairs and in water have a sound of their own now, kept quiet beside those of the game.
-- **Normal and Hard difficulty.** In Hard things have no name until you have looked at them, and there are no hints, no highlight and no quick saves.
+- **Normal and Hard difficulty.** In Hard things have no name until you have looked at them, and there are no hints and no quick saves.
 - **No more jumps:** between two parts of the floor (doorways, steps) the hero of the original was simply on the other side at once, in almost every place; now he walks. The drawings of all figures are shown exactly as they were made.
 - **The original title** stands over the main menu. It is read from the opening film of your own copy and enlarged on your computer; it is not part of this program.
 - **The hero waits in the camp of the main menu.** He stands beside the drum, scaled to it and lit by the fire, and every now and then he stretches, scratches his head, looks out over the valley or kneels down. Click him and he answers (eight lines in the voice made for this project). These are his own movements from the game: they are read from your copy, enlarged on your computer (once, in the background) and are not part of this program.
@@ -74,8 +74,7 @@ Command line: `lotc-remaster --game <folder>`. With `--backgrounds <folder>` the
 - **Text in English or Polish** (Options, Language): menus, interface, hints, puzzles and all of New Game+; voices stay English. The names of things and people in the original campaign are in Polish as well. Its conversations belong to the game, so they are not included: with a file `campaign-pl.txt` in the game folder (lines of `16 hex digits <tab> text`, see `src/lang.h`) they are shown in Polish too; the file is kept beside the settings, so it is needed only once.
   - *Po polsku:* menu, interfejs, New Game+ i nazwy przedmiotów są w grze od razu (Options, Language). Rozmowy z kampanii gra bierze z pliku `campaign-pl.txt`, jeśli go masz: wystarczy wkleić go do folderu programu albo do folderu gry; można go też przeciągnąć na okno gry.
 - **The next line at a click:** while somebody speaks, a click goes on to the next sentence. Answers that were already given are paler in the list. *Walking pace* (options, 100 to 200%) makes the hero walk faster.
-- **Played from the keyboard, if you like:** W A S D or the arrows walk, E uses the nearest thing, Q looks at it or puts an item away, R talks.
-- **A highlight that tells more:** while Space is held, every thing shows the sign of what can be done with it, ways out have an arrow and, once you have been there, the name of the place they lead to; what was looked at already is paler.
+- **A highlight that tells more:** while Y is held on a gamepad, every thing shows the sign of what can be done with it, ways out have an arrow and, once you have been there, the name of the place they lead to; what was looked at already is paler.
 - Quick save, autosave, ten save slots with pictures (writing over one takes a second click), videos that end only at a second press as long as they were never seen to their end, fast-forward, finish-walking.
 
 ## New Game+
@@ -107,14 +106,14 @@ In the new story the hero has an orc voice of his own, made for this project; it
 
 | Action | Mouse and keyboard | Gamepad |
 |---|---|---|
-| Walk | Left click, W A S D or arrows | Left stick |
-| Use / take / talk / open | Left click, E | A |
-| Next line while somebody speaks | Left click, E | A |
-| Look, or put an item away | Right click, Q | B |
-| Talk | Hold left button, R | X |
+| Walk | Left click | Left stick |
+| Use / take / talk / open | Left click | A |
+| Next line while somebody speaks | Left click | A |
+| Look, or put an item away | Right click | B |
+| Talk | Hold left button | X |
 | All actions | Hold left button | Hold A |
 | Inventory | Bottom edge, right click on the ground, I, 1-9 | LB / RB |
-| Show everything interactive | Space or Tab | Y |
+| Show everything interactive | | Y |
 | Next object | | D-pad |
 | Finish walking | Double click | RT |
 | Speed up | Hold F | LT |
@@ -145,7 +144,7 @@ Packages for both: `tools/package.sh`.
 | `src/plustest.inl` | Automatic playthrough of New Game+ |
 | `src/title.inl` | The title over the main menu and the hero in its camp, read from the player's own copy |
 | `src/boom.inl` `src/smoke.*` | The blasts: the smoke of the old drawings made soft and thin again |
-| `src/ease.inl` | Next line, keyboard, films that ask before they end, walking pace, highlight |
+| `src/ease.inl` | Next line, films that ask before they end, walking pace, highlight |
 | `src/atlas.inl` | Travel on the painted map |
 | `src/road.inl` | The moving pictures of the meetings on the road |
 | `src/vnet.*` `src/vnet_data.cpp` `tools/video-net.py` | HD videos: small network and its weights |

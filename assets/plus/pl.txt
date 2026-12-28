@@ -150,8 +150,8 @@ The other story	Druga historia
 The other story goes on. Press C for the cairns.	Druga historia trwa dalej. Naciśnij C, aby otworzyć kopce.
 The great story had been told to its end. But another one had been walking in its shadow all the time, and that one was not finished.	Wielka historia dobiegła końca. Ale przez cały czas w jej cieniu szła inna i ta jeszcze się nie skończyła.
 The original campaign, with a second story beside it.	Oryginalna kampania, a obok niej druga historia.
-Hard: things have no name until you look at them, no hints, no highlight, no quick saves.	Trudna: rzeczy nie mają nazw, dopóki ich nie obejrzysz, bez wskazówek, bez podświetlania, bez szybkich zapisów.
-Normal: names, action hints, highlight and quick saves.	Normalna: nazwy, podpowiedzi, podświetlanie i szybkie zapisy.
+Hard: things have no name until you look at them, no hints, no quick saves.	Trudna: rzeczy nie mają nazw, dopóki ich nie obejrzysz, bez wskazówek, bez szybkich zapisów.
+Normal: names, action hints and quick saves.	Normalna: nazwy, podpowiedzi i szybkie zapisy.
 No hint is needed now	Teraz wskazówka nie jest potrzebna
 No hints in Hard mode	Na poziomie trudnym nie ma wskazówek
 Hint # of #: Time	Wskazówka # z #: Czas
@@ -269,7 +269,6 @@ Look, or put an item away	Obejrzyj lub schowaj przedmiot
 Menu, or skip a video	Menu lub pominięcie filmu
 Move the pointer	Ruch wskaźnika
 Show everything you can interact with	Pokaż wszystko, czego można użyć
-Space or Tab	Spacja lub Tab
 Speed the game up	Przyspiesz grę
 Use (hold: look, talk, use)	Użyj (przytrzymaj: obejrzyj, rozmawiaj, użyj)
 Walk, use; next line while somebody speaks	Idź, użyj; w rozmowie następna kwestia
@@ -1831,6 +1830,3 @@ A - next line	A - następna kwestia
 Cross - next line	Krzyżyk - następna kwestia
 Click again to write over this saved game	Kliknij jeszcze raz, żeby nadpisać ten zapis
 Click a place to travel there	Kliknij miejsce, żeby tam pójść
-W A S D or arrows	W A S D lub strzałki
-E, Q, R	E, Q, R
-Use, look, talk without the mouse	Użyj, obejrzyj, rozmawiaj bez myszy
