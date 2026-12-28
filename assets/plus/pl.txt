@@ -272,7 +272,7 @@ Show everything you can interact with	Pokaż wszystko, czego można użyć
 Space or Tab	Spacja lub Tab
 Speed the game up	Przyspiesz grę
 Use (hold: look, talk, use)	Użyj (przytrzymaj: obejrzyj, rozmawiaj, użyj)
-Walk, use	Idź, użyj
+Walk, use; next line while somebody speaks	Idź, użyj; w rozmowie następna kwestia
 Left: look	Lewy: obejrzyj
 Left: take in hand   Right: look	Lewy: weź do ręki   Prawy: obejrzyj
 Left: talk	Lewy: rozmawiaj
@@ -1822,3 +1822,15 @@ d3163c02f7332d68	Świecące węgorze w latarni
 97795ef5e393ea8e	Wodospad i płat lodu
 e8c03963dd62d70a	Podarta tkanina z godłem
 2cfdddc2d11bf9dd	Turalyon Khadgar Alleria Danath
+# Comfort of playing, travel map
+Hint	Podpowiedź
+Walking pace	Tempo chodzenia
+Press again to skip the film	Naciśnij jeszcze raz, żeby pominąć film
+Click - next line	Kliknij - następna kwestia
+A - next line	A - następna kwestia
+Cross - next line	Krzyżyk - następna kwestia
+Click again to write over this saved game	Kliknij jeszcze raz, żeby nadpisać ten zapis
+Click a place to travel there	Kliknij miejsce, żeby tam pójść
+W A S D or arrows	W A S D lub strzałki
+E, Q, R	E, Q, R
+Use, look, talk without the mouse	Użyj, obejrzyj, rozmawiaj bez myszy

@@ -3,9 +3,24 @@
 #define MINIMP3_IMPLEMENTATION
 #include "../third_party/minimp3.h"
 #include <SDL.h>
+#if defined(__SSE2__)||defined(_M_X64)
+#include <immintrin.h>
+#endif
 #include <cmath>
 #include <thread>
 #include <algorithm>
+// Between the dots of a recording: a windowed sine of 32 points. The old four-point curve left a mirror image of the voices above 11 kHz, a dry metallic
+// hiss that was never recorded. Half of the points lie before the place that is heard, half after it.
+static constexpr int TAPS=32,PHASES=256;
+static const std::vector<float>&kernel(){ static const std::vector<float> K=[]{std::vector<float> k((size_t)(PHASES+1)*TAPS);auto bessel=[](double x){double s=1,t=1;for(int i=1;i<30;i++){t*=x*x/(4.*i*i);s+=t;}return s;};const double cut=.94,beta=7.2;for(int p=0;p<=PHASES;p++){double sum=0;for(int i=0;i<TAPS;i++){const double x=i-(TAPS/2-1)-p/(double)PHASES,u=x/(TAPS/2);const double w=fabs(u)<1?bessel(beta*sqrt(1-u*u))/bessel(beta):0,a=M_PI*x*cut;k[(size_t)p*TAPS+i]=(float)(cut*(fabs(a)<1e-9?1:sin(a)/a)*w);sum+=k[(size_t)p*TAPS+i];}for(int i=0;i<TAPS;i++)k[(size_t)p*TAPS+i]=(float)(k[(size_t)p*TAPS+i]/sum);}return k;}();return K; }
+// d: TAPS frames of c channels around the place, f: how far it lies between the middle two
+static inline void between(const s16*d,int c,float f,float*out){ const float*K=kernel().data(),x=f*PHASES;const int p=std::min((int)x,PHASES-1);const float u=x-p,*a=K+(size_t)p*TAPS,*b=a+TAPS;
+#if defined(__SSE2__)||defined(_M_X64)
+  const __m128 U=_mm_set1_ps(u);if(c==1){__m128 s=_mm_setzero_ps();for(int i=0;i<TAPS;i+=8){const __m128i v=_mm_loadu_si128((const __m128i*)(d+i)),z=_mm_srai_epi16(v,15);const __m128 l=_mm_cvtepi32_ps(_mm_unpacklo_epi16(v,z)),h=_mm_cvtepi32_ps(_mm_unpackhi_epi16(v,z)),a0=_mm_loadu_ps(a+i),a1=_mm_loadu_ps(a+i+4);
+      s=_mm_add_ps(s,_mm_add_ps(_mm_mul_ps(l,_mm_add_ps(a0,_mm_mul_ps(U,_mm_sub_ps(_mm_loadu_ps(b+i),a0)))),_mm_mul_ps(h,_mm_add_ps(a1,_mm_mul_ps(U,_mm_sub_ps(_mm_loadu_ps(b+i+4),a1))))));}
+    float t[4];_mm_storeu_ps(t,s);out[0]=t[0]+t[1]+t[2]+t[3];return;}
+#endif
+  for(int k=0;k<c;k++){float s=0;for(int i=0;i<TAPS;i++)s+=d[i*c+k]*(a[i]+u*(b[i]-a[i]));out[k]=s;} }
 static float rnd(u32&s){s=s*1664525u+1013904223u;return (float)(s>>8)/8388608.f-1;}
 static void joinCleaner();
 bool Audio::start(){ SDL_AudioSpec w{},h{};w.freq=48000;w.format=AUDIO_F32SYS;w.channels=2;w.samples=1024;w.userdata=this;w.callback=[](void*u,Uint8*s,int n){((Audio*)u)->render((float*)s,n/8);}; static const int L[6]={1687,1931,2293,2647,3191,3701}; for(int c=0;c<2;c++)for(int i=0;i<6;i++)rb[c][i].assign(L[i]+c*37,0);
@@ -37,11 +52,13 @@ void Audio::underAt(double sec){std::lock_guard<std::mutex> l(m);for(auto&q:v)if
 void Audio::underEnd(){std::lock_guard<std::mutex> l(m);for(auto&q:v)if(q.ch==90&&!q.dying){q.dying=true;q.tgt=0;q.hold=0;q.rate=.00003f;}}
 void Audio::stopId(int id){std::lock_guard<std::mutex> l(m);for(auto&q:v)if(q.id==id&&!q.dying){q.dying=true;q.tgt=0;q.rate=q.kind==1?.0000095f:.0015f;if(q.kind==1)q.hold=t+24000;}}
 void Audio::chanVol(int c,int x){std::lock_guard<std::mutex> l(m);if(c>=0&&c<8){cv[c]=x>=0?1:std::pow(10.f,std::max(x,-10000)/2000.f);for(auto&q:v)if(q.ch==c)q.vol=cv[c];}}
-void Audio::stopAll(){std::lock_guard<std::mutex> l(m);for(auto&q:v){q.dying=true;q.tgt=0;q.rate=.0002f;}vid.clear();}
+void Audio::stopAll(){std::lock_guard<std::mutex> l(m);for(auto&q:v){q.dying=true;q.tgt=0;q.rate=.0002f;}vid.clear();vtail.clear();vfrac=0;}
 void Audio::ui(int k){ if(dev)if(auto p=smp("ui"+std::to_string(k))){addTone(p,960000+k,k==0?.5f:k==1?.9f:k==3?.6f:.8f,0,2);return;} std::lock_guard<std::mutex> l(m);uiK=k;uiT=0;}
 bool Audio::musicPlaying(){std::lock_guard<std::mutex> l(m);for(auto&q:v)if(q.kind==1&&!q.dying)return true;return false;}
-void Audio::videoClear(){std::lock_guard<std::mutex> l(m);vid.clear();}
-void Audio::videoPush(const std::vector<s16>&s,int r){ if(s.empty()||r<1)return; std::lock_guard<std::mutex> l(m); if(r==48000){for(s16 x:s)vid.push_back(x/32768.f);} else {size_t n=s.size()/2;for(double p=vfrac;p<n;p+=r/48000.0){size_t i=(size_t)p,j=std::min(i+1,n-1);float f=(float)(p-i);for(int c=0;c<2;c++)vid.push_back((s[i*2+c]*(1-f)+s[j*2+c]*f)/32768.f);}} while(vid.size()>48000*2*8)vid.pop_front(); }
+void Audio::videoClear(){std::lock_guard<std::mutex> l(m);vid.clear();vtail.clear();vfrac=0;}
+void Audio::videoPush(const std::vector<s16>&s,int r){ if(s.empty()||r<1)return; std::lock_guard<std::mutex> l(m); if(r==48000){for(s16 x:s)vid.push_back(x/32768.f);} else { /* pieces of a film join without a seam: the last points of the one before stand in front */if(vtail.empty())vtail.assign((TAPS/2-1)*2,0);vtail.insert(vtail.end(),s.begin(),s.end());const size_t n=vtail.size()/2;double p=vfrac;for(;(size_t)p+TAPS<=n;p+=r/48000.0){float o[2];between(&vtail[(size_t)p*2],2,(float)(p-(size_t)p),o);vid.push_back(o[0]/32768.f);vid.push_back(o[1]/32768.f);}const size_t k=std::min((size_t)p,n);vtail.erase(vtail.begin(),vtail.begin()+(long)(k*2));vfrac=p-(double)k;} while(vid.size()>48000*2*8)vid.pop_front(); }
+// What is heard now goes on from a later place: sec seconds of the game have passed at once.
+void Audio::forward(double sec){ std::lock_guard<std::mutex> l(m);std::vector<Voice> on;for(auto&q:v)if(!q.dying&&(q.kind==2||q.kind==3)&&!q.loop&&!(q.id>=960000&&q.id<970000)){Voice n=q;n.pos+=sec*48000*n.step;q.dying=true;q.tgt=0;q.hold=0;q.rate=.004f;if(n.pos+2<n.p->size()/(double)n.chn){n.g=0;n.tgt=1;n.rate=.004f;n.own=n.rest=0;n.len=0;on.push_back(std::move(n));}}for(auto&n:on)v.push_back(std::move(n)); }
 // Birds, crickets, the deep rumble of lava and the murmur of a camp far away, all computed.
 // A recorded background: the right ear hears the same place half a loop later, so it is wide.
 bool Audio::loop(int k,float g,float pan,float*am){auto&L=loops[k];size_t n=L.size();if(n<1000)return false;if(++lp0[k]>=n)lp0[k]=0;float a=L[lp0[k]],b=L[(lp0[k]+n/2)%n],l=a*.8f+b*.35f,r=b*.8f+a*.35f;am[0]+=l*g*(1-std::max(0.f,pan)*.65f);am[1]+=r*g*(1+std::min(0.f,pan)*.65f);return true;}
@@ -52,7 +69,6 @@ void Audio::place(float*am){ const float W=6.2831853f/48000;ab+=(birds-ab)*.0000
   arn+=(rain-arn)*.00002f;if(arn>.001f&&!loop(3,arn*.36f,0,am))for(int c=0;c<2;c++){float x=rnd(rn);rf[c][0]+=(x-rf[c][0])*.45f;rf[c][1]+=(rf[c][0]-rf[c][1])*.06f;float s=(rf[c][0]-rf[c][1])*.05f;if(rnd(rn)>.9994f)s+=rnd(rn)*.12f;am[c]+=s*arn;}
   if(aca>.001f&&!loop(8,aca*.22f,0,am)){float x=rnd(rn);ms+=(x-ms)*.05f;mb[2]+=(ms-mb[2])*.018f;float y=(ms-mb[2])*(.35f+.65f*powf(.5f+.5f*sinf(t*W*3.1f+2*sinf(t*W*.7f)),2.f));am[0]+=y*aca*.22f;am[1]+=y*aca*.17f;} }
 #if defined(__SSE2__)||defined(_M_X64)
-#include <immintrin.h>
 // Sounds that fade towards nothing end in numbers so small that the processor needs a hundred times longer for each of them: they are nothing here.
 struct NoCrumbs{unsigned was=_mm_getcsr();NoCrumbs(){_mm_setcsr(was|0x8040);}~NoCrumbs(){_mm_setcsr(was);}};
 #else
@@ -60,7 +76,7 @@ struct NoCrumbs{};
 #endif
 void Audio::render(float*o,int n){ NoCrumbs quick;(void)quick;std::lock_guard<std::mutex> l(m); static const float RT[5]={0,.45f,.68f,.78f,.84f},RW[5]={0,.10f,.18f,.26f,.32f}; float fb=RT[std::clamp(+room,0,4)],wet=RW[std::clamp(+room,0,4)];
   for(int i=0;i<n;i++,t++){ float mu[2]={},vo[2]={},sx[2]={},mono=0; bool talk=false;hushG+=((hush?0.f:1.f)-hushG)*(hush?.01f:.0004f);
-    for(auto&q:v){ const bool still=frozen&&!q.menu&&!q.dying&&q.kind!=1&&!(q.id>=960000&&q.id<970000);q.fz=std::clamp(q.fz+(still?-.0008f:.0012f),0.f,1.f);if(still&&q.fz<=0)continue;if(underHold&&q.ch==90&&!q.dying)continue;size_t N=q.p->size()/q.chn,k=(size_t)q.pos;if(q.loop&&N>4&&k+3>=N){q.pos=0;k=0;}if(k+2>=N||N<4){q.dying=true;q.g=0;continue;} if(!q.hold||t>q.hold)q.g+=(q.tgt-q.g>0?1:-1)*std::min(q.rate,fabsf(q.tgt-q.g)); float f=(float)(q.pos-k),s[2]={}; for(int c=0;c<q.chn;c++){auto at=[&](long a){return (float)(*q.p)[(size_t)std::clamp<long>(a,0,(long)N-1)*q.chn+c];};float a=at((long)k-1),b=at(k),d=at(k+1),e=at(k+2);s[c]=(b+.5f*f*(d-a+f*(2*a-5*b+4*d-e+f*(3*(b-d)+e-a))))/32768.f;} if(q.chn==1)s[1]=s[0]; q.pos+=q.step; float g=q.g*q.vol*q.trim*q.fz; float*d=q.kind==1?mu:q.kind==2?vo:sx;float P=!spatial||q.kind==1?0:q.kind==2?+voicePan:q.pan;q.pg+=(P-q.pg)*.0006f;float pl=1-std::max(0.f,q.pg)*.62f,pr=1+std::min(0.f,q.pg)*.62f; d[0]+=s[0]*g*pl;d[1]+=s[1]*g*pr;if(probe){if(!q.len)q.at=t;q.len++;const double y=s[0]*g*(q.kind==1?vMusic*duck:q.kind==2?vVoice*1.15f:+vSfx);q.own+=y*y;q.rest-=y*y;}if(q.kind==1&&q.chn==1)mono+=s[0]*g; if(q.kind==2&&q.g*q.fz>.1f)talk=true; }
+    for(auto&q:v){ const bool still=frozen&&!q.menu&&!q.dying&&q.kind!=1&&!(q.id>=960000&&q.id<970000);q.fz=std::clamp(q.fz+(still?-.0008f:.0012f),0.f,1.f);if(still&&q.fz<=0)continue;if(underHold&&q.ch==90&&!q.dying)continue;const size_t N=q.p->size()/q.chn;if(q.loop&&N>4&&q.pos>=(double)N)q.pos-=(double)N;const size_t k=(size_t)q.pos;if(k+1>=N&&!(q.loop&&N>4)){q.dying=true;q.g=0;continue;} if(!q.hold||t>q.hold)q.g+=(q.tgt-q.g>0?1:-1)*std::min(q.rate,fabsf(q.tgt-q.g)); float s[2]={};{constexpr size_t B=TAPS/2-1;const s16*d=q.p->data();s16 edge[TAPS*2];if(k>=B&&k-B+TAPS<=N)d+=(k-B)*q.chn;else{ /* near the ends: silence beyond them, or the other end of a loop */for(int i=0;i<TAPS;i++){long a=(long)k-(long)B+i;if(q.loop)a=(a%(long)N+(long)N)%(long)N;for(int c=0;c<q.chn;c++)edge[i*q.chn+c]=a>=0&&a<(long)N?d[(size_t)a*q.chn+c]:(s16)0;}d=edge;}between(d,q.chn,(float)(q.pos-k),s);s[0]/=32768.f;s[1]/=32768.f;} if(q.chn==1)s[1]=s[0]; q.pos+=q.step; float g=q.g*q.vol*q.trim*q.fz; float*d=q.kind==1?mu:q.kind==2?vo:sx;float P=!spatial||q.kind==1?0:q.kind==2?+voicePan:q.pan;q.pg+=(P-q.pg)*.0006f;float pl=1-std::max(0.f,q.pg)*.62f,pr=1+std::min(0.f,q.pg)*.62f; d[0]+=s[0]*g*pl;d[1]+=s[1]*g*pr;if(probe){if(!q.len)q.at=t;q.len++;const double y=s[0]*g*(q.kind==1?vMusic*duck:q.kind==2?vVoice*1.15f:+vSfx);q.own+=y*y;q.rest-=y*y;}if(q.kind==1&&q.chn==1)mono+=s[0]*g; if(q.kind==2&&q.g*q.fz>.1f)talk=true; }
     {static Wide wd;float sd=wd.run(mono,wide);mu[0]+=sd;mu[1]-=sd;}
     float dk=talk?.5f:1; duck+=(dk-duck)*(dk<duck?.0004f:.00004f); float vd[2]={}; if(vid.size()>=2){vd[0]=vid.front();vid.pop_front();vd[1]=vid.front();vid.pop_front();}
     aw+=(wind-aw)*.00002f;ad+=(drip-ad)*.00002f;af+=(fire-af)*.00002f;ar+=(water-ar)*.00002f; float am[2]={}; if(aw>.001f){wl+=(rnd(rn)*.5f+.5f-wl)*.00001f;float lfo=.45f+.55f*sinf(t*2e-5f)*sinf(t*7.3e-6f+1);if(!loop(0,aw*(.3f+.16f*lfo),0,am))for(int c=0;c<2;c++){wf[c]+=(rnd(rn)-wf[c])*(.012f+.02f*fabsf(lfo));am[c]+=wf[c]*aw*(.5f+.5f*lfo)*.9f;}}
