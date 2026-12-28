@@ -3,6 +3,7 @@
 // the numbers are made from the size and dots of a drawing and hold nothing of it.
 #pragma once
 static const struct{unsigned long long k;int v;} PATCHES[]={
+ /* the smoke of the fire behind the broken bridge */{0x7020c6db15493f2full,9},{0x04c38f255824d2a2ull,9},{0x153212c26fb50998ull,9},{0x8cd1596b043c00fbull,9},{0x1e0e3a7a1f28f63full,9},{0x2074e6d0fb9d59ebull,9},{0x5dbd22220ee07fadull,9},{0x752662827516f490ull,9},{0xbcc768e52f565d5cull,9},{0x6efc900c8e1e6f28ull,9},{0x0c906d5209259f40ull,9},{0x63b1d27815dc5c5bull,9},{0xdff69364b27ff25bull,9},{0xe365e04ba8b7fff3ull,9},{0xd8beb88565b72655ull,9},{0x66180bd1823c1940ull,9},{0x9ce59c0e96e6848bull,9},
  {0x003f143cae468695ull,1},{0x006e1a50a31529aeull,0},{0x01e496e8c1fe5c81ull,0},{0x023cb672417fa2b9ull,0},{0x0295a2c3258332bdull,0},{0x03af3dc1f479f48eull,0},
  {0x04540ee46c71ca7bull,0},{0x046c75499543d497ull,0},{0x0486341e462cfd15ull,0},{0x050495a33de8ad28ull,1},{0x055a59ba5d298ac2ull,0},{0x05c9698a60244941ull,0},
  {0x06b09f63cce895ecull,0},{0x0703ac478cea4b59ull,0},{0x08b29448401d14b8ull,0},{0x08cf0b3fa4587f35ull,1},{0x08d0e3364988f238ull,0},{0x0992aeb60d74db78ull,0},

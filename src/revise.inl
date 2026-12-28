@@ -4,7 +4,7 @@
 bool revised=true;
 struct RCond{char k;int n;S w;}; struct RRule{char type;std::set<int> at;int obj=0;std::vector<RCond> c;std::vector<S> t;S id;};
 std::vector<RRule> rvR; std::set<int> rvBeen,rvHad; std::set<S> rvF; std::map<int,S> rvHots; S rvInv,rvPrev; int rvFail=0,rvPg=-1,rvPgFor=0; double rvActT=-99,rvTalkT=-99,rvPageT=0,rvPoll=0,rvQuiet=0; int rvAct=0,rvObj=0,rvObjPg=0,rvVerb=0,rvHeld=0; std::deque<std::pair<S,S>> rvQ; size_t rvLog=0;
-void rvReset(){rvAfter=0;rvT.n=0;rvBeen.clear();rvHad.clear();rvF.clear();rvHots.clear();rvInv.clear();rvPrev.clear();rvFail=0;rvPg=-1;rvQ.clear();rvAct=rvObj=0;rvActT=rvTalkT=-99;}
+void rvReset(){asked.clear();rvAfter=0;rvT.n=0;rvBeen.clear();rvHad.clear();rvF.clear();rvHots.clear();rvInv.clear();rvPrev.clear();rvFail=0;rvPg=-1;rvQ.clear();rvAct=rvObj=0;rvActT=rvTalkT=-99;}
 void rvLoad(){ rvR.clear();auto d=pGet("revised.txt");if(!d)return;std::istringstream is(S(d->begin(),d->end()));S l;std::map<S,int> no;
   while(std::getline(is,l)){while(!l.empty()&&(l.back()=='\r'||l.back()==' '))l.pop_back();if(l.empty()||l[0]=='#')continue;std::vector<S> f;size_t a=0;for(;;){size_t b=l.find('|',a);f.push_back(l.substr(a,b==S::npos?b:b-a));if(b==S::npos)break;a=b+1;}if(f.size()<3)continue;
     RRule r;size_t s=f[0].find(' ');if(s==S::npos)continue;r.type=f[0][0];{std::istringstream q(f[0].substr(s+1));S p;while(std::getline(q,p,',')){if(p=="*")break;r.at.insert(atoi(p.c_str()));if(size_t z=p.find('/');z!=S::npos)r.obj=atoi(p.c_str()+z+1);}}
@@ -12,8 +12,8 @@ void rvLoad(){ rvR.clear();auto d=pGet("revised.txt");if(!d)return;std::istrings
     r.t.assign(f.begin()+2,f.end());{u32 z=2166136261u;for(char c:f[0]+f[1]+r.t[0])z=(z^(u8)c)*16777619u;r.id=S(1,r.type)+std::to_string(z);}
     for(auto&t:r.t){S who="me",x=t;if(r.type=='t'&&f[0][1]=='a'||r.type=='u'){size_t q=t.find(':');if(q!=S::npos){who=t.substr(0,q);x=t.substr(q+1);}}S key=who+"|"+x;if(!pLineNo.count(key)){int k=++no[who];pLineNo[key]=who=="me"?500+k:k;if(getenv("RVLINES"))printf("LINE\t%s\t%d\t%s\n",who.c_str(),pLineNo[key],x.c_str());}}
     if(f[0].compare(0,4,"talk")==0)r.type='s';rvR.push_back(std::move(r));} }
-void rvSave(const S&f){FILE*q=fopen(f.c_str(),"w");if(!q)return;for(int p:rvBeen)fprintf(q,"been %d\n",p);for(int i:rvHad)fprintf(q,"had %d\n",i);for(auto&s:rvF)fprintf(q,"did %s\n",s.c_str());fclose(q);}
-void rvRestore(const S&f){ rvReset();std::vector<u8> d;if(readFile(f,d)){std::istringstream is(S(d.begin(),d.end()));S k,v;while(is>>k>>v){if(k=="been")rvBeen.insert(atoi(v.c_str()));else if(k=="had")rvHad.insert(atoi(v.c_str()));else rvF.insert(v);}return;}
+void rvSave(const S&f){FILE*q=fopen(f.c_str(),"w");if(!q)return;for(int p:rvBeen)fprintf(q,"been %d\n",p);for(int i:rvHad)fprintf(q,"had %d\n",i);for(auto&s:rvF)fprintf(q,"did %s\n",s.c_str());for(auto&s:asked)fprintf(q,"ask %s\n",s.c_str());fclose(q);}
+void rvRestore(const S&f){ rvReset();std::vector<u8> d;if(readFile(f,d)){std::istringstream is(S(d.begin(),d.end()));S k,v;while(is>>k>>v){if(k=="been")rvBeen.insert(atoi(v.c_str()));else if(k=="had")rvHad.insert(atoi(v.c_str()));else if(k=="ask")asked.insert(v);else rvF.insert(v);}return;}
   for(auto&k:seen)if(k.first>0&&k.first<100)rvBeen.insert(k.first); /* a save made before this existed: the places where something was looked at */ }
 bool rvHas(int i){return std::find(itemsV.begin(),itemsV.end(),i)!=itemsV.end();}
 bool rvSee(const S&n){int o,x;S s;for(auto&b:e->buttons)if(b.on&&info(b.id,o,x,s)&&s==n)return true;return false;}

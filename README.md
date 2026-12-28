@@ -36,7 +36,7 @@ Command line: `lotc-remaster --game <folder>`. With `--backgrounds <folder>` the
 - **Things underfoot:** a few small things lie on the ground, as they suit the place: pebbles, leaves, straw, chips of wood, bones, lumps of snow, splinters of ice. When Thrall walks into them they roll away, fly up and sway down or crumble, and stay where they fell. They have no part in the story (*Effects, Things underfoot*).
 - **Water that belongs to its place:** puddles, the moat, the shore and the swamp mirror what stands behind them, move a little and have damp edges that run into the stone. The flat green patches on the stairs of the first dungeon keep their place and outline, but are wet stone now, also while they are mopped and while a guard slips on them (*Effects, Water reflections*).
 - **Shades of the same kind everywhere:** doors, crates, barrels, machines and icicles stand in the light of the painting, people and beasts are shaded as round bodies; painted shades stay with their things when somebody walks by.
-- **Blasts painted anew:** the explosion in the ogres' cave was a small cloud on a film; it is sixty-nine full drawings now, in the manner of the old pictures.
+- **Blasts with real smoke:** the explosions in the ogres' cave and of the three lamps on the ridge are the game's own drawings, in their own shape, colours and time. 256 colours could not hold thin smoke: it had hard dark rims and fell apart into dots. In HD the program works out how much of the background shows through each dot, so the cloud has a soft rim, thins out and drifts away, while the flying pieces stay sharp.
 - **Film grain:** soft specks as on old film stock, new in every picture, set in steps of ten percent; a light touch of 10% is on from the start (*Picture, Film grain*).
 - **Water, ice and weather:** rippling reflections on water, still ones on ice, light shafts, snow, embers, fog, dust, fireflies.
 - **Made for modest computers too:** places are prepared ahead beside the game, and pictures that wait for HD are kept packed in memory; glow and particles are computed sparingly, and HD lowers the cost of its light and shadow by itself when the graphics card cannot keep up.
@@ -54,9 +54,9 @@ Command line: `lotc-remaster --game <folder>`. With `--backgrounds <folder>` the
 
   ![The moving pointers](docs/pointers.webp)
 
-- **Sound:** the voices, music, steps and effects of the game are its own, only cleaned and levelled. Behind them lies the sound of the place, recorded for this project (made with ElevenLabs and PixelLab): single drops in a cellar, wind, fire, a stream, birds, crickets, rain, lava, a distant camp; each comes from where its picture is. *Added sounds* in the options turns all of that off. The game's own tunes were recorded in one channel: *Wide music* gives them a room around the listener without changing a note. Music flows from place to place; separate volume controls; in a pause a speaking voice waits and goes on where it stopped.
+- **Sound:** the voices, music, steps and effects of the game are its own, only cleaned and levelled. The old recordings, those of the films as well, are brought to the speed of a modern sound card along a smooth curve, so the metallic rasp in the high notes is gone. Behind them lies the sound of the place, recorded for this project (made with ElevenLabs and PixelLab): single drops in a cellar, wind, fire, a stream, birds, crickets, rain, lava, a distant camp; each comes from where its picture is. *Added sounds* in the options turns all of that off. The game's own tunes were recorded in one channel: *Wide music* gives them a room around the listener without changing a note. Music flows from place to place; separate volume controls; in a pause a speaking voice waits and goes on where it stopped.
 - **Actions that nobody recorded:** many things in the campaign happened in silence. Kicks and slaps, doors, ladders, jumps, torn cloth, a falling pencil, lightning, steps on stairs and in water have a sound of their own now, kept quiet beside those of the game.
-- **Normal and Hard difficulty.** In Hard things have no name until you have looked at them, and there are no hints, no highlight and no quick saves.
+- **Normal and Hard difficulty.** In Hard things have no name until you have looked at them, and there are no hints and no quick saves.
 - **No more jumps:** between two parts of the floor (doorways, steps) the hero of the original was simply on the other side at once, in almost every place; now he walks. The drawings of all figures are shown exactly as they were made.
 - **The original title** stands over the main menu. It is read from the opening film of your own copy and enlarged on your computer; it is not part of this program.
 - **The hero waits in the camp of the main menu.** He stands beside the drum, scaled to it and lit by the fire, and every now and then he stretches, scratches his head, looks out over the valley or kneels down. Click him and he answers (eight lines in the voice made for this project). These are his own movements from the game: they are read from your copy, enlarged on your computer (once, in the background) and are not part of this program.
@@ -66,14 +66,16 @@ Command line: `lotc-remaster --game <folder>`. With `--backgrounds <folder>` the
 - **Revised gameplay**, on from the start, with one switch (*Gameplay, Revised gameplay*); the puzzles and their solutions stay as they were.
   - *The hero helps himself.* After three vain attempts, or at once with H, he says a thought about what is still to be done; first a hint, then a plainer one. Not in Hard.
   - *Every attempt is answered.* Here and there the game simply did nothing: no word, no movement. Now he says shortly that it was tried in vain, so that nobody has to wonder whether the click was heard.
-  - *Less travelling back and forth.* T (or a press of the right stick, or *Travel* in the pause menu) opens a list of the known places that can be reached; the hero goes there at once, by the game's own roads. Films on the way that you have not seen are still shown.
+  - *Less travelling back and forth.* T (or a press of the right stick, or *Travel* in the pause menu) opens the painted map with the known places that can be reached, each with a small picture; the hero goes there at once, by the game's own roads. Films on the way that you have not seen are still shown.
   - *The stomach of the dragon* explains itself: he says what he sees there, what the acid does, and why a thing did not work.
   - *People notice what has happened.* On a later visit they have new words for him: 26 lines in new voices, which imitate no actor.
 - **Save anywhere**, also in the middle of a talk or a puzzle of New Game+: such a scene is there again from its beginning after loading, and nothing of it is lost.
 - **Slips mended:** misspellings in the English subtitles of the campaign (seventeen of them), five sounds that the scripts call for but the files do not contain, and a way to lose the pointer for good by taking a thing from the bag while the hero walks out of the picture.
 - **Text in English or Polish** (Options, Language): menus, interface, hints, puzzles and all of New Game+; voices stay English. The names of things and people in the original campaign are in Polish as well. Its conversations belong to the game, so they are not included: with a file `campaign-pl.txt` in the game folder (lines of `16 hex digits <tab> text`, see `src/lang.h`) they are shown in Polish too; the file is kept beside the settings, so it is needed only once.
   - *Po polsku:* menu, interfejs, New Game+ i nazwy przedmiotów są w grze od razu (Options, Language). Rozmowy z kampanii gra bierze z pliku `campaign-pl.txt`, jeśli go masz: wystarczy wkleić go do folderu programu albo do folderu gry; można go też przeciągnąć na okno gry.
-- Quick save, autosave, ten save slots with pictures, skippable videos, fast-forward, finish-walking, highlight of everything you can interact with.
+- **The next line at a click:** while somebody speaks, a click goes on to the next sentence. Answers that were already given are paler in the list. *Walking pace* (options, 100 to 200%) makes the hero walk faster.
+- **A highlight that tells more:** while Y is held on a gamepad, every thing shows the sign of what can be done with it, ways out have an arrow and, once you have been there, the name of the place they lead to; what was looked at already is paler.
+- Quick save, autosave, ten save slots with pictures (writing over one takes a second click), videos that end only at a second press as long as they were never seen to their end, fast-forward, finish-walking.
 
 ## New Game+
 
@@ -106,16 +108,17 @@ In the new story the hero has an orc voice of his own, made for this project; it
 |---|---|---|
 | Walk | Left click | Left stick |
 | Use / take / talk / open | Left click | A |
+| Next line while somebody speaks | Left click | A |
 | Look, or put an item away | Right click | B |
 | Talk | Hold left button | X |
 | All actions | Hold left button | Hold A |
 | Inventory | Bottom edge, right click on the ground, I, 1-9 | LB / RB |
-| Show everything interactive | Space or Tab | Y |
+| Show everything interactive | | Y |
 | Next object | | D-pad |
 | Finish walking | Double click | RT |
 | Speed up | Hold F | LT |
 | Quick save / load | F5 / F9 | L3 / menu |
-| A thought of the hero (hint) | H | |
+| A thought of the hero (hint) | H, or *Hint* in the pause menu | *Hint* in the pause menu |
 | Travel to a known place | T | R3 |
 | Conversation log | L | Back |
 | Menu, skip a video | Esc | Start |
@@ -140,7 +143,10 @@ Packages for both: `tools/package.sh`.
 | `src/plus.inl` `src/puzzles.inl` `assets/plus/story.txt` `tools/pack-plus.py` | New Game+: engine, puzzles, story, packing |
 | `src/plustest.inl` | Automatic playthrough of New Game+ |
 | `src/title.inl` | The title over the main menu and the hero in its camp, read from the player's own copy |
-| `src/boom.inl` | The painted blasts |
+| `src/boom.inl` `src/smoke.*` | The blasts: the smoke of the old drawings made soft and thin again |
+| `src/ease.inl` | Next line, films that ask before they end, walking pace, highlight |
+| `src/atlas.inl` | Travel on the painted map |
+| `src/rain.h` | The rain of the opening film, drawn smoothly in HD |
 | `src/road.inl` | The moving pictures of the meetings on the road |
 | `src/vnet.*` `src/vnet_data.cpp` `tools/video-net.py` | HD videos: small network and its weights |
 | `src/interp.h` | Smooth camera moves in videos |
